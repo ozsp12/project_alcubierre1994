@@ -1,0 +1,47 @@
+% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{006A66}
+\definecolor{muted}{HTML}{496172}
+\definecolor{pale}{HTML}{EBF5F4}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{1em}
+\newsavebox{\form}
+\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
+\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
+\else\usebox{\form}\fi}
+\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
+\begin{document}\color{ink}
+
+\pdfinfo{/Title (Vorticity tensor) /Creator (Python / reports.py)}
+{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 16}\par\vspace{5pt}
+{\color{teal}\hrule height 1pt}\vspace{10pt}
+{\fontsize{21}{24}\selectfont\bfseries Vorticity tensor\par}\vspace{8pt}
+{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
+\block{Computed expressions}
+\begingroup
+\noindent\makebox[.21\linewidth][l]{\textsf{\small grad n}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}- \beta^{2} \beta_{x} & - \beta \beta_{x} & - \frac{\beta \beta_{y}}{2} & - \frac{\beta \beta_{z}}{2}\\- \beta \beta_{x} & - \beta_{x} & - \frac{\beta_{y}}{2} & - \frac{\beta_{z}}{2}\\- \frac{\beta \beta_{y}}{2} & - \frac{\beta_{y}}{2} & 0 & 0\\- \frac{\beta \beta_{z}}{2} & - \frac{\beta_{z}}{2} & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
+\noindent\makebox[.21\linewidth][l]{\textsf{\small dn}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0 & 0\\0 & 0 & 0 & 0\\0 & 0 & 0 & 0\\0 & 0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
+\noindent\makebox[.21\linewidth][l]{$\omega$}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
+\noindent\makebox[.21\linewidth][l]{\textsf{\small curl beta}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & \beta_{z} & - \beta_{y}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
+\endgroup
+\vfill
+\block{Verification}
+{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
+\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
+16.01 & Exterior derivative of the normal & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
+16.02 & Projected vorticity & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
+\bottomrule\end{tabularx}\par}
+\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\end{document}
