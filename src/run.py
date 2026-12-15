@@ -9,7 +9,8 @@ import tempfile
 from checks import Audit, geometry_checks, hypersurface_checks
 from experiments import run as experiments
 from geometry import Geometry
-from outputs import DATA, FIGURE_DIR, GENERATED_DIRS, MANIFEST, ROOT, TEX, export
+from outputs import (DATA, FIGURE_DIR, GENERATED_DIRS, MANIFEST, ROOT, TEST_RESULTS,
+                     TEX, export, write_csv)
 from probes import evaluate
 from reports import write_sources, compile_all
 from results import CATALOG, collect
@@ -34,14 +35,24 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def generated_files(root):
+    """Include only catalogued PDFs at the root, never the whole repository."""
+    for part in GENERATED_DIRS:
+        yield from (p for p in (root/part).rglob("*") if p.is_file())
+    for name, _, _ in CATALOG.values():
+        pdf = root/(name+".pdf")
+        if pdf.is_file():
+            yield pdf
+    if (root/TEST_RESULTS).is_file():
+        yield root/TEST_RESULTS
+
+
 def manifest(root):
     tracked = [*sorted((ROOT/"src").glob("*.py")), ROOT/"requirements.txt"]
-    # Editable guide chapters are independent of the generated calculations.
-    outputs = (p for part in GENERATED_DIRS for p in (root/part).rglob("*") if p.is_file())
     return {
         "generator": "python src/run.py",
         "sources": {p.relative_to(ROOT).as_posix(): digest(p) for p in tracked},
-        "outputs": {p.relative_to(root).as_posix(): digest(p) for p in sorted(outputs)},
+        "outputs": {p.relative_to(root).as_posix(): digest(p) for p in sorted(generated_files(root))},
     }
 
 
@@ -73,6 +84,12 @@ def compare_calculations(folder, repository):
             raise ValueError(f"Regenerated {part} differs: {sorted(different)}")
 
 
+def test_report(destination, tested_root, calculation):
+    from test_calculations import regression_results
+    rows = regression_results(tested_root, calculation)
+    write_csv(destination/TEST_RESULTS.parent, TEST_RESULTS.stem, "test status", rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -100,21 +117,26 @@ def main():
         generate(root, calculation, plots=not args.verify)
         if args.verify:
             compare_calculations(root, ROOT)
-            print("PASS asset and source hashes, regenerated CSV and TeX.")
+            test_report(root, ROOT, calculation)
+            if digest(root/TEST_RESULTS) != digest(ROOT/TEST_RESULTS):
+                raise ValueError("Regression results differ from the saved test report")
+            print("PASS source and output hashes, regenerated CSV, TeX and test results.")
             return
         if not args.compute:
             compile_all(root, args.jobs, args.report)
         if not args.report and not args.compute:
+            test_report(root, root, calculation)
             data = json.dumps(manifest(root), indent=2, sort_keys=True)+"\n"
             (root/MANIFEST).write_bytes(data.encode())
         # Only a full build certifies the complete set. A partial build cannot
         # silently approve old or manually edited outputs.
-        for part in GENERATED_DIRS:
-            if (root/part).exists():
-                shutil.copytree(root/part, ROOT/part, dirs_exist_ok=True)
+        for path in generated_files(root):
+            target = ROOT/path.relative_to(root)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
         if (root/MANIFEST).exists():
             shutil.copyfile(root/MANIFEST, ROOT/MANIFEST)
-        print("Wrote", sum(p.is_file() for p in root.rglob("*")), "files to assets/data and guide.")
+        print("Wrote", sum(p.is_file() for p in root.rglob("*")), "generated files.")
 
 
 if __name__ == "__main__":

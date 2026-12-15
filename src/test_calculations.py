@@ -1,5 +1,6 @@
 """Regression checks use Alcubierre's original shift throughout."""
 import csv
+import json
 from collections import Counter
 from pathlib import Path
 import re
@@ -10,24 +11,27 @@ import unittest
 import numpy as np
 import sympy as sp
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT/"src"))
+if __package__:  # Also allow python -m unittest src.test_calculations
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from checks import Audit
 from geometry import beta, D, n, shift, t, x, y, z
 from experiments import f, df
+from outputs import ROOT, DATA, TEX, FIGURE_DIR, MANIFEST, TEST_RESULTS, latex_value
 from probes import evaluate, POINTS
 from reports import render
 from results import CATALOG, FIGURES
-from run import calculate, generate, verify_assets, compare_calculations
+from run import calculate, generate, manifest, verify_assets, compare_calculations
 
 
 class CalculationTests(unittest.TestCase):
+    root = ROOT
+    run_data = None
+
     @classmethod
     def setUpClass(cls):
-        cls.run_data = calculate()
+        cls.run_data = cls.run_data or calculate()
         cls.h, cls.audit, cls.samples, cls.probes, cls.results = cls.run_data
-        cls.assets = ROOT/"assets"
-        cls.guide = ROOT/"guide"
 
     def test_original_shift_and_normal(self):
         h = self.h
@@ -143,74 +147,133 @@ class CalculationTests(unittest.TestCase):
 
     def test_tex_contains_actual_expressions_and_test_ids(self):
         for number, (stem, _, _) in CATALOG.items():
-            source = (self.guide/"tex"/(stem+".tex")).read_text()
+            source = (self.root/TEX/(stem+".tex")).read_text()
             self.assertEqual(source, render(number, self.h, self.results[number],
                                             self.audit, self.probes, self.samples))
             self.assertIn(r"g_{tx}=\beta", source)
             self.assertNotRegex(source, r"\bB\b")
             for row in self.audit.rows:
                 if row[0] == number:
-                    self.assertIn(row[7]+" & ", source)
-            self.assertTrue((self.guide/"pdf"/(stem+".pdf")).read_bytes().startswith(b"%PDF-"))
+                    line = next(line for line in source.splitlines() if line.startswith(row[7]+" & "))
+                    self.assertIn(r"\textbf{\color{teal}"+row[6]+"}", line)
+            self.assertTrue((self.root/(stem+".pdf")).read_bytes().startswith(b"%PDF-"))
         self.assertFalse(list((ROOT/"src").glob("*.tex")))
 
-    def test_data_and_guide_layout(self):
-        self.assertEqual({p.name for p in self.assets.iterdir()}, {"data"})
-        self.assertTrue(all(p.is_file() and p.suffix == ".csv"
-                            for p in (self.assets/"data").iterdir()))
+    def test_report_layout(self):
         names = {entry[0] for entry in CATALOG.values()}
-        for suffix in ("pdf", "tex"):
-            self.assertEqual({p.name for p in (self.guide/suffix).iterdir()},
-                             {name+"."+suffix for name in names})
-        self.assertEqual({p.name for p in (self.guide/"figures").iterdir()},
+        self.assertEqual({p.stem for p in (self.root/TEX).glob("*.tex")}, names)
+        self.assertEqual({p.name for p in (self.root/FIGURE_DIR).glob("*.png")},
                          {name+".png" for name in FIGURES.values()})
+        for folder in ("guide", "assets"):
+            self.assertFalse(list((self.root/folder).rglob("*.pdf")))
         for number, (stem, _, source) in CATALOG.items():
-            path = self.guide/"tex"/(stem+".tex")
+            self.assertTrue((self.root/(stem+".pdf")).is_file())
+            path = self.root/TEX/(stem+".tex")
             text = path.read_text()
             self.assertIn("assets/data/"+source.replace("_", r"\_")+".csv", text)
-            self.assertTrue((self.assets/"data"/(source+".csv")).is_file())
+            self.assertTrue((self.root/DATA/(source+".csv")).is_file())
             if number in FIGURES:
-                rel = "../figures/"+FIGURES[number]+".png"
+                rel = "../../guide/figures/"+FIGURES[number]+".png"
                 self.assertIn(rel, text)
                 self.assertTrue((path.parent/rel).is_file())
 
-    def test_local_guide_links(self):
-        for path in [ROOT/"README.md", *self.guide.glob("*.md")]:
-            for target in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
-                if target.startswith(("http://", "https://", "mailto:", "#")):
-                    continue
-                relative = target.split("#", 1)[0]
-                self.assertTrue((path.parent/relative).exists(), f"{path.name}: {target}")
+    def test_readme_links(self):
+        for folder in ("guide", "assets", "src"):
+            self.assertFalse(list((ROOT/folder).rglob("*.md")))
+        readme = (ROOT/"README.md").read_text(encoding="utf-8")
+        for target in re.findall(r"\]\(([^)]+)\)", readme):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            rel = Path(target.split("#", 1)[0])
+            if rel == TEST_RESULTS and self.root != ROOT:
+                # In a staged build this file is emitted after the suite passes.
+                continue
+            base = ROOT if rel.parts[0] == "src" else self.root
+            self.assertTrue((base/rel).exists(), f"README.md: {target}")
+
+    def test_latex_steps_match_symbolic_results(self):
+        with (self.root/DATA/"expressions.csv").open(newline="") as file:
+            saved = list(csv.DictReader(file))
+        expected = [(str(i), str(j), key, sp.sstr(expr), latex_value(expr))
+                    for i, group in self.results.items()
+                    for j, (key, expr) in enumerate(group, 1)]
+        actual = [(r["report"], r["step"], r["quantity"], r["expression"], r["latex"])
+                  for r in saved]
+        self.assertEqual(actual, expected)
+        self.assertTrue(all(r["latex"] for r in saved))
+
+    def test_verified_groups_match_recorded_residuals(self):
+        with (self.root/DATA/"verification.csv").open(newline="") as file:
+            groups = list(csv.DictReader(file))
+        with (self.root/DATA/"residuals.csv").open(newline="") as file:
+            entries = list(csv.DictReader(file))
+        self.assertEqual([r["id"] for r in groups], sorted(r[7] for r in self.audit.rows))
+        self.assertEqual({r["test_id"] for r in entries}, {r["id"] for r in groups})
+        for group in groups:
+            values = [r for r in entries if r["test_id"] == group["id"]]
+            self.assertEqual(len(values), int(group["scalar_entries"]))
+            maximum = max(abs(float(r["signed_residual"])) for r in values)
+            self.assertEqual(maximum, float(group["max_abs_residual"]))
+            self.assertLessEqual(maximum, float(group["tolerance"]))
+            self.assertEqual(group["status"], "PASS")
+            self.assertTrue(all(r["status"] == group["status"] for r in values))
 
     def test_csv_residuals_and_exact_sign(self):
-        with (self.assets/"data/metric.csv").open(newline="") as fobj:
+        with (self.root/DATA/"metric.csv").open(newline="") as fobj:
             component = {(r["quantity"],r["indices"]):r["expression"]
                          for r in csv.DictReader(fobj)}
         for what in ["g_down", "g_up"]:
             self.assertEqual(component[what,"01"], "beta(t, x, y, z)")
-        with (self.assets/"data/residuals.csv").open(newline="") as fobj:
+        with (self.root/DATA/"residuals.csv").open(newline="") as fobj:
             entries = list(csv.DictReader(fobj))
         self.assertEqual(len(entries), len(self.audit.details))
         for r in entries:
             self.assertLessEqual(abs(float(r["signed_residual"])),float(r["tolerance"]))
 
     def test_rebuild_and_tamper_detection(self):
-        verify_assets(ROOT)
+        if self.root == ROOT:
+            verify_assets(ROOT)
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
-            (out/"guide").mkdir()
-            section = out/"guide"/"01_local_measurements.md"
-            section.write_text("Editable chapter")
+            readme = out/"README.md"
+            readme.write_text("Editable study guide")
             generate(out, self.run_data, plots=False)
-            self.assertEqual(section.read_text(), "Editable chapter")
-            self.assertEqual({p.name for p in (out/"assets").iterdir()}, {"data"})
-            compare_calculations(out, ROOT)
-            path = out/"guide"/"tex"/"01_metric.tex"
+            self.assertEqual(readme.read_text(), "Editable study guide")
+            self.assertFalse(list(out.glob("*.pdf")))
+            compare_calculations(out, self.root)
+            (out/MANIFEST).write_text(json.dumps(manifest(out)))
+            verify_assets(out)
+            path = out/TEX/"01_metric.tex"
             path.write_text(path.read_text().replace(r"g_{tx}=\beta", r"g_{tx}=-\beta"))
             with self.assertRaisesRegex(ValueError, "01_metric"):
-                compare_calculations(out, ROOT)
+                compare_calculations(out, self.root)
+            with self.assertRaisesRegex(ValueError, "01_metric"):
+                verify_assets(out)
+
+
+class RecordedResults(unittest.TextTestResult):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.rows = []
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.rows.append((test.id().split(".")[-1], "PASS"))
+
+
+def regression_results(directory, calculation):
+    """Test a staged build or the published files. Report only observed successes."""
+    class BuildTests(CalculationTests):
+        root = directory
+        run_data = calculation
+
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(BuildTests)
+    expected = suite.countTestCases()
+    result = unittest.TextTestRunner(resultclass=RecordedResults).run(suite)
+    if not result.wasSuccessful() or not expected or len(result.rows) != expected:
+        raise RuntimeError("Incomplete or failed regression suite")
+    return result.rows
 
 
 if __name__ == "__main__":
     unittest.main()
-

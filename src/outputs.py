@@ -2,17 +2,17 @@
 import csv
 from pathlib import Path
 from itertools import product
-from geometry import shift, n
+from geometry import X, beta, shift, n
 import sympy as s
 
 ROOT = Path(__file__).resolve().parents[1]
 # Relative to the repository or a temporary build directory.
 DATA = Path("assets/data")
-PDF = Path("guide/pdf")
-TEX = Path("guide/tex")
+TEX = Path("assets/tex")
 FIGURE_DIR = Path("guide/figures")
-MANIFEST = Path("guide/manifest.json")
-GENERATED_DIRS = (DATA, PDF, TEX, FIGURE_DIR)
+MANIFEST = Path("assets/manifest.json")
+TEST_RESULTS = Path("assets/test_results.csv")
+GENERATED_DIRS = (DATA, TEX, FIGURE_DIR)
 HEADERS = {
     "trip": "time_years v_s distance_light_years",
     "integrals": "kappa I_wall I_radial abs_E_over_Rv2 thin_abs_E_over_Rv2 relative_error_percent",
@@ -22,6 +22,20 @@ HEADERS = {
                 "null_norm killing_charge max_position_error"),
     "tides": "y_over_R f R_df eigenvalue_1 eigenvalue_2 eigenvalue_3 trace Ricci_nn",
 }
+
+
+def latex_value(value):
+    """Compress repeated beta arguments, retaining every derivative index."""
+    lookup = {beta: s.Symbol("beta")}
+    for field in value.atoms(s.Function):
+        if field.func == beta.func:
+            lookup[field] = s.Symbol("beta")
+    for derivative in value.atoms(s.Derivative):
+        if derivative.expr.func == beta.func:
+            suffix = "".join(map(str, sorted(derivative.variables, key=X.index)))
+            lookup[derivative] = s.Symbol("beta_"+suffix)
+    result = value.xreplace(lookup)
+    return s.latex(result, mat_delim="(", mat_str="matrix")
 
 
 def write_csv(folder, name, header, rows):
@@ -72,11 +86,14 @@ def export(folder, h, audit, experiments, probes, results):
         save(key, HEADERS[key], rows)
     save("verification", "report test method scalar_entries max_abs_residual tolerance status id",
          sorted(audit.rows, key=lambda row: row[0]))
-    save("residuals", "report test_id entry signed_residual tolerance", sorted(audit.details))
+    status = {row[7]: row[6] for row in audit.rows}
+    save("residuals", "report test_id entry signed_residual tolerance status",
+         ((*row, status[row[1]]) for row in sorted(audit.details)))
     save("probes", "report quantity indices t x y z beta symbolic stencil residual", probes)
-    save("expressions", "report quantity expression",
-         ((number, name, s.sstr(value)) for number, rows in results.items()
-          for name, value in rows))
+    save("expressions", "report step quantity expression latex",
+         ((number, step, name, s.sstr(value), latex_value(value))
+          for number, rows in results.items()
+          for step, (name, value) in enumerate(rows, 1)))
     save("frame", "quantity indices expression", entries({"shift": shift, "normal": n,
                                                           "coframe": h.coframe}))
 
