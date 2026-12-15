@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # Relative to the repository or a temporary build directory.
 DATA = Path("assets/data")
 TEX = Path("assets/tex")
-FIGURE_DIR = Path("guide/figures")
+GUIDE = Path("guide")
+FIGURE_DIR = GUIDE/"figures"
 MANIFEST = Path("assets/manifest.json")
 TEST_RESULTS = Path("assets/test_results.csv")
 GENERATED_DIRS = (DATA, TEX, FIGURE_DIR)

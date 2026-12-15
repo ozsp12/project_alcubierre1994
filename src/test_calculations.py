@@ -156,7 +156,7 @@ class CalculationTests(unittest.TestCase):
                 if row[0] == number:
                     line = next(line for line in source.splitlines() if line.startswith(row[7]+" & "))
                     self.assertIn(r"\textbf{\color{teal}"+row[6]+"}", line)
-            self.assertTrue((self.root/(stem+".pdf")).read_bytes().startswith(b"%PDF-"))
+            self.assertTrue((self.root/"guide"/(stem+".pdf")).read_bytes().startswith(b"%PDF-"))
         self.assertFalse(list((ROOT/"src").glob("*.tex")))
 
     def test_report_layout(self):
@@ -164,10 +164,11 @@ class CalculationTests(unittest.TestCase):
         self.assertEqual({p.stem for p in (self.root/TEX).glob("*.tex")}, names)
         self.assertEqual({p.name for p in (self.root/FIGURE_DIR).glob("*.png")},
                          {name+".png" for name in FIGURES.values()})
-        for folder in ("guide", "assets"):
-            self.assertFalse(list((self.root/folder).rglob("*.pdf")))
+        expected = {self.root/"guide"/(stem+".pdf") for stem in names}
+        self.assertEqual(set((self.root/"guide").rglob("*.pdf")), expected)
+        self.assertFalse(list(self.root.glob("*.pdf")))
+        self.assertFalse(list((self.root/"assets").rglob("*.pdf")))
         for number, (stem, _, source) in CATALOG.items():
-            self.assertTrue((self.root/(stem+".pdf")).is_file())
             path = self.root/TEX/(stem+".tex")
             text = path.read_text()
             self.assertIn("assets/data/"+source.replace("_", r"\_")+".csv", text)
@@ -239,7 +240,7 @@ class CalculationTests(unittest.TestCase):
             readme.write_text("Editable study guide")
             generate(out, self.run_data, plots=False)
             self.assertEqual(readme.read_text(), "Editable study guide")
-            self.assertFalse(list(out.glob("*.pdf")))
+            self.assertFalse(list(out.rglob("*.pdf")))
             compare_calculations(out, self.root)
             (out/MANIFEST).write_text(json.dumps(manifest(out)))
             verify_assets(out)

@@ -9,7 +9,7 @@ import tempfile
 from checks import Audit, geometry_checks, hypersurface_checks
 from experiments import run as experiments
 from geometry import Geometry
-from outputs import (DATA, FIGURE_DIR, GENERATED_DIRS, MANIFEST, ROOT, TEST_RESULTS,
+from outputs import (DATA, FIGURE_DIR, GENERATED_DIRS, GUIDE, MANIFEST, ROOT, TEST_RESULTS,
                      TEX, export, write_csv)
 from probes import evaluate
 from reports import write_sources, compile_all
@@ -36,11 +36,11 @@ def digest(path):
 
 
 def generated_files(root):
-    """Include only catalogued PDFs at the root, never the whole repository."""
+    """Track the catalogued reports directly in guide/ alongside its figures."""
     for part in GENERATED_DIRS:
         yield from (p for p in (root/part).rglob("*") if p.is_file())
     for name, _, _ in CATALOG.values():
-        pdf = root/(name+".pdf")
+        pdf = root/GUIDE/(name+".pdf")
         if pdf.is_file():
             yield pdf
     if (root/TEST_RESULTS).is_file():

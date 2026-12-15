@@ -10,7 +10,7 @@ import tempfile
 import sympy as s
 
 from geometry import n, shift
-from outputs import DATA, FIGURE_DIR, TEX, latex_value
+from outputs import DATA, FIGURE_DIR, GUIDE, TEX, latex_value
 from results import CATALOG, FIGURES
 
 # Layout only. Equation right sides and all test cells come from the run.
@@ -208,6 +208,7 @@ def compile_all(root, jobs, selected=None):
     if not shutil.which("pdflatex"):
         raise RuntimeError("pdfLaTeX is required for PDFs. Use --compute for TeX and data.")
     env = dict(os.environ, SOURCE_DATE_EPOCH="1735689600", FORCE_SOURCE_DATE="1")
+    (root/GUIDE).mkdir(parents=True, exist_ok=True)
 
     def compile_one(number):
         name = CATALOG[number][0]
@@ -221,7 +222,7 @@ def compile_all(root, jobs, selected=None):
                       if "Overfull" in line or "Missing character" in line or "pages," in line]
             if proc.returncode or issues or "(1 page," not in log:
                 return name+"\n"+("\n".join(issues) if issues else log[-900:])
-            shutil.copyfile(Path(temp)/(name+".pdf"), root/(name+".pdf"))
+            shutil.copyfile(Path(temp)/(name+".pdf"), root/GUIDE/(name+".pdf"))
         return None
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
