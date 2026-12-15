@@ -4,4 +4,4 @@
 
 **Which quantity becomes null when the shift has unit magnitude?**
 
-Compare $g_{tt}$ with $g^{tt}$ in the [metric and inverse](../assets/01_metric.pdf). Check the mixed component against the [coordinate entries](../assets/data/metric.csv) and the [normal frame](../assets/data/frame.csv).
+Compare $g_{tt}$ with $g^{tt}$ in the [metric and inverse](pdf/01_metric.pdf). Check the mixed component against the [coordinate entries](../assets/data/metric.csv) and the [normal frame](../assets/data/frame.csv).

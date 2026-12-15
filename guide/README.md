@@ -1,6 +1,6 @@
 # Reading Alcubierre
 
-The page and equation numbers refer to [Alcubierre’s 1994 letter](../README.md#reference). Each section pairs a question with the relevant calculations.
+The page and equation numbers refer to [Alcubierre’s 1994 letter](../README.md#reference). Each section pairs a question with the corresponding [calculations](pdf/), [LaTeX sources](tex/), [figures](figures/) and [data](../assets/data/).
 
 ## The original letter
 

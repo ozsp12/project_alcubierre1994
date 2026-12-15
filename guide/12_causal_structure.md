@@ -4,4 +4,4 @@
 
 **What distinguishes a short round trip from a closed causal curve?**
 
-Use the [causal speed bound](../assets/29_global_hyperbolicity.pdf) to examine a future-directed curve on a finite time interval. Identify the roles of a globally defined time coordinate, complete spatial slices and a bounded shift.
+Use the [causal speed bound](pdf/29_global_hyperbolicity.pdf) to examine a future-directed curve on a finite time interval. Identify the roles of a globally defined time coordinate, complete spatial slices and a bounded shift.

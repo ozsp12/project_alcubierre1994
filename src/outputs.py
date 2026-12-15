@@ -6,7 +6,13 @@ from geometry import shift, n
 import sympy as s
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT/"assets"
+# Relative to the repository or a temporary build directory.
+DATA = Path("assets/data")
+PDF = Path("guide/pdf")
+TEX = Path("guide/tex")
+FIGURE_DIR = Path("guide/figures")
+MANIFEST = Path("guide/manifest.json")
+GENERATED_DIRS = (DATA, PDF, TEX, FIGURE_DIR)
 HEADERS = {
     "trip": "time_years v_s distance_light_years",
     "integrals": "kappa I_wall I_radial abs_E_over_Rv2 thin_abs_E_over_Rv2 relative_error_percent",

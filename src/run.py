@@ -9,7 +9,7 @@ import tempfile
 from checks import Audit, geometry_checks, hypersurface_checks
 from experiments import run as experiments
 from geometry import Geometry
-from outputs import ASSETS, ROOT, export
+from outputs import DATA, FIGURE_DIR, GENERATED_DIRS, MANIFEST, ROOT, TEX, export
 from probes import evaluate
 from reports import write_sources, compile_all
 from results import CATALOG, collect
@@ -36,16 +36,17 @@ def digest(path):
 
 def manifest(root):
     tracked = [*sorted((ROOT/"src").glob("*.py")), ROOT/"requirements.txt"]
+    # Editable guide chapters are independent of the generated calculations.
+    outputs = (p for part in GENERATED_DIRS for p in (root/part).rglob("*") if p.is_file())
     return {
         "generator": "python src/run.py",
         "sources": {p.relative_to(ROOT).as_posix(): digest(p) for p in tracked},
-        "outputs": {p.relative_to(root).as_posix(): digest(p)
-                    for p in sorted(root.rglob("*")) if p.is_file() and p.name != "manifest.json"},
+        "outputs": {p.relative_to(root).as_posix(): digest(p) for p in sorted(outputs)},
     }
 
 
 def verify_assets(root):
-    expected = json.loads((root/"manifest.json").read_text(encoding="utf-8"))
+    expected = json.loads((root/MANIFEST).read_text(encoding="utf-8"))
     actual = manifest(root)
     for group in ("sources", "outputs"):
         left, right = expected[group], actual[group]
@@ -56,17 +57,17 @@ def verify_assets(root):
 
 def generate(folder, calculation, plots=True):
     h, audit, samples, probes, results = calculation
-    export(folder/"data", h, audit, samples, probes, results)
+    export(folder/DATA, h, audit, samples, probes, results)
     write_sources(folder, h, results, audit, probes, samples)
     if plots:
         from figures import draw
-        draw(samples, folder/"figures")
+        draw(samples, folder/FIGURE_DIR)
 
 
-def compare_calculations(folder, assets):
-    for part in ("data", "tex"):
+def compare_calculations(folder, repository):
+    for part in (DATA, TEX):
         fresh = {p.name: digest(p) for p in (folder/part).iterdir()}
-        current = {p.name: digest(p) for p in (assets/part).iterdir()}
+        current = {p.name: digest(p) for p in (repository/part).iterdir()}
         different = [k for k in fresh.keys() | current.keys() if fresh.get(k) != current.get(k)]
         if different:
             raise ValueError(f"Regenerated {part} differs: {sorted(different)}")
@@ -86,7 +87,7 @@ def main():
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     if args.verify:
-        verify_assets(ASSETS)
+        verify_assets(ROOT)
     calculation = calculate()
     audit = calculation[1]
     for kind in ("symbolic", "numerical"):
@@ -98,18 +99,22 @@ def main():
         root = Path(temp)
         generate(root, calculation, plots=not args.verify)
         if args.verify:
-            compare_calculations(root, ASSETS)
+            compare_calculations(root, ROOT)
             print("PASS asset and source hashes, regenerated CSV and TeX.")
             return
         if not args.compute:
             compile_all(root, args.jobs, args.report)
         if not args.report and not args.compute:
             data = json.dumps(manifest(root), indent=2, sort_keys=True)+"\n"
-            (root/"manifest.json").write_bytes(data.encode())
+            (root/MANIFEST).write_bytes(data.encode())
         # Only a full build certifies the complete set. A partial build cannot
         # silently approve old or manually edited outputs.
-        shutil.copytree(root, ASSETS, dirs_exist_ok=True)
-        print("Wrote", sum(p.is_file() for p in root.rglob("*")), "files to assets.")
+        for part in GENERATED_DIRS:
+            if (root/part).exists():
+                shutil.copytree(root/part, ROOT/part, dirs_exist_ok=True)
+        if (root/MANIFEST).exists():
+            shutil.copyfile(root/MANIFEST, ROOT/MANIFEST)
+        print("Wrote", sum(p.is_file() for p in root.rglob("*")), "files to assets/data and guide.")
 
 
 if __name__ == "__main__":

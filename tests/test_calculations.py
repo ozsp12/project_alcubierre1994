@@ -2,6 +2,7 @@
 import csv
 from collections import Counter
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -16,7 +17,7 @@ from geometry import beta, D, n, shift, t, x, y, z
 from experiments import f, df
 from probes import evaluate, POINTS
 from reports import render
-from results import CATALOG
+from results import CATALOG, FIGURES
 from run import calculate, generate, verify_assets, compare_calculations
 
 
@@ -26,6 +27,7 @@ class CalculationTests(unittest.TestCase):
         cls.run_data = calculate()
         cls.h, cls.audit, cls.samples, cls.probes, cls.results = cls.run_data
         cls.assets = ROOT/"assets"
+        cls.guide = ROOT/"guide"
 
     def test_original_shift_and_normal(self):
         h = self.h
@@ -141,7 +143,7 @@ class CalculationTests(unittest.TestCase):
 
     def test_tex_contains_actual_expressions_and_test_ids(self):
         for number, (stem, _, _) in CATALOG.items():
-            source = (self.assets/"tex"/(stem+".tex")).read_text()
+            source = (self.guide/"tex"/(stem+".tex")).read_text()
             self.assertEqual(source, render(number, self.h, self.results[number],
                                             self.audit, self.probes, self.samples))
             self.assertIn(r"g_{tx}=\beta", source)
@@ -149,8 +151,36 @@ class CalculationTests(unittest.TestCase):
             for row in self.audit.rows:
                 if row[0] == number:
                     self.assertIn(row[7]+" & ", source)
-            self.assertTrue((self.assets/(stem+".pdf")).read_bytes().startswith(b"%PDF-"))
+            self.assertTrue((self.guide/"pdf"/(stem+".pdf")).read_bytes().startswith(b"%PDF-"))
         self.assertFalse(list((ROOT/"src").glob("*.tex")))
+
+    def test_data_and_guide_layout(self):
+        self.assertEqual({p.name for p in self.assets.iterdir()}, {"data"})
+        self.assertTrue(all(p.is_file() and p.suffix == ".csv"
+                            for p in (self.assets/"data").iterdir()))
+        names = {entry[0] for entry in CATALOG.values()}
+        for suffix in ("pdf", "tex"):
+            self.assertEqual({p.name for p in (self.guide/suffix).iterdir()},
+                             {name+"."+suffix for name in names})
+        self.assertEqual({p.name for p in (self.guide/"figures").iterdir()},
+                         {name+".png" for name in FIGURES.values()})
+        for number, (stem, _, source) in CATALOG.items():
+            path = self.guide/"tex"/(stem+".tex")
+            text = path.read_text()
+            self.assertIn("assets/data/"+source.replace("_", r"\_")+".csv", text)
+            self.assertTrue((self.assets/"data"/(source+".csv")).is_file())
+            if number in FIGURES:
+                rel = "../figures/"+FIGURES[number]+".png"
+                self.assertIn(rel, text)
+                self.assertTrue((path.parent/rel).is_file())
+
+    def test_local_guide_links(self):
+        for path in [ROOT/"README.md", *self.guide.glob("*.md")]:
+            for target in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
+                if target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                relative = target.split("#", 1)[0]
+                self.assertTrue((path.parent/relative).exists(), f"{path.name}: {target}")
 
     def test_csv_residuals_and_exact_sign(self):
         with (self.assets/"data/metric.csv").open(newline="") as fobj:
@@ -165,15 +195,20 @@ class CalculationTests(unittest.TestCase):
             self.assertLessEqual(abs(float(r["signed_residual"])),float(r["tolerance"]))
 
     def test_rebuild_and_tamper_detection(self):
-        verify_assets(self.assets)
+        verify_assets(ROOT)
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
+            (out/"guide").mkdir()
+            section = out/"guide"/"01_local_measurements.md"
+            section.write_text("Editable chapter")
             generate(out, self.run_data, plots=False)
-            compare_calculations(out, self.assets)
-            path = out/"tex"/"01_metric.tex"
+            self.assertEqual(section.read_text(), "Editable chapter")
+            self.assertEqual({p.name for p in (out/"assets").iterdir()}, {"data"})
+            compare_calculations(out, ROOT)
+            path = out/"guide"/"tex"/"01_metric.tex"
             path.write_text(path.read_text().replace(r"g_{tx}=\beta", r"g_{tx}=-\beta"))
             with self.assertRaisesRegex(ValueError, "01_metric"):
-                compare_calculations(out, self.assets)
+                compare_calculations(out, ROOT)
 
 
 if __name__ == "__main__":

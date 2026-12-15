@@ -4,4 +4,4 @@
 
 **Why do the longitudinal derivatives cancel in the normal energy density?**
 
-Compute $K^2$ and $K_{ij}K^{ij}$ from the [extrinsic curvature](../assets/13_extrinsic_curvature.pdf). Count both off-diagonal entries of each pair before applying the [Hamiltonian constraint](../assets/18_hamiltonian.pdf).
+Compute $K^2$ and $K_{ij}K^{ij}$ from the [extrinsic curvature](pdf/13_extrinsic_curvature.pdf). Count both off-diagonal entries of each pair before applying the [Hamiltonian constraint](pdf/18_hamiltonian.pdf).

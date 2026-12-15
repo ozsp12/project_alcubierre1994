@@ -10,6 +10,7 @@ import tempfile
 import sympy as s
 
 from geometry import X, beta, n, shift
+from outputs import DATA, PDF, TEX
 from results import CATALOG, FIGURES
 
 # Layout only. Equation right sides and all test cells come from the run.
@@ -199,16 +200,17 @@ def render(number, h, rows, audit, probes, samples):
         width = {14: ".72", 28: ".70", 30: ".71", 32: ".72", 33: ".79"}.get(number, ".84")
         parts.extend([r"\par\vspace{6pt}\centerline{\includegraphics[width="+width+
                       r"\linewidth]{../figures/"+FIGURES[number]+r".png}}"])
+    data = DATA.as_posix()+"/"
     parts.extend([r"\vfill", checks(tests),
                   r"\vspace{7pt}{\footnotesize\sffamily\color{muted}"+
-                  r"\texttt{data/"+escape(source)+r".csv}\hfill\texttt{data/residuals.csv}"+
-                  r"\quad/\quad\texttt{data/verification.csv}\par}",
+                  r"\texttt{"+data+escape(source)+r".csv}\hfill\texttt{"+data+r"residuals.csv}"+
+                  r"\quad/\quad\texttt{"+data+r"verification.csv}\par}",
                   r"\end{document}", ""])
     return "\n".join(parts)
 
 
 def write_sources(root, h, results, audit, probes, samples):
-    destination = root/"tex"
+    destination = root/TEX
     destination.mkdir(parents=True, exist_ok=True)
     for number, (stem, _, _) in CATALOG.items():
         text = render(number, h, results[number], audit, probes, samples)
@@ -219,20 +221,21 @@ def compile_all(root, jobs, selected=None):
     if not shutil.which("pdflatex"):
         raise RuntimeError("pdfLaTeX is required for PDFs. Use --compute for TeX and data.")
     env = dict(os.environ, SOURCE_DATE_EPOCH="1735689600", FORCE_SOURCE_DATE="1")
+    (root/PDF).mkdir(parents=True, exist_ok=True)
 
     def compile_one(number):
         name = CATALOG[number][0]
         with tempfile.TemporaryDirectory() as temp:
             proc = subprocess.run(["pdflatex", "-no-shell-escape", "-halt-on-error",
                                    "-interaction=nonstopmode", "-output-directory="+temp, name+".tex"],
-                                  cwd=root/"tex", env=env, capture_output=True, text=True,
+                                  cwd=root/TEX, env=env, capture_output=True, text=True,
                                   errors="replace")
             log = proc.stdout
             issues = [line for line in log.splitlines()
                       if "Overfull" in line or "Missing character" in line or "pages," in line]
             if proc.returncode or issues or "(1 page," not in log:
                 return name+"\n"+("\n".join(issues) if issues else log[-900:])
-            shutil.copyfile(Path(temp)/(name+".pdf"), root/(name+".pdf"))
+            shutil.copyfile(Path(temp)/(name+".pdf"), root/PDF/(name+".pdf"))
         return None
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
