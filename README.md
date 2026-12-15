@@ -1,37 +1,39 @@
 # The Alcubierre warp drive
 
-[Python](src/) · [Tests](tests/) · [Calculated results](assets/) · [Generated LaTeX](assets/tex/) · [Verification results](assets/data/verification.csv) · [Exact component comparisons](assets/data/probes.csv)
+This study reconstructs the spacetime proposed by Miguel Alcubierre in 1994 [1] using the $3+1$ formalism. How can the central observer follow a [timelike geodesic](assets/12_eulerian.pdf) with an arbitrarily prescribed coordinate velocity? What [stress tensor](assets/05_einstein.pdf) does the geometry require? Which parts of the moving wall can a [light signal from the center](assets/28_horizons.pdf) reach?
+
+The analysis takes the geometry as given and assumes constant bubble speed when locating stationary horizons. The physical source, formation and dynamical stability of the bubble lie outside its scope.
+
+## Geometry and Eulerian observers
+
+We use $G=c=1$, signature $(-,+,+,+)$ and $\Lambda=0$. With Euclidean spatial slices, unit lapse and a shift along the $x$ axis, Alcubierre's [metric](assets/01_metric.pdf) takes the form
 
 $$
-ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad \beta=\beta^x=-v_s(t)f(r_s).
+ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad
+\beta=\beta^x=-v_s(t)f(r_s).
 $$
 
-**Original publication**  
+The center moves with coordinate velocity $v_s=\dot x_s$. The [shape function](assets/11_shape_function.pdf) $f$ depends on $r_s^2=\xi^2+y^2+z^2$, where $\xi=x-x_s(t)$. For Eulerian observers with four-velocity $n=\partial_t-\beta\partial_x$, the [expansion](assets/14_expansion.pdf) and [energy density](assets/21_energy_density.pdf) are
+
+$$
+\Theta=-\partial_x\beta,\qquad
+\mathcal E=T_{ab}n^a n^b
+=-\frac{(\partial_y\beta)^2+(\partial_z\beta)^2}{32\pi}.
+$$
+
+![Expansion and Eulerian energy density through the bubble center. P is on the forward axis and Q is on the equator.](assets/figures/wall_maps.png)
+
+*Cross section at $z=0$ for $v_s=1$ and $\sigma R=8$.* At P the longitudinal gradient produces contraction while the energy density vanishes. At Q the expansion vanishes and the energy density is most negative on the same sphere.
+
+The [study guide](guide/) pairs each topic with the corresponding [calculations](assets/). Independent [tests](tests/) compare the [symbolic tensors](src/geometry.py) with [exact component values](assets/data/probes.csv) at three points for a polynomial shift.
+
+## Reference
+
 [1] M. Alcubierre, “The warp drive: hyper-fast travel within general relativity,” *Classical and Quantum Gravity* **11** (5), L73–L77 (1994). [DOI 10.1088/0264-9381/11/5/001](https://doi.org/10.1088/0264-9381/11/5/001) · [Open preprint](https://arxiv.org/abs/gr-qc/0009013)
-
-~~~bash
-python -m pip install -r requirements.txt
-python src/run.py
-python -m unittest discover -s tests -v
-python src/run.py --verify
-~~~
 
 ## About the author
 
-**Dr. Osvaldo L. Santos-Pereira**
-
+**Dr. Osvaldo L. Santos-Pereira**  
 Physics Institute, Universidade Federal do Rio de Janeiro (UFRJ), Rio de Janeiro, Brazil.
 
-<a href="mailto:olsp@if.ufrj.br">✉</a> **E-mail:** [olsp@if.ufrj.br](mailto:olsp@if.ufrj.br)  
-<a href="https://ozsp12.github.io/">🌐</a> **Academic website:** [https://ozsp12.github.io/](https://ozsp12.github.io/)  
-<a href="http://lattes.cnpq.br/6730251976463283">🎓</a> **Lattes CV:** [http://lattes.cnpq.br/6730251976463283](http://lattes.cnpq.br/6730251976463283)  
-<a href="https://orcid.org/0000-0003-2231-517X"><img src="https://cdn.simpleicons.org/orcid/A6CE39" height="22" alt="ORCID" align="absmiddle"></a> **ORCID:** [https://orcid.org/0000-0003-2231-517X](https://orcid.org/0000-0003-2231-517X)  
-<a href="https://scholar.google.com/citations?user=HIZp0X8AAAAJ&amp;hl=en"><img src="https://cdn.simpleicons.org/googlescholar/4285F4" height="22" alt="Google Scholar" align="absmiddle"></a> **Google Scholar:** [https://scholar.google.com/citations?user=HIZp0X8AAAAJ&hl=en](https://scholar.google.com/citations?user=HIZp0X8AAAAJ&hl=en)  
-<a href="https://www.researchgate.net/profile/Osvaldo-Santos-Pereira"><img src="https://cdn.simpleicons.org/researchgate/00CCBB" height="22" alt="ResearchGate" align="absmiddle"></a> **ResearchGate:** [https://www.researchgate.net/profile/Osvaldo-Santos-Pereira](https://www.researchgate.net/profile/Osvaldo-Santos-Pereira)  
-<a href="https://github.com/ozsp12"><img src="https://cdn.simpleicons.org/github/888888" height="22" alt="GitHub" align="absmiddle"></a> **GitHub:** [https://github.com/ozsp12](https://github.com/ozsp12)  
-<a href="https://br.linkedin.com/in/ozsp12">in</a> **LinkedIn:** [https://br.linkedin.com/in/ozsp12](https://br.linkedin.com/in/ozsp12)  
-<a href="https://substack.com/@olsp1982"><img src="https://cdn.simpleicons.org/substack/FF6719" height="22" alt="Substack" align="absmiddle"></a> **Substack:** [https://substack.com/@olsp1982](https://substack.com/@olsp1982)  
-<a href="https://medium.com/@ozsp12"><img src="https://cdn.simpleicons.org/medium/888888" height="22" alt="Medium" align="absmiddle"></a> **Medium:** [https://medium.com/@ozsp12](https://medium.com/@ozsp12)  
-<a href="https://www.youtube.com/@ozlsp12"><img src="https://cdn.simpleicons.org/youtube/FF0000" height="22" alt="YouTube" align="absmiddle"></a> **YouTube (Education):** [https://www.youtube.com/@ozlsp12](https://www.youtube.com/@ozlsp12)  
-<a href="https://www.youtube.com/@olsp1982"><img src="https://cdn.simpleicons.org/youtube/FF0000" height="22" alt="YouTube" align="absmiddle"></a> **YouTube (Research):** [https://www.youtube.com/@olsp1982](https://www.youtube.com/@olsp1982)  
-<a href="https://x.com/ozsp12"><img src="https://cdn.simpleicons.org/x/888888" height="22" alt="X" align="absmiddle"></a> **X:** [https://x.com/ozsp12](https://x.com/ozsp12)
+[olsp@if.ufrj.br](mailto:olsp@if.ufrj.br) · [Academic website](https://ozsp12.github.io/) · [ORCID](https://orcid.org/0000-0003-2231-517X) · [Lattes CV](http://lattes.cnpq.br/6730251976463283) · [Google Scholar](https://scholar.google.com/citations?user=HIZp0X8AAAAJ&hl=en) · [ResearchGate](https://www.researchgate.net/profile/Osvaldo-Santos-Pereira)
