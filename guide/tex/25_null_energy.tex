@@ -1,58 +1,29 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{25}{Energy conditions}{The null energy condition}{Why do the two axial light directions suffice to detect a generic violation?}
 
-\pdfinfo{/Title (Null energy condition) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 25}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Null energy condition\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Computed expressions}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{\textsf{\small G plus}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta_{y}^{2} - \beta_{yy} - \beta_{z}^{2} - \beta_{zz}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small G minus}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta_{y}^{2} + \beta_{yy} - \beta_{z}^{2} + \beta_{zz}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small G mean}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta_{y}^{2} - \beta_{z}^{2}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{$G_{0}$}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & a & p & r\\a & 0 & u & v\\p & u & w & 0\\r & v & 0 & w\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small poles}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}2 a & 2 p + 2 u & 2 r + 2 v & - 2 a & 2 p - 2 u & 2 r - 2 v\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small coefficients}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}a & p & r & u & v\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small solution}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small G poles}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0 & 0\\0 & 0 & 0 & 0\\0 & 0 & w & 0\\0 & 0 & 0 & w\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{$w$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small condition}}\makebox[.045\linewidth][l]{$=$}\fit{0 \leq w}\par\vspace{10pt plus .10fill}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-25.01 & Both null norms & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
-25.02 & Signed null contractions & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
-25.03 & Null directional average & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-25.04 & Pointwise zero gradient form & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
-25.05 & Values and first derivatives at both poles & 6 & 0 & exact & \textbf{\color{teal}PASS}\\
-25.06 & Necessary vanishing coefficients & 5 & 0 & exact & \textbf{\color{teal}PASS}\\
-25.07 & Saturation with transverse null vector & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/einstein.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The null energy condition requires $G(k,k)\ge0$ for every null vector $k$ when $G_{\rm N}=c=1$ and $\Lambda=0$. Homogeneity allows a future null vector to be rescaled to unit time component in an orthonormal frame.
+
+\convention
+Use $\met$ and $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$ in order $x,y,z$. Write $q=\beta_y^2+\beta_z^2$, $L=\beta_{yy}+\beta_{zz}$ and $w=\partial_x(\beta_t-\beta\beta_x)$. Subscripts denote derivatives.
+
+\calculation
+For $k_\pm=\eh0\pm\eh1$ use the entries $G_{\hat0\hat0}=-q/4$, $G_{\hat1\hat1}=-3q/4$ and $G_{\hat0\hat1}=-L/2$. Bilinearity gives
+\be\label{eq:null}
+ G(k_\pm,k_\pm)=-q\mp L,\qquad
+ \frac{G(k_+,k_+)+G(k_-,k_-)}{2}=-q .
+\ee
+A negative mean forces at least one negative contraction. When $q=0$, both axial values must vanish for the condition to hold, so $L=0$. To test nearby directions put
+\be\label{eq:cap}
+ k_\pm(l,m)=(1,\pm\sqrt{1-l^2-m^2},l,m).
+\ee
+A differentiable nonnegative function vanishing at a pole has zero first derivatives there. Differentiating $G(k_\pm,k_\pm)$ in $l,m$ at the origin of \eqref{eq:cap} gives $2(G_{\hat0\hat A}\pm G_{\hat1\hat A})=0$ for $A=2,3$.
+
+\results
+Both signs force each mixed entry to vanish separately. For $q=0$ the transverse block is already $w$ times the identity, leaving $G(k,k)=w(l^2+m^2)$. Thus the condition holds precisely for the reduced frame matrix $\diag(0,0,w,w)$ with $w\ge0$.
+
+\verification
+With $\beta=ay$ one has $L=0$ and $q=a^2$. Both axial contractions in \eqref{eq:null} equal $-a^2$. For the reduced matrix, testing the transverse direction $(1,0,1,0)$ gives $w$ and checks the remaining sign bound.
 \end{document}

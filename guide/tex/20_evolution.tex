@@ -1,49 +1,33 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{20}{Spatial evolution}{Evolution of extrinsic curvature}{Why does a tensor acquire additional terms under transport by the shift?}
 
-\pdfinfo{/Title (Spatial evolution) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 20}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Spatial evolution\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Spatial components / x, y, z}
-\begingroup
-\small
-\noindent\makebox[.21\linewidth][l]{\textsf{\small dt K}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\beta_{tx} & \frac{\beta_{ty}}{2} & \frac{\beta_{tz}}{2}\\\frac{\beta_{ty}}{2} & 0 & 0\\\frac{\beta_{tz}}{2} & 0 & 0\end{matrix}\right)}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Lie K}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\beta \beta_{xx} + 2 \beta_{x}^{2} & \frac{\beta \beta_{xy}}{2} + \frac{3 \beta_{x} \beta_{y}}{2} & \frac{\beta \beta_{xz}}{2} + \frac{3 \beta_{x} \beta_{z}}{2}\\\frac{\beta \beta_{xy}}{2} + \frac{3 \beta_{x} \beta_{y}}{2} & \beta_{y}^{2} & \beta_{y} \beta_{z}\\\frac{\beta \beta_{xz}}{2} + \frac{3 \beta_{x} \beta_{z}}{2} & \beta_{y} \beta_{z} & \beta_{z}^{2}\end{matrix}\right)}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small evolution}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}- \beta \beta_{xx} + \beta_{tx} - 2 \beta_{x}^{2} & - \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \frac{3 \beta_{x} \beta_{y}}{2} & - \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \frac{3 \beta_{x} \beta_{z}}{2}\\- \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \frac{3 \beta_{x} \beta_{y}}{2} & - \beta_{y}^{2} & - \beta_{y} \beta_{z}\\- \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \frac{3 \beta_{x} \beta_{z}}{2} & - \beta_{y} \beta_{z} & - \beta_{z}^{2}\end{matrix}\right)}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small source}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}- \beta \beta_{xx} + \beta_{tx} - 2 \beta_{x}^{2} & - \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \frac{3 \beta_{x} \beta_{y}}{2} & - \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \frac{3 \beta_{x} \beta_{z}}{2}\\- \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \frac{3 \beta_{x} \beta_{y}}{2} & - \beta_{y}^{2} & - \beta_{y} \beta_{z}\\- \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \frac{3 \beta_{x} \beta_{z}}{2} & - \beta_{y} \beta_{z} & - \beta_{z}^{2}\end{matrix}\right)}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small residual}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{matrix}\right)}\par\vspace{2.5pt}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-20.01 & Extrinsic curvature evolution & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
-20.02 & Spatial metric evolution & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The rate of change of spatial curvature data relative to the normal flow involves $\mathcal D K_{ij}=(\partial_t-\Lieb)K_{ij}$. The Lie derivative transports both arguments of the bilinear form $K$. A directional derivative of its entries would omit that transport.
+
+\convention
+Use $\met$ with $c=1$, $\gamma_{ij}=\delta_{ij}$, $\bx=\beta\partial_x$ and $K_{ij}=-\tfrac12(\mathcal L_n\gamma)_{ij}$ for $n=\partial_t-\bx$. Let $D=\partial_t-\beta\partial_x$ act on scalar entries and write $\beta_i=\partial_i\beta$. Here $R_{ij}$ is a block of the four-dimensional Ricci tensor.
+
+\calculation
+For spatial Cartesian indices the two argument corrections are explicit,
+\be\label{eq:lie}
+ \mathcal D K_{ij}=D K_{ij}-K_{xj}\beta_i-K_{ix}\beta_j .
+\ee
+Use $K_{xx}=\beta_x$, $K_{xA}=\beta_A/2$ and $K_{AC}=0$ with $A,C=y,z$. Even the last zero block has a nontrivial derivative under \eqref{eq:lie}. Its two corrections each give $-\beta_A\beta_C/2$.
+
+\results
+Evaluation of all three types of entries yields
+\begin{align}
+ \mathcal D K_{xx}&=D\beta_x-2\beta_x^2,\label{eq:long}\\
+ \mathcal D K_{xA}&=\tfrac12D\beta_A-\tfrac32\beta_x\beta_A,\qquad
+ \mathcal D K_{AC}=-\beta_A\beta_C .\label{eq:trans}
+\end{align}
+The same evolution follows from the spatial projection of the Ricci equations for unit lapse and zero intrinsic spatial curvature,
+\be\label{eq:ric}
+ \mathcal D K_{ij}=K K_{ij}-2K_{ik}K^k{}_j-R_{ij},\qquad K=\gamma^{ij}K_{ij}.
+\ee
+
+\verification
+For the $yy$ entry, $K K_{yy}=0$, $2K_{yk}K^k{}_y=\beta_y^2/2$ and $R_{yy}=\beta_y^2/2$. The sum in \eqref{eq:ric} is $-\beta_y^2$, agreeing with \eqref{eq:trans}. The independent trace reversal $R_{ij}=G_{ij}-\gamma_{ij}G^\mu{}_\mu/2$ checks the spatial curvature term.
 \end{document}

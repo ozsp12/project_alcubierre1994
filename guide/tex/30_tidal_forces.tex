@@ -1,60 +1,25 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{30}{Geodesic deviation}{Tidal curvature}{What does a negative tidal eigenvalue mean for two nearby observers?}
 
-\pdfinfo{/Title (Tidal spectrum) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 30}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Tidal spectrum\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Computed expressions}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{\textsf{\small R i0j0}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4} & - \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \beta_{x} \beta_{y} & - \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \beta_{x} \beta_{z}\\- \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \beta_{x} \beta_{y} & - \frac{3 \beta_{y}^{2}}{4} & - \frac{3 \beta_{y} \beta_{z}}{4}\\- \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \beta_{x} \beta_{z} & - \frac{3 \beta_{y} \beta_{z}}{4} & - \frac{3 \beta_{z}^{2}}{4}\end{matrix}\right)}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small trace}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{2} - \frac{\beta_{z}^{2}}{2}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Ric nn}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{2} - \frac{\beta_{z}^{2}}{2}}\par\vspace{7pt}
-\endgroup
-\block{Tidal eigenvalues / unit radius and speed}
-{\small\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}\toprule
-\textsf{y/R} & \textsf{Mode 1} & \textsf{Mode 2} & \textsf{Mode 3} & \textsf{Trace} & \textsf{Ricci nn}\\\midrule
-0.25 & -0.00000 & 0.00000 & 0.00000 & -0.00000 & -0.00000\\
-0.50 & -0.00002 & 0.00000 & 0.00000 & -0.00002 & -0.00002\\
-0.75 & -0.05990 & 0.00000 & 0.01319 & -0.04671 & -0.04671\\
-1.00 & -12.00001 & 0.00000 & 2.00000 & -10.00000 & -10.00000\\
-1.25 & -0.20205 & -0.05990 & 0.00000 & -0.26195 & -0.26195\\
-1.50 & -0.00357 & -0.00002 & 0.00000 & -0.00359 & -0.00359\\
-1.75 & -0.00006 & -0.00000 & 0.00000 & -0.00006 & -0.00006\\
-\bottomrule\end{tabular*}\par}
-\par\vspace{6pt}\centerline{\includegraphics[width=.71\linewidth]{../../assets/figures/tides.png}}
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-30.01 & Tidal symmetry and trace & 10 & 0 & exact & \textbf{\color{teal}PASS}\\
-30.02 & Tides from the normal evolution & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
-30.03 & Tidal trace on the equator & 151 & 1.776e-15 & 1.0e-11 & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/tides.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The instantaneous tidal matrix in a freely falling observer's rest frame is $\mathcal R_{ij}=R_{\hat i\hat0\hat j\hat0}$. For a separation vector $s$, geodesic deviation in a parallel transported frame gives $\mathrm{d}^2s^{\hat i}/\dd\tau^2=-\mathcal R^i{}_j s^{\hat j}$. A negative eigenvalue produces stretching along its eigenvector.
+
+\convention
+Use $\met$ with $c=1$, $\eh0=n=\partial_t-\beta\partial_x$ and $\eh i=\partial_i$ at the event. Take $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Write $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$.
+
+\calculation
+The longitudinal diagonal entry is $Q+q/4$. The transverse block is $-3\beta_A\beta_C/4$ for $A,C=y,z$. Its trace is $-3q/4$. As the matrix is symmetric, an orthogonal rotation diagonalizes it without changing this sum,
+\be\label{eq:tides}
+ \lambda_1+\lambda_2+\lambda_3=Q+\tfrac14q-\tfrac34 q
+ =Q-\tfrac12 q=R(n,n).
+\ee
+
+\results
+For $\beta=-v_s f(r_s)$ we evaluate the spectrum along the equator. Large gradients near the wall produce sharply varying relative accelerations. The trace in \eqref{eq:tides} alone cannot show the opposite signs of individual modes.
+\diagram{.76}{tides}{Dimensionless eigenvalues at $x=x_s$, $z=0$, $v_s=1$, $\sigma R=8$. The dotted line marks $y=R$.}
+
+\verification
+At $y=R$, the three values of $R^2\lambda_i$ are approximately $-12$, $0$ and $2$. The sum is $-10$, consistent with the direct Ricci projection. The factor $R^2$ matters when comparing bubbles of different physical radii.
 \end{document}

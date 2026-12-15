@@ -19,8 +19,10 @@ report,test,method,scalar_entries,max_abs_residual,tolerance,status,id
 4,Frame contraction,symbolic,16,0,0,PASS,04.03
 4,Rational stencil / Ricci,symbolic,48,0,0,PASS,04.04
 5,Closed frame components,symbolic,16,0,0,PASS,05.01
-5,Einstein trace and symmetry,symbolic,17,0,0,PASS,05.02
-5,Rational stencil / Einstein,symbolic,48,0,0,PASS,05.03
+5,Inverse tetrad transformation,symbolic,16,0,0,PASS,05.02
+5,Normal and mixed projections,symbolic,4,0,0,PASS,05.03
+5,Einstein trace and symmetry,symbolic,17,0,0,PASS,05.04
+5,Rational stencil / Einstein,symbolic,48,0,0,PASS,05.05
 6,Frame trace and scalar formula,symbolic,2,0,0,PASS,06.01
 6,Uniform translation is flat,symbolic,256,0,0,PASS,06.02
 6,Rational stencil / scalar,symbolic,3,0,0,PASS,06.03
@@ -38,7 +40,7 @@ report,test,method,scalar_entries,max_abs_residual,tolerance,status,id
 9,First Bianchi identity,symbolic,256,0,0,PASS,09.01
 9,Second Bianchi identity,symbolic,64,0,0,PASS,09.02
 10,Divergence of the mixed Einstein tensor,symbolic,4,0,0,PASS,10.01
-10,Trace reversed conservation,symbolic,4,0,0,PASS,10.02
+10,Contracted Ricci identity,symbolic,4,0,0,PASS,10.02
 11,Profile identity,symbolic,1,0,0,PASS,11.01
 11,"Central value, slope and far limit",symbolic,3,0,0,PASS,11.02
 11,"Thin wall at half radius, wall and twice radius",symbolic,3,0,0,PASS,11.03

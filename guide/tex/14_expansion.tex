@@ -1,54 +1,26 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{14}{Eulerian observers}{Expansion and contraction}{Where does a small volume of freely falling observers grow?}
 
-\pdfinfo{/Title (Expansion scalar) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 14}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Expansion scalar\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Computed expressions}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{$\Theta$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta_{x}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small minus trace}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta_{x}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$\xi$}\makebox[.045\linewidth][l]{$=$}\fit{x - x_{s}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$r_{s}$}\makebox[.045\linewidth][l]{$=$}\fit{\sqrt{\xi^{2} + y^{2} + z^{2}}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{${f}'$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{d}{d r} f{\left(r \right)}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$\Theta_{s}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{{f}' v_{s} \xi}{r_{s}}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Theta reflected}}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{{f}' v_{s} \xi}{r_{s}}}\par\vspace{7pt}
-\endgroup
-\par\vspace{6pt}\centerline{\includegraphics[width=.72\linewidth]{../../assets/figures/expansion_surface.png}}
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-14.01 & Divergence, unit lapse and trace & 3 & 0 & exact & \textbf{\color{teal}PASS}\\
-14.02 & Chain rule at fixed center & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-14.03 & Oddness about center & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-14.04 & Odd angular integral of expansion & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-14.05 & Radial contraction & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The expansion $\Theta=\nabla_\mu n^\mu$ measures the fractional change of a small proper volume transported by the normal observers, $\Theta=V^{-1}\dd V/\dd\tau$.
+
+\convention
+Use $\met$, $c=1$, $n=\partial_t-\beta\partial_x$ and $\beta=-v_s f(r_s)$. Set $\xi=x-x_s(t)$, $v_s=\dot x_s>0$, $r_s^2=\xi^2+y^2+z^2$ and $f'=\dd f/\dd r_s$. The profile decreases with radius.
+
+\calculation
+The metric determinant is $-1$, so the volume factor in the divergence is constant. At fixed time $v_s$ is constant in space and $\partial_x r_s=\xi/r_s$. Consequently
+\be\label{eq:theta}
+ \Theta=\frac{\partial_\mu(\sqrt{-g}\,n^\mu)}{\sqrt{-g}}
+       =-\partial_x\beta=v_s\frac{\xi}{r_s}f'(r_s).
+\ee
+At a smooth center $f'(0)=0$ and continuity gives $\Theta=0$.
+
+\results
+Equation \eqref{eq:theta} gives contraction ahead of the center and expansion behind it. Across the equator the radial slope is transverse, so the expansion vanishes there even inside the wall.
+\diagram{.60}{expansion_surface}{The height represents $R\Theta$ at $z=0$, $v_s=1$, $\sigma R=8$. Motion is to the right.}
+
+\verification
+Reflect $\xi\mapsto-\xi$. The radius and slope are unchanged, while $\Theta$ changes sign. Its integral over any sphere centered on the bubble is zero. This cancellation compares opposite locations at the same time and allows local volume changes.
 \end{document}

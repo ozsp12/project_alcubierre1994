@@ -83,6 +83,10 @@ def geometry_checks(h, audit):
     zero(4, "Frame contraction", h.Ric-matrix(4, lambda i, j:
          sum(sign[m]*h.Rf[m, i, m, j] for m in I)))
     zero(5, "Closed frame components", h.G-target_einstein())
+    zero(5, "Inverse tetrad transformation", P.inv().T*h.G*P.inv()-h.einstein)
+    zero(5, "Normal and mixed projections", [
+        h.G[0,0]-h.einstein[0,0]+2*beta*h.einstein[0,1]-beta**2*h.einstein[1,1],
+        *(h.G[0,i]-h.einstein[0,i]+beta*h.einstein[1,i] for i in (1,2,3))])
     zero(5, "Einstein trace and symmetry", [s.trace(eta*h.G)+h.scalar,
                                             *list(h.einstein-h.einstein.T)])
     zero(6, "Frame trace and scalar formula", [h.scalar-s.trace(eta*h.Ric), h.scalar+2*F-q/2])
@@ -96,9 +100,9 @@ def geometry_checks(h, audit):
     zero(8, "Four dimensional scalar decomposition", inv["Kretschmann"]-inv["Weyl_squared"]
          -2*inv["Ricci_squared"]+inv["R"]**2/3)
     # A separate raising-and-contraction in coordinates tests the Lorentzian signs.
-    for name, T in (("Kretschmann", R), ("Weyl_squared", h.weyl)):
-        raised = in_frame(T, u)
-        zero(8, name.replace("_", " ")+" in coordinates", inv[name]-sum(T[k]*v for k, v in raised.items()))
+    for name, tensor in (("Kretschmann", R), ("Weyl_squared", h.weyl)):
+        raised = in_frame(tensor, u)
+        zero(8, name.replace("_", " ")+" in coordinates", inv[name]-sum(tensor[k]*v for k, v in raised.items()))
     zero(8, "Ricci norm in coordinates", inv["Ricci_squared"]-s.trace((u*h.ricci)**2))
     h.cyclic = [s.expand(v+R[a,c,d,b]+R[a,d,b,c]) for (a,b,c,d), v in R.items()]
     h.cycles = dict(h.differential_bianchi(split=True))
@@ -110,7 +114,7 @@ def geometry_checks(h, audit):
         sum(u[i, k]*(h.ricci[i, j].diff(X[k])
             -sum(C[m, k, i]*h.ricci[m, j]+C[m, k, j]*h.ricci[i, m] for m in I))
             for i, k in product(I, repeat=2)) for j in I]).applyfunc(s.expand)
-    zero(10, "Trace reversed conservation", h.ricci_divergence
+    zero(10, "Contracted Ricci identity", h.ricci_divergence
          -s.Matrix([h.scalar.diff(w)/2 for w in X]))
 
 
@@ -141,8 +145,9 @@ def hypersurface_checks(h, audit):
     zero(19, "Codazzi equation", (h.Rf[0, i+1, j+1, k+1]
          -K[i, k].diff(spatial[j])+K[i, j].diff(spatial[k]) for i, j, k in product(J, repeat=3)))
 
-    rhs = (s.trace(K)*K-2*K*K-8*s.pi*h.S
-           +4*s.pi*(s.trace(h.S)-h.energy)*s.eye(3))
+    # Compute the spatial Ricci block independently by trace reversing G.
+    spatial_ricci = h.G[1:, 1:] - s.trace(eta*h.G)*s.eye(3)/2
+    rhs = s.trace(K)*K - 2*K*K - spatial_ricci
     zero(20, "Extrinsic curvature evolution", h.evolution-rhs)
     zero(20, "Spatial metric evolution", matrix(3, lambda i, j:
          shift[i].diff(spatial[j])+shift[j].diff(spatial[i]))-2*K)
@@ -216,30 +221,30 @@ def pointwise_conditions(h, audit):
                                               -2*a, 2*(p-u), 2*(r-v)])])
     solution, = s.linsolve(poles, a, p, r, u, v)
     zero(25, "Necessary vanishing coefficients", solution)
-    T = general.subs(dict(zip((a, p, r, u, v), solution)))
+    reduced_G = general.subs(dict(zip((a, p, r, u, v), solution)))
     U = s.Matrix(s.symbols("U0:4", real=True))
     zero(23, "Timelike contraction in exceptional case",
-         (U.T*T*U)[0]-w*(U[2]**2+U[3]**2))
-    zero(24, "Transverse flux in exceptional case", -eta*T*U-s.Matrix([0, 0, -w*U[2], -w*U[3]]))
-    rev = T-eta*s.trace(eta*T)/2
+         (U.T*reduced_G*U)[0]-w*(U[2]**2+U[3]**2))
+    zero(24, "Transverse flux in exceptional case", -eta*reduced_G*U-s.Matrix([0, 0, -w*U[2], -w*U[3]]))
+    rev = reduced_G-eta*s.trace(eta*reduced_G)/2
     zero(26, "Trace reversal in exceptional case", (U.T*rev*U)[0]-w*(U[0]**2-U[1]**2))
 
     transverse = s.Matrix([1, 0, 1, 0])
-    bound = s.solve_univariate_inequality((transverse.T*T*transverse)[0] >= 0, w)
+    bound = s.solve_univariate_inequality((transverse.T*reduced_G*transverse)[0] >= 0, w)
     observer = s.Matrix([2, 0, 1, 0])
-    flux = -eta*T*observer
+    flux = -eta*reduced_G*observer
     flux_norm = (flux.T*eta*flux)[0]
     allowed, = s.solve(flux_norm, w)
     zero(24, "Flux norm for a transverse observer", [flux_norm-w**2, allowed])
-    zero(25, "Saturation with transverse null vector", (transverse.T*T*transverse)[0]-w)
+    zero(25, "Saturation with transverse null vector", (transverse.T*reduced_G*transverse)[0]-w)
     return {
-        23: [("G_poles", T), ("w", F), ("condition", bound), ("G(U,U)", s.factor((U.T*T*U)[0]))],
-        24: [("G_poles", T), ("w", F), ("flux(U)", -eta*T*U),
+        23: [("G_poles", reduced_G), ("w", F), ("condition", bound), ("G(U,U)", s.factor((U.T*reduced_G*U)[0]))],
+        24: [("G_poles", reduced_G), ("w", F), ("flux(U)", -eta*reduced_G*U),
              ("observer", observer.T), ("flux norm", flux_norm), ("w_allowed", allowed),
-             ("G_allowed", T.subs(w, allowed))],
+             ("G_allowed", reduced_G.subs(w, allowed))],
         25: [("G_0", general), ("poles", s.Matrix(poles).T),
              ("coefficients", s.Matrix([a,p,r,u,v]).T), ("solution", s.Matrix(solution).T),
-             ("G_poles", T), ("w", F), ("condition", bound)],
-        26: [("G_poles", T), ("w", F), ("condition", bound), ("Ric_allowed", rev),
+             ("G_poles", reduced_G), ("w", F), ("condition", bound)],
+        26: [("G_poles", reduced_G), ("w", F), ("condition", bound), ("Ric_allowed", rev),
              ("Ric(U,U)", s.factor((U.T*rev*U)[0]))],
     }

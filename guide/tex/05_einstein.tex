@@ -1,62 +1,35 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{05}{Curvature}{The Einstein tensor}{Which component describes what an Eulerian observer measures?}
 
-\pdfinfo{/Title (Einstein tensor) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 05}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Einstein tensor\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Normal frame / upper triangle}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{$G_{00}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{01}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{02}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta_{xy}}{2}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{03}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta_{xz}}{2}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{11}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{3 \beta_{y}^{2}}{4} - \frac{3 \beta_{z}^{2}}{4}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{12}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{13}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{22}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{23}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta_{y} \beta_{z}}{2}}\par\vspace{7pt}
-\noindent\makebox[.21\linewidth][l]{$G_{33}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4}}\par\vspace{7pt}
-\endgroup
-\block{Exact probes / largest absolute component at each point}
-{\small\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
-\textsf{Quantity} & \textsf{(t, x, y, z)} & \textsf{Shift} & \textsf{Symbolic} & \textsf{Stencil} & \textsf{Residual}\\\midrule
-Einstein 33 & (0, 0, 0, 0) & 3/8 & -25/64 & -25/64 & 0\\
-Einstein 00 & (-1, 2, -1, 1) & -5/4 & -36115/16384 & -36115/16384 & 0\\
-Einstein 00 & (3, -2, 1, 2) & 29/4 & -1787263/8192 & -1787263/8192 & 0\\
-\bottomrule\end{tabular*}\par}
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-05.01 & Closed frame components & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
-05.02 & Einstein trace and symmetry & 17 & 0 & exact & \textbf{\color{teal}PASS}\\
-05.03 & Rational stencil / Einstein & 48 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/einstein.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The Einstein tensor is the bilinear form $G= \mathrm{Ric}-\tfrac12 Rg$, where $R$ is the metric trace of the Ricci tensor. We use $R_{\mu\nu}=R^\alpha{}_{\mu\alpha\nu}$ from $[\nabla_\alpha,\nabla_\nu]$. A component is the value of this form on a specified pair of basis vectors. The choice of the first vector is crucial here.
+
+\convention
+Use $\met$ with $G_{\rm N}=c=1$ and $\Lambda=0$. In the coordinate basis $G_{tt}=G(\partial_t,\partial_t)$. In the Eulerian orthonormal frame take
+\be\label{eq:frame}
+ \eh0=n=\partial_t-\beta\partial_x,\qquad
+ (\eh1,\eh2,\eh3)=(\partial_x,\partial_y,\partial_z).
+\ee
+Substitution in the metric gives $g(n,n)=-1$ and $g(n,\eh i)=0$. The coordinate time vector satisfies $g(\partial_t,\partial_x)=\beta$. The coordinate time direction need not even be timelike.
+
+\calculation
+Put the vectors in \eqref{eq:frame} in the columns of $P$. Both slots are covariant, so the matrix in the new frame is $P^{\mathsf T}[G_{\mu\nu}]P$. Expanding one slot at a time gives
+\begin{align}
+ G_{\hat0\hat0}&=G_{tt}-2\beta G_{tx}+\beta^2G_{xx},\label{eq:nn}\\
+ G_{\hat0\hat i}&=G_{ti}-\beta G_{xi},\qquad
+ G_{\hat i\hat j}=G_{ij}.\label{eq:mixed}
+\end{align}
+Equation \eqref{eq:mixed} explains the shared spatial block in the calculation record. The data fields \texttt{G\_dd} and \texttt{G\_frame} give the two representations of the same tensor.
+
+\results
+Write $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$, with subscripts denoting derivatives. Since $R_{\hat0\hat0}=Q-q/2$ and $R=-2Q+q/2$, the trace term cancels $Q$,
+\be\label{eq:density}
+ G_{\hat0\hat0}=R_{\hat0\hat0}+\tfrac12 R=-\tfrac14 q=8\pi\rho .
+\ee
+The normal observer infers this density directly from the prescribed geometry.
+
+\verification
+Try the local field $\beta=ay$ with constant $a$. Here $G_{\hat0\hat1}=0$ and $G_{xx}=-3a^2/4$. Using $\partial_t=n+\beta\partial_x$ in \eqref{eq:nn} gives $G_{tt}=-a^2(1+3\beta^2)/4$, whereas \eqref{eq:density} gives $G(n,n)=-a^2/4$. The two agree at $y=0$.
 \end{document}

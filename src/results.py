@@ -14,7 +14,7 @@ CATALOG = {
     7: ("07_weyl", "Weyl tensor", "weyl"),
     8: ("08_curvature_invariants", "Quadratic curvature invariants", "scalars"),
     9: ("09_bianchi", "Bianchi identities", "riemann"),
-    10: ("10_stress_conservation", "Covariant divergences", "einstein"),
+    10: ("10_contracted_bianchi", "Contracted Bianchi identity", "einstein"),
     11: ("11_shape_function", "Spherical profile", "expressions"),
     12: ("12_eulerian", "Eulerian normal", "kinematics"),
     13: ("13_extrinsic_curvature", "Extrinsic curvature", "kinematics"),
@@ -59,14 +59,13 @@ def tensor_sets(h):
         "riemann": {"R_uddd": (3, h.mixed), "R_dddd": (3, h.riemann),
                     "R_frame": (3, h.Rf)},
         "ricci": {"Ricci_dd": (4, h.ricci), "Ricci_frame": (4, h.Ric)},
-        "einstein": {"G_dd": (5, h.einstein), "G_frame": (5, h.G),
-                     "T_dd": (5, h.einstein/(8*s.pi)), "T_frame": (5, h.stress)},
+        "einstein": {"G_dd": (5, h.einstein), "G_frame": (5, h.G)},
         "weyl": {"C_dddd": (7, h.weyl), "C_frame": (7, h.Cf)},
         "kinematics": {"nabla_n": (12, h.grad_n), "K": (13, h.K),
                        "shear": (15, h.shear), "vorticity": (16, h.rotation),
                        "tidal": (30, h.tides), "lie_shift_K": (20, h.lie_K),
                        "normal_evolution_K": (20, h.evolution),
-                       "momentum_column": (19, h.momentum), "stress_spatial": (20, h.S)},
+                       "momentum_column": (19, h.momentum)},
         "frame": {"shift": (1, shift), "normal": (12, n), "coframe": (12, h.coframe)},
     }
 
@@ -103,8 +102,7 @@ def collect(h, audit, analytic):
     norm = s.trace(K*K)
     shear_norm = s.trace(h.shear.T*h.shear)
     contraction = (n.T*h.einstein*n)[0].expand()
-    spatial_rhs = (s.trace(K)*K - 2*K*K - 8*s.pi*h.S
-                   + 4*s.pi*(s.trace(h.S)-h.energy)*s.eye(3))
+    spatial_rhs = s.trace(K)*K - 2*K*K - h.Ric[1:, 1:]
     constraints = s.Matrix([sum(K[j,i].diff(spatial[j]) for j in J)
                             - s.trace(K).diff(spatial[i]) for i in J])
     ray_rhs = -h.theta**2/3 - shear_norm + s.trace(h.rotation.T*h.rotation) - h.Ric[0,0]
@@ -162,7 +160,6 @@ def collect(h, audit, analytic):
             ("differential_sum", sum(terms).expand()),
             ("differential_nonzero", sum(v!=0 for v in h.differential))],
         10: [("div_G", s.Matrix(h.divergence()).T),
-             ("div_T", s.Matrix(h.divergence()).T/(8*s.pi)),
              *[(f"divRic_{w}", h.ricci_divergence[j]) for j,w in enumerate(X)],
              ("residual", (2*h.ricci_divergence-s.Matrix([h.scalar.diff(w) for w in X]))
               .applyfunc(s.expand).T)],

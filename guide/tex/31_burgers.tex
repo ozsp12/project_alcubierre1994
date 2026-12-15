@@ -1,51 +1,29 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{31}{Planar geometry}{The Burgers reduction}{Why does the sign of the nonlinear term depend on the shift convention?}
 
-\pdfinfo{/Title (Planar Burgers reduction) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 31}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Planar Burgers reduction\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Planar restriction / t, x}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{$\beta$}\makebox[.045\linewidth][l]{$=$}\fit{\beta}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small G plane}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0 & 0\\0 & 0 & 0 & 0\\0 & 0 & - \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} & 0\\0 & 0 & 0 & - \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{$R_{0101}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{$Q$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small burgers}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{x} + \beta_{t}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Q linear}}\makebox[.045\linewidth][l]{$=$}\fit{- H^{2}{\left(t \right)} + \frac{d}{d t} H{\left(t \right)}}\par\vspace{10pt plus .10fill}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-31.01 & All planar Einstein equations & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
-31.02 & Planar Riemann bivector & 256 & 0 & exact & \textbf{\color{teal}PASS}\\
-31.03 & Homogeneous gradient example & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-31.04 & Burgers flux derivative & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/einstein.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The planar reduction assumes $\beta=\beta(t,x)$ throughout an open region. In vacuum with $\Lambda=0$, every component of $G$ vanishes there. This is stronger than requiring the two transverse first derivatives to vanish at one point.
+
+\convention
+Take $\met$ with $c=1$ and the normal $n=\partial_t-\beta\partial_x$. The scalar derivative along the normal is $D=\partial_t-\beta\partial_x$. Write $Q=\partial_x(D\beta)$ and use $\partial_x,\partial_y,\partial_z$ as the spatial frame.
+
+\calculation
+With all transverse derivatives zero, the normal-frame Ricci tensor has diagonal $(Q,-Q,0,0)$ and trace $-2Q$. Subtracting half this trace times the frame metric leaves
+\be\label{eq:planar}
+ [G_{\hat a\hat b}]=\diag(0,0,Q,Q),\qquad
+ Q=\beta_{tx}-\beta_x^2-\beta\beta_{xx}.
+\ee
+Thus the transverse equations enforce $\partial_x(D\beta)=0$. Integrating on a connected spatial interval gives
+\be\label{eq:burgers}
+ \beta_t-\beta\beta_x=F(t).
+\ee
+The integration function is fixed by boundary data. For example, decay of $\beta$, $\beta_t$ and $\beta\beta_x$ at spatial infinity gives $F=0$.
+
+\results
+For $F=0$, the characteristics satisfy $\dd x/\dd t=-\beta$ and $\dd\beta/\dd t=0$. The speed has the same sign as the normal's coordinate velocity. In this planar family $Q$ also supplies the only independent curvature component. Smooth vacuum regions satisfying \eqref{eq:planar} are locally flat.
+
+\verification
+Insert $\beta=H(t)x$ in \eqref{eq:burgers}. Then $Q=\dot H-H^2$. Choosing $H=-1/(1+t)$ for $t>-1$ makes both sides of the homogeneous equation vanish. The characteristics are $x=x_0(1+t)$ and preserve $\beta=-x_0$. The opposite nonlinear sign would fail this check.
 \end{document}

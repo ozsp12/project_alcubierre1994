@@ -1,54 +1,29 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{26}{Energy conditions}{The strong energy condition}{How does a null direction diagnose timelike defocusing?}
 
-\pdfinfo{/Title (Strong energy condition) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 26}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Strong energy condition\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Computed expressions}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{\textsf{\small norm epsilon}}\makebox[.045\linewidth][l]{$=$}\fit{\epsilon \left(\epsilon - 2\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Ric nn}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{2} - \frac{\beta_{z}^{2}}{2}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Ric limit1}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta_{y}^{2} - \beta_{yy} - \beta_{z}^{2} - \beta_{zz}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Ric limit2}}\makebox[.045\linewidth][l]{$=$}\fit{- \beta_{y}^{2} + \beta_{yy} - \beta_{z}^{2} + \beta_{zz}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small G poles}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0 & 0\\0 & 0 & 0 & 0\\0 & 0 & w & 0\\0 & 0 & 0 & w\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{$w$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small condition}}\makebox[.045\linewidth][l]{$=$}\fit{0 \leq w}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Ric allowed}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}w & 0 & 0 & 0\\0 & - w & 0 & 0\\0 & 0 & 0 & 0\\0 & 0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small Ric(U,U)}}\makebox[.045\linewidth][l]{$=$}\fit{w \left(U_{0} - U_{1}\right) \left(U_{0} + U_{1}\right)}\par\vspace{10pt plus .10fill}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-26.01 & Trace reversal & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
-26.02 & Timelike limit, direction 1 & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
-26.03 & Timelike limit, direction -1 & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
-26.04 & Trace reversal in exceptional case & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/ricci.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The strong energy condition in geometric form requires $R(U,U)=R_{\mu\nu}U^\mu U^\nu\ge0$ for every timelike $U$. The contraction enters Raychaudhuri's equation with a minus sign. A positive value contributes to focusing of freely falling observers.
+
+\convention
+Take $\met$, $G_{\rm N}=c=1$ and $\Lambda=0$. Use $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$, $q=\beta_y^2+\beta_z^2$ and $w=\partial_x(\beta_t-\beta\beta_x)$. Subscripts on $\beta$ denote partial derivatives. Here $R(U,U)$ denotes the Ricci bilinear form.
+
+\calculation
+Approach the two axial light directions through timelike vectors $U_\pm=(1,\pm(1-\epsilon),0,0)$ with $0<\epsilon<1$. Their norm is $\epsilon(\epsilon-2)<0$. The trace term in $G(U,U)$ tends to zero, so
+\be\label{eq:limit}
+ \lim_{\epsilon\to0^+}R(U_\pm,U_\pm)=-q\mp(\beta_{yy}+\beta_{zz}).
+\ee
+If $q>0$ at least one limit is negative. Continuity then supplies a timelike violation for sufficiently small positive $\epsilon$. For $q=0$ both limits must vanish. Varying the two null directions transversely forces $G_{\hat0\hat A}\pm G_{\hat1\hat A}=0$ for each transverse $A$ and both signs, since the axial values must be minima.
+
+\results
+The remaining Einstein matrix is $\diag(0,0,w,w)$. Its trace is $2w$. Trace reversal yields
+\be\label{eq:reverse}
+ [R_{\hat a\hat b}]=\diag(w,-w,0,0),\qquad
+ R(U,U)=w\big[(U^{\hat0})^2-(U^{\hat1})^2\big].
+\ee
+The bracket is positive for every timelike vector. Thus the reduced case in \eqref{eq:reverse} satisfies the condition exactly when $w\ge0$.
+
+\verification
+For a planar shift $\beta=Hx$ with constant $H\ne0$, one has $w=-H^2$. Both axial limits in \eqref{eq:limit} vanish, yet $R(n,n)=-H^2$ for $n=\eh0$. This shows why vanishing axial tests require a separate timelike calculation.
 \end{document}

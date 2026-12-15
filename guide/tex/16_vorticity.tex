@@ -1,47 +1,35 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{16}{Eulerian observers}{Vorticity and the shift}{Does a nonzero curl of the shift imply rotating observers?}
 
-\pdfinfo{/Title (Vorticity tensor) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 16}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Vorticity tensor\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Computed expressions}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{\textsf{\small grad n}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}- \beta^{2} \beta_{x} & - \beta \beta_{x} & - \frac{\beta \beta_{y}}{2} & - \frac{\beta \beta_{z}}{2}\\- \beta \beta_{x} & - \beta_{x} & - \frac{\beta_{y}}{2} & - \frac{\beta_{z}}{2}\\- \frac{\beta \beta_{y}}{2} & - \frac{\beta_{y}}{2} & 0 & 0\\- \frac{\beta \beta_{z}}{2} & - \frac{\beta_{z}}{2} & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small dn}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0 & 0\\0 & 0 & 0 & 0\\0 & 0 & 0 & 0\\0 & 0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{$\omega$}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small curl beta}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & \beta_{z} & - \beta_{y}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-16.01 & Exterior derivative of the normal & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
-16.02 & Projected vorticity & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+Vorticity is the antisymmetric part of the velocity gradient measured in the observers' rest spaces. For a unit timelike field $n$ the spatial projector and vorticity are
+\be\label{eq:rotation}
+ h_\mu{}^\nu=\delta_\mu{}^\nu+n_\mu n^\nu,\qquad
+ \omega_{\mu\nu}=h_\mu{}^\alpha h_\nu{}^\lambda\nabla_{[\alpha}n_{\lambda]} .
+\ee
+An infinitesimal ring of neighboring observers uses this tensor to measure its local rotation relative to a freely carried frame.
+
+\convention
+Use $\met$ with $c=1$. The normal vector is $n=\partial_t-\beta\partial_x$ and the spatial shift is $\bx=(\beta,0,0)$. Brackets include a factor of one half. Use right-handed Cartesian coordinates for the spatial curl.
+
+\calculation
+Lower the index of the normal before antisymmetrizing. Its coordinate components become
+\be\label{eq:cov}
+ n_t=(\beta^2-1)-\beta^2=-1,\qquad n_x=\beta-\beta=0,
+ \qquad n_y=n_z=0 .
+\ee
+Thus $n^\flat=-\dd t$. Torsion vanishes, so the two connection terms cancel in $\nabla_\alpha n_\lambda-\nabla_\lambda n_\alpha$. The remaining partial derivatives of \eqref{eq:cov} vanish individually.
+
+\results
+Projection in \eqref{eq:rotation} now yields
+\be\label{eq:curl}
+ \omega_{\mu\nu}=0,\qquad
+ \boldsymbol\nabla\times\bx=(0,\partial_z\beta,-\partial_y\beta).
+\ee
+The distinction follows from the objects being differentiated. The first calculation uses the spacetime velocity covector of the observers. The second uses the spatial shift on a chosen slice.
+
+\verification
+Let $\beta=ay$. The shift has constant curl $(0,0,-a)$ while the normal covector remains $-\dd t$. The projected symmetric gradient has $L_{xy}=L_{yx}=-a/2$, so this congruence exhibits shear with zero vorticity. Hypersurface orthogonality provides an independent explanation of the latter result.
 \end{document}

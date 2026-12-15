@@ -1,50 +1,31 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{34}{Asymptotic geometry}{Energy at spatial infinity}{How can the asymptotic energy vanish while the wall density is negative?}
 
-\pdfinfo{/Title (ADM surface integrand) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 34}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries ADM surface integrand\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Computed expressions}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{$\gamma$}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small surface}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small surface flux}}\makebox[.045\linewidth][l]{$=$}\fit{0}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{$E_{ADM}$}\makebox[.045\linewidth][l]{$=$}\fit{0}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small normal energy}}\makebox[.045\linewidth][l]{$=$}\fit{\frac{- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small f infty}}\makebox[.045\linewidth][l]{$=$}\fit{0}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small slope infty}}\makebox[.045\linewidth][l]{$=$}\fit{0}\par\vspace{10pt plus .10fill}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-34.01 & ADM energy surface integrand & 3 & 0 & exact & \textbf{\color{teal}PASS}\\
-34.02 & Decay of the shape and its derivative & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/metric.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The Arnowitt--Deser--Misner (ADM) energy measures the asymptotic behavior of the spatial metric. In an asymptotically Cartesian chart on a spacelike slice it is
+\be\label{eq:adm}
+ E_{\rm ADM}=\frac{1}{16\pi}\lim_{r\to\infty}\int_{S_r}
+ (\partial_j\gamma_{ij}-\partial_i\gamma_{jj})s^i\,\dd A ,
+\ee
+where $s^i$ is the outward unit normal to a large coordinate sphere. The repeated spatial indices are summed.
+
+\convention
+Use $G_{\rm N}=c=1$, $\Lambda=0$ and $\met$. The shift is $\beta=-v_s f(r_s)$ at a fixed time, with $r_s$ measured from the center. Assume the smooth localized profile of the original metric, with finite radius and positive inverse wall thickness.
+
+\calculation
+Restrict the interval to $\dd t=0$. The shift drops out and the induced metric is $\gamma_{ij}=\delta_{ij}$. In the Cartesian coordinates of \eqref{eq:adm} every derivative of this matrix vanishes. The shift and its spatial derivatives decay exponentially as $r_s$ tends to infinity, consistent with asymptotic flatness.
+
+\results
+The integrand vanishes on every sphere, so $E_{\rm ADM}=0$. The volume integral of the Eulerian density on the same slice is instead
+\be\label{eq:volume}
+ E_{\rm vol}=\int\frac{G(n,n)}{8\pi}\,\dd^3x
+ =-\frac{v_s^2}{12}\int_0^\infty r_s^2[f'(r_s)]^2\,\dd r_s,
+ \qquad n=\partial_t-\beta\partial_x .
+\ee
+For a moving bubble with a nonconstant profile this integral is negative. It measures the local normal projection throughout the slice. Equation \eqref{eq:adm} samples the asymptotic spatial geometry.
+
+\verification
+Set $v_s=0$. Both energies vanish. Now keep $v_s\ne0$ and increase the wall slope at fixed radius. The squared gradient changes \eqref{eq:volume} while the induced Cartesian metric remains identical. The negative local density also violates the dominant energy hypothesis used in the \href{https://arxiv.org/abs/gr-qc/0703035}{positive energy theorem}.
 \end{document}

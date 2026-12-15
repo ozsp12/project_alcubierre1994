@@ -1,6 +1,6 @@
 # The Alcubierre warp drive
 
-This study reconstructs the spacetime proposed by Miguel Alcubierre in 1994 [1] using the $3+1$ formalism. How can the central observer follow a [timelike geodesic](guide/12_eulerian.pdf) with an arbitrarily prescribed coordinate velocity? What [stress tensor](guide/05_einstein.pdf) does the geometry require? Which parts of the moving wall can a [light signal from the center](guide/28_horizons.pdf) reach?
+This study reconstructs the spacetime proposed by Miguel Alcubierre in 1994 [1] using the $3+1$ formalism. How can the central observer follow a [timelike geodesic](guide/12_eulerian.pdf) with an arbitrarily prescribed coordinate velocity? How do the coordinate and Eulerian components of the [Einstein tensor](guide/05_einstein.pdf) differ? Which parts of the moving wall can a [light signal from the center](guide/28_horizons.pdf) reach?
 
 The analysis takes the geometry as given and assumes constant bubble speed when locating stationary horizons. The physical source, formation and dynamical stability of the bubble lie outside its scope.
 
@@ -17,7 +17,7 @@ The center moves with coordinate velocity $v_s=\dot x_s$. The [shape function](g
 
 $$
 \Theta=-\partial_x\beta,\qquad
-\mathcal E=T_{ab}n^a n^b
+\mathcal E=\frac{G_{ab}n^a n^b}{8\pi}
 =-\frac{(\partial_y\beta)^2+(\partial_z\beta)^2}{32\pi}.
 $$
 

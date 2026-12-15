@@ -1,6 +1,5 @@
-"""Typeset computed objects. No TeX or document files are read by the exporter."""
+"""Self-contained calculation records. TeX is output only, never input."""
 from concurrent.futures import ThreadPoolExecutor
-from itertools import groupby
 from pathlib import Path
 import os
 import re
@@ -9,249 +8,279 @@ import subprocess
 import tempfile
 import sympy as s
 
-from geometry import n, shift
-from outputs import DATA, FIGURE_DIR, PDF, TEX, entries, latex_value
-from results import CATALOG, FIGURES, tensor_sets
+from outputs import DATA, FIGURE_DIR, PDF, TEX, latex_value
+from results import CATALOG, FIGURES
+from sections import SECTIONS, PROFILE
+from probes import polynomial
 
-# Layout only. Equation right sides and all test cells come from the run.
 STYLE = r"""\documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
+\usepackage[margin=21mm,top=17mm,bottom=17mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx,longtable,fancyhdr}
+\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
 \usepackage[scaled=.91]{helvet}
 \renewcommand{\ttdefault}{lmtt}
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{ink}{HTML}{142D43}
+\definecolor{teal}{HTML}{00655F}
+\definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\newcommand{\widecomponentrow}[2]{\multicolumn{2}{@{}p{\linewidth}@{}}{%
-\raggedright\color{muted}\sffamily Value $#2$ for indices\quad
-\texttt{\footnotesize #1}}\\[6pt]}
-\newcommand{\componentrow}[2]{\texttt{\footnotesize #1} &
-\sbox{\form}{$\displaystyle #2$}%
-\ifdim\wd\form>\linewidth\resizebox{\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi\\[4pt]}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
+\newsavebox{\formula}
+\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
+\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
+\else\usebox{\formula}\fi\par\vspace{3pt}}
 \begin{document}\color{ink}
 """
+
+# Keys name evaluated expressions. Labels specify notation, never a value.
+FIELDS = {
+ 1: [('g',r'(g_{\mu\nu})'),('inverse',r'(g^{\mu\nu})'),
+     ('det',r'\det g'),('normal',r'n^\mu'),('beta',r'\beta_{\rm spherical}')],
+ 6: [('R','R'),('Q','Q'),('trace_G',r'G^\mu{}_\mu'),('R_uniform',r'R\vert_{\beta=\beta(t)}')],
+ 8: [('R','R'),('I_R','I_R'),('I_K','I_K'),('I_C','I_C')],
+ 9: [('R_0123',r'R_{\hat0\hat1\hat2\hat3}'),('R_0231',r'R_{\hat0\hat2\hat3\hat1}'),
+     ('R_0312',r'R_{\hat0\hat3\hat1\hat2}'),('cyclic_sum',r'\text{Cyclic sum}'),
+     ('abcde','(a,b,c,d,e)'),('term_1',r'\nabla_e R^a{}_{bcd}'),
+     ('term_2',r'\nabla_c R^a{}_{bde}'),('term_3',r'\nabla_d R^a{}_{bec}'),
+     ('differential_sum',r'\text{Differential sum}')],
+ 10: [('div_G',r'(\nabla_\mu G^\mu{}_\nu)_\nu'),
+      *[('divRic_'+i,r'\nabla^\mu R_{\mu '+i+'}') for i in 'txyz'],
+      ('residual',r'(2\nabla^\mu R_{\mu\nu}-\partial_\nu R)_\nu')],
+ 11: [('beta_s',r'\beta(u)'),('f_u',r'df/du'),('f(0)','f(0)'),('f(1)','f(1)'),
+      ('f_infty',r'\lim_{u\to\infty}f(u)')],
+ 12: [('coframe','C'),('normal','n^\\mu'),('normal_dual','n_\\mu'),('norm','g(n,n)'),
+      ('a','a^\\mu'),('beta_c',r'\beta(0)'),('tau_t',r'(d\tau/dt)_{\rm center}')],
+ 13: [('grad_beta',r'(\partial_j\beta^i)'),('K',r'(K_{ij})'),('trace_K','K'),
+      ('norm2_K','K_{ij}K^{ij}'),('R_1212','R_{xyxy}'),('R_1213','R_{xyxz}'),('R_1313','R_{xzxz}')],
+ 14: [('Theta',r'\Theta'), ('Theta_s',r'\Theta(\xi)'),('Theta_reflected',r'\Theta(-\xi)')],
+ 15: [('deformation','(L_{ij})'),('sigma',r'(\sigma_{ij})'),('trace_sigma',r'\sigma^i{}_i'),
+      ('norm2_sigma',r'\sigma_{ij}\sigma^{ij}'),('eigenvalues',r'\mathrm{spec}(\sigma)_{\rm example}')],
+ 16: [('grad_n',r'(\nabla_\mu n_\nu)'),('omega',r'(\omega_{ij})'),
+      ('curl_beta',r'\nabla\times\boldsymbol\beta')],
+ 17: [('Theta',r'\Theta'),('D_Theta',r'D\Theta'),('shear2',r'\sigma_{ij}\sigma^{ij}'),
+      ('rotation2',r'\omega_{ij}\omega^{ij}'),('Ric_nn',r'R_{\mu\nu}n^\mu n^\nu'),
+      ('residual',r'\text{Evolution residual}')],
+ 18: [('K','(K_{ij})'),('trace2','K^2'),('norm2','K_{ij}K^{ij}'),
+      ('constraint',r'K^2-K_{ij}K^{ij}=16\pi\rho'),('residual',r'\text{Constraint residual}')],
+ 19: [('K','(K_{ij})'),('momentum','(j_i)'),('residual',r'(\partial^jK_{ji}-\partial_iK-8\pi j_i)_{i}')],
+ 20: [('dt_K',r'\partial_t K_{ij}'),('Lie_K',r'\mathcal L_{\boldsymbol\beta}K_{ij}'),
+      ('evolution',r'\mathcal D K_{ij}'),('residual',r'\text{Evolution residual}')],
+ 21: [('G_nn',r'G(n,n)'),('E',r'\rho'),('q_s',r'q_{\rm spherical}'),('E_s',r'\rho_{\rm spherical}')],
+ 22: [('Omega_eff',r'\int\sin^2\theta\,d\Omega'),('I_wall',r'\int_{-\infty}^\infty\mathrm{sech}^4w\,dw'),
+      ('E_radial','E'),('E_thin',r'E_{\rm thin}')],
+ 23: [('E',r'\rho'),('q_eq',r'q_{\rm equator}'),('E_eq',r'\rho_{\rm equator}'),
+      ('w','w'),('G(U,U)',r'G(U,U)_{\rm reduced}'),('condition',None)],
+ 24: [('flux_n',r'J(n)'),('w','w'),('flux(U)',r'J(U)_{\rm reduced}'),
+      ('flux norm',r'J(2,0,1,0)^2'),('w_allowed',r'w_{\rm allowed}')],
+ 25: [('G_plus','G(k_+,k_+)'),('G_minus','G(k_-,k_-)'),('G_mean',r'\text{Axial mean}'),
+      ('G_0',r'(G_{\hat a\hat b})_{q=0}'),('solution','(a,p,r,u,v)'),
+      ('w','w'),('condition',None)],
+ 26: [('norm_epsilon',r'g(U_\pm,U_\pm)'),('Ric_nn',r'R(n,n)'),
+      ('Ric_limit1',r'\lim_{\epsilon\to 0^+}R(U_+,U_+)'),
+      ('Ric_limit2',r'\lim_{\epsilon\to 0^+}R(U_-,U_-)'),
+      ('w','w'),('Ric(U,U)',r'R(U,U)_{\rm reduced}'),('condition',None)],
+ 27: [('k_plus','k_+'),('a_plus',r'\nabla_{k_+} k_+'),('k_minus','k_-'),('a_minus',r'\nabla_{k_-} k_-')],
+ 28: [('du/dtau',r'du/d\tau'), ('u_H',r'u_{\rm H}')],
+ 29: [('g_inverse_tt','g^{tt}'), ('norm',r'g(V,V)'),('speeds',r'(u_+,u_-)_{\rm axial}'),
+      ('spatial',r'(\gamma_{ij})')],
+ 30: [('R_i0j0',r'(\mathcal R_{ij})'),('trace',r'\mathrm{tr}\,\mathcal R=R_{\hat0\hat0}')],
+ 31: [('burgers',r'D\beta'),('R_0101',r'R_{\hat0\hat1\hat0\hat1}=Q'),
+      ('G_plane',r'(G_{\hat a\hat b})'),('Q_linear',r'Q\vert_{\beta=H(t)x}')],
+ 32: [('h','h'),('v_peak','v_{\\rm peak}'),('duration',r'\Delta t'),('tau',r'\Delta\tau'),
+      ('duration_example',r'\Delta t_{\rm example}'),('tau_example',r'\Delta\tau_{\rm example}'),
+      ('duration_infty',r'\lim_{a\to\infty}\Delta t'),('tau_infty',r'\lim_{a\to\infty}\Delta\tau')],
+ 33: [('H',r'\mathcal H'),('dX',r'dx^\mu/d\lambda')],
+ 34: [('gamma',r'(\gamma_{ij})'),('surface','(V_i)'),('surface_flux','V_i s^i'),
+      ('E_ADM',r'E_{\rm ADM}'),('normal_energy',r'\rho'),('f_infty',r'\lim_{u\to\infty}f(u)'),
+      ('slope_infty',r'\lim_{u\to\infty}u^2 f_u')],
+}
 
 
 def escape(value):
     return str(value).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&")
 
 
-def label(key):
-    match = re.fullmatch(r"Gamma\^(\d)_(\d+)", key)
-    if match:
-        return r"$\Gamma^{"+match[1]+"}_{"+match[2]+"}$"
-    if re.fullmatch(r"[CRG]_\d+", key):
-        return "$"+s.latex(s.Symbol(key))+"$"
-    if key == "w_allowed":
-        return r"$w_{\mathrm{allowed}}$"
-    if key == "ds2":
-        return r"$ds^2$"
-    if key in ("beta_s", "beta_c", "E_ADM", "E_thin", "E_radial", "E_eq", "q_eq", "w",
-               "Theta_s", "q_s", "E_s", "p_t", "Q", "U_y", "U_z", "I_C", "I_R", "I_K", "R", "K", "Theta",
-               "omega", "sigma", "xi", "q", "E", "fprime", "f_u", "beta", "gamma",
-               "v_peak", "tau", "tau_t", "r_s", "u_H", "v_s", "H", "a", "h", "g"):
-        return "$"+s.latex(s.Symbol(key))+"$"
-    return r"\textsf{\small "+escape(key.replace("_", " "))+"}"
+def formula(label, value):
+    """Convert a SymPy object, keeping the sign of each printed continuation."""
+    if label is None:
+        return r'\text{Reduced case}\quad '+latex_value(value)
+    if isinstance(value, s.Expr) and value.is_Add and len(value.args)>6:
+        terms = value.as_ordered_terms()
+        parts = []
+        for j in range(0,len(terms),4):
+            group = latex_value(s.Add(*terms[j:j+4], evaluate=False))
+            if j and not group.startswith("-"):
+                group = "+"+group
+            parts.append(group)
+        return label+r'=\begin{aligned}[t]&'+r'\\&'.join(parts)+r'\end{aligned}'
+    return label+"="+latex_value(value)
 
 
-def expression_grid(number, rows):
-    dense = number in (2, 3, 7, 20)
-    if dense:
-        gap = "2.5pt"
-    elif number in FIGURES or number in (1,4,5,8,13,15,16,19):
-        gap = "7pt"
-    else:
-        gap = "10pt plus .10fill"
-    qualifier = {
-        1: "Coordinate basis / t, x, y, z",
-        2: "Coordinate basis / nonzero entries, ordered lower pair",
-        3: "Normal frame / nonzero pair representatives",
-        4: "Normal frame / upper triangle",
-        5: "Normal frame / upper triangle",
-        7: "Normal frame / nonzero pair representatives",
-        8: "Ricci, Kretschmann and Weyl contractions",
-        9: "Algebraic and differential cyclic sums",
-        20: "Spatial components / x, y, z",
-        31: "Planar restriction / t, x",
-    }.get(number, "Computed expressions")
-    lines = [r"\block{"+qualifier+"}", r"\begingroup"]
-    if dense:
-        lines.append(r"\small")
-    for key, value in rows:
-        # Keep long invariant polynomials readable without shrinking to one line.
-        groups = [value]
-        if number == 8 and value.is_Add and len(value.args) > 6:
-            terms = value.as_ordered_terms()
-            groups = [s.Add(*terms[j:j+5], evaluate=False) for j in range(0, len(terms), 5)]
-        for j, group in enumerate(groups):
-            formula = latex_value(group)
-            if j and not formula.startswith("-"):
-                formula = "+"+formula
-            left = label(key) if j == 0 else ""
-            lines.append(r"\noindent\makebox[.21\linewidth][l]{"+left+
-                         r"}\makebox[.045\linewidth][l]{"+("$=$" if not j else "")+
-                         r"}\fit{"+formula+r"}\par\vspace{"+gap+"}")
-    lines.append(r"\endgroup")
-    return "\n".join(lines)
+def component_groups(number, h):
+    """Return only symmetry representatives. Full arrays remain available in the CSVs."""
+    if number in (4,5):
+        glyph, coordinate, frame = (("G",h.einstein,h.G) if number==5 else ("R",h.ricci,h.Ric))
+        indices = "txyz"
+        coord = [(glyph+"_{t"+indices[i]+"}",coordinate[0,i]) for i in range(4)]
+        normal = [(glyph+r"_{\hat0\hat"+str(i)+"}",frame[0,i]) for i in range(4)]
+        spatial = [(glyph+"_{"+indices[i]+indices[j]+"}",coordinate[i,j])
+                   for i in range(1,4) for j in range(i,4)]
+        return [
+            (r"Coordinate basis \quad $"+glyph+r"_{\mu\nu}$",coord),
+            (r"Eulerian orthonormal frame \quad $"+glyph+r"_{\hat a\hat b}$",normal),
+            (r"Shared spatial block \quad $"+glyph+r"_{ij}="+glyph+r"_{\hat i\hat j}$",spatial)]
+    if number==2:
+        return [("Coordinate basis",[
+            (r"\Gamma^{"+str(a)+"}_{"+str(b)+str(c)+"}",v)
+            for (a,b,c),v in h.connection.items() if b<=c and v!=0])]
+    if number in (3,7):
+        name, array = ("R",h.Rf) if number==3 else ("C",h.Cf)
+        groups = {}
+        for (a,b,c,d), value in array.items():
+            if a<b and c<d and (a,b)<=(c,d) and value!=0:
+                indices = "".join(r"\hat"+str(i) for i in (a,b,c,d))
+                groups.setdefault(value,[]).append(name+"_{"+indices+"}")
+        return [("Eulerian orthonormal frame", [("=".join(keys),v) for v,keys in groups.items()])]
+    return []
 
 
-def table(title, names, rows, alignment):
-    out = [r"\block{"+title+"}", r"{\small\renewcommand{\arraystretch}{1.18}",
-           r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}"+alignment+r"@{}}\toprule",
-           " & ".join(r"\textsf{"+escape(n)+"}" for n in names)+r"\\\midrule"]
-    out.extend(" & ".join(map(escape, row))+r"\\" for row in rows)
-    out.append(r"\bottomrule\end{tabular*}\par}")
+def formula_grid(lines, limit=66):
+    """Pair short expressions without splitting an equality across columns."""
+    out = []
+    pending = []
+    for item in lines:
+        if len(item)>limit or r"\begin" in item or r"\int" in item or r"\lim" in item:
+            if pending:
+                out.append(r"\rowmath{"+pending.pop()+"}")
+            out.append(r"\rowmath{"+item+"}")
+        elif pending:
+            out.append(r"\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{"+pending.pop()+
+                       r"}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{"+item+
+                       r"}\end{minipage}\par")
+        else:
+            pending.append(item)
+    if pending:
+        out.append(r"\rowmath{"+pending[0]+"}")
     return "\n".join(out)
 
 
-def sample_table(number, probes, samples):
-    if number <= 6:
-        entries = [r for r in probes if r[0] == number]
-        snapshots = []
-        for point, group in groupby(entries, lambda item: (item[1], item[3:7])):
-            row = max(group, key=lambda r: abs(r[8]))
-            snapshots.append([row[1]+" "+row[2], str(point[1]), row[7], *row[8:]])
-        return table("Exact probes / largest absolute component at each point",
-                     ["Quantity", "(t, x, y, z)", "Shift", "Symbolic", "Stencil", "Residual"],
-                     snapshots, "llrrrr")
+def expression_grid(number, h, rows):
+    parts = [r"\begingroup\small"]
+    groups = component_groups(number,h)
+    if groups:
+        for heading, items in groups:
+            parts.append(r"\basis{"+heading+"}")
+            parts.append(formula_grid([formula(k,v) for k,v in items if v!=0], limit=150))
+    else:
+        values = dict(rows)
+        parts.append(formula_grid([formula(label,values[key]) for key,label in FIELDS[number]]))
+    parts.append(r"\endgroup")
+    return "\n".join(parts)
+
+
+def sample_table(number, samples):
     if number == 22:
-        return table("Radial quadratures",
-                     ["kappa", "Wall", "Radial", "Scaled energy", "Thin limit", "Error (%)"],
-                     [[k, *[f"{v:.7f}" for v in row]] for k, *row in samples["integrals"]],
-                     "rrrrrr")
-    if number == 28:
-        return table("Stationary roots / kappa = 4",
-                     ["Speed", "Brent", "Closed form", "Linear rate"],
-                     [[f"{v:g}", *[f"{w:.10f}" for w in rest]]
-                      for v, k, *rest in samples["roots"] if k == 4], "rrrr")
-    if number == 30:
-        return table("Tidal eigenvalues / unit radius and speed",
-                     ["y/R", "Mode 1", "Mode 2", "Mode 3", "Trace", "Ricci nn"],
-                     [[f"{r[0]:.2f}", *[f"{w:.5f}" for w in r[3:]]] for r in samples["tides"][::25]],
-                     "rrrrrr")
-    if number == 32:
-        return table("Middle leg / samples",
-                     ["Time", "Coordinate speed", "Distance"],
-                     [[f"{w:.5f}" for w in r] for r in samples["trip"][::25]], "rrr")
-    if number == 33:
-        return table("Affine transport / samples",
-                     ["Parameter", "t", "x", "y", "z", "Null norm", "Charge"],
-                     [[*[f"{w:.4f}" for w in r[:5]], f"{r[-3]:.2e}", f"{r[-2]:.5f}"]
-                      for r in samples["oblique"][::30]], "rrrrrrr")
-    return ""
+        title = r"Radial integral and scaled magnitude $|E|/(Rv_s^2)$"
+        names = [r"$\kappa$",r"$I$ (wall)",r"$I$ (radius)",r"$|E|/(Rv_s^2)$","Thin limit",r"Error (\%)"]
+        rows = [[k,*[f"{x:.6f}" for x in row]] for k,*row in samples["integrals"]]
+    elif number == 28:
+        title = r"Forward root and linearized rate at $\kappa=4$"
+        names = [r"$v_s$", "Numerical root","Analytic root",r"$v_s f_u(u_{\rm H})$"]
+        rows = [[v,*[f"{x:.7f}" for x in row]] for v,k,*row in samples["roots"] if k==4]
+    elif number == 30:
+        title = r"Eigenvalues in units of $R^{-2}$ at $x=x_s$ and $z=0$"
+        names = [r"$y/R$",r"$\lambda_1$",r"$\lambda_2$",r"$\lambda_3$","Trace",r"$R_{\hat0\hat0}$"]
+        rows = [[f"{row[0]:.2f}",*[f"{x:.3g}" for x in row[3:]]]
+                for i,row in enumerate(samples["tides"]) if i % 50 == 0 or row[0] == 1.0]
+    elif number == 33:
+        title = r"Affine parameter, position, null norm and conserved charge"
+        names = [r"$\lambda$","$t$","$x$","$y$","$z$","$g(k,k)$",r"$p_t+v_s p_x$"]
+        rows = [[*[f"{x:.3f}" for x in r[:5]],f"{r[-3]:.1e}",f"{r[-2]:.5f}"] for r in samples["oblique"][::50]]
+    else:
+        return ""
+    return "\n".join([r"\basis{"+title+r"}{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}"
+                      +"r"*len(names)+r"@{}}\toprule",
+                      " & ".join(names)+r"\\\midrule",
+                      *[" & ".join(map(str,row))+r"\\" for row in rows],
+                      r"\bottomrule\end{tabular*}\par}"])
 
 
 def checks(rows):
     if not rows:
-        raise ValueError("A result has no associated tests")
-    lines = [r"\block{Verification}",
-             r"{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}",
+        raise ValueError("Missing verification")
+    lines = [r"{\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}",
              r"\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule",
-             r"ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule"]
-    for _, name, mode, size, maximum, tolerance, status, group in rows:
-        observed = str(maximum) if mode == "symbolic" else f"{maximum:.3e}"
-        bound = "exact" if mode == "symbolic" else f"{tolerance:.1e}"
-        lines.append(" & ".join([group, escape(name), str(size), observed, bound,
+             r"ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule"]
+    for _, name, method, size, maximum, tolerance, status, group in rows:
+        observed = str(maximum) if method=="symbolic" else f"{maximum:.3e}"
+        bound = "exact" if method=="symbolic" else f"{tolerance:.1e}"
+        lines.append(" & ".join([group,escape(name),str(size),observed,bound,
                                 r"\textbf{\color{teal}"+status+"}"])+r"\\")
     lines.append(r"\bottomrule\end{tabularx}\par}")
     return "\n".join(lines)
 
 
-INLINE_COMPONENTS = {13, 15, 16, 19}
-
-
-def component_tables(number, h):
-    """Print all index tuples. Only entries with identical values share a row."""
-    tables = []
-    for dataset, fields in tensor_sets(h).items():
-        for key, (report, array) in fields.items():
-            if number != report:
-                continue
-            groups = {}
-            for index, value in entries(array):
-                groups.setdefault(value, []).append(index)
-            count = sum(map(len, groups.values()))
-            tables.extend([
-                "% array "+key,
-                r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.265\linewidth}"
-                r"@{\hspace{.035\linewidth}}p{.70\linewidth}@{}}",
-                r"\multicolumn{2}{@{}l@{}}{\color{teal}\bfseries\ttfamily "+escape(key)
-                +r"\quad\small\sffamily "+str(count)+r" entries\quad / \quad "
-                +escape(dataset)+r".csv}\\[3pt]\toprule",
-                r"\sffamily Indices & \sffamily Computed value\\\midrule\endhead",
-                r"\bottomrule\endfoot",
-            ])
-            for value, indices in groups.items():
-                macro = r"\widecomponentrow" if len(indices) > 12 else r"\componentrow"
-                tables.append(macro+"{"+", ".join(indices)+"}{"+latex_value(value)+"}")
-            tables.append(r"\end{longtable}")
-    if not tables:
+def probe_note(number, probes):
+    """Describe the exact rational check using its actual sample points and polynomial."""
+    if number > 6:
         return ""
-    if number in INLINE_COMPONENTS:
-        return "\n".join([r"\begingroup\small\setlength{\LTpre}{9pt}",
-                          r"\par\medskip{\footnotesize\sffamily Spatial indices in the CSV "
-                          r"start at zero in the order $(x,y,z)$.}\par",
-                          *tables, r"\endgroup"])
-    return "\n".join([
-        r"\clearpage\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}",
-        r"\fancyhead[L]{\small\sffamily\bfseries\color{teal}WDT \quad / \quad "
-        +CATALOG[number][1]+r"}",
-        r"\fancyhead[R]{\small\sffamily\color{teal}COMPONENTS \quad / \quad \thepage}",
-        r"\footnotesize\sffamily Index order follows the CSV arrays, starting at zero. "
-        r"Coordinates use $(t,x,y,z)$, spatial arrays use $(x,y,z)$. "
-        r"Each index tuple on a row has the displayed value.\par\normalfont\small",
-        *tables])
-
+    points = dict.fromkeys(tuple(row[3:7]) for row in probes if row[0] == number)
+    x = s.Matrix(s.symbols("t x y z"))
+    expr = s.latex(s.expand(32*polynomial(x)))
+    coordinates = ", ".join(s.latex(p) for p in points)
+    method = ("Compare the metric and its inverse directly." if number == 1 else
+              r"Use five-point centered differences on $g$." if number == 2 else
+              r"Use five-point differences on $g$ and nine-point differences on $\Gamma$.")
+    return (r"{\footnotesize Exact coordinate samples at $"+coordinates+r"$. "+method+
+            r"\par\rowmath{32\beta_{\rm test}="+expr+r"}}")
 
 def render(number, h, rows, audit, probes, samples):
-    _, title, source = CATALOG[number]
-    tests = [r for r in audit.rows if r[0] == number]
-    header = (r"$\boldsymbol{\beta}="+latex_value(shift.T)+r"\quad g_{tx}="+latex_value(h.g[0,1])+
-              r"\quad n^\mu="+latex_value(n.T)+r"$")
-    parts = ["% Generated by python src/run.py from evaluated SymPy and SciPy results.",
-             STYLE, r"\pdfinfo{/Title ("+title+r") /Creator (Python / reports.py)}",
-             r"{\small\sffamily\bfseries\color{teal} WDT\quad / \quad PYTHON OUTPUT"
-             +r"\hfill COMPUTATION\quad "+f"{number:02d}"+r"}\par\vspace{5pt}",
-             r"{\color{teal}\hrule height 1pt}\vspace{10pt}",
-             r"{\fontsize{21}{24}\selectfont\bfseries "+title+r"\par}\vspace{8pt}",
-             r"{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{"
-             +header+r"\hfill\small\sffamily $(-,+,+,+)$}}}\par",
-             expression_grid(number, rows)]
-    samples_block = sample_table(number, probes, samples)
-    if samples_block and number != 30:
-        parts.append(samples_block)
+    _,title,source = CATALOG[number]
+    definition, convention, calculation = SECTIONS[number]
+    tests = [r for r in audit.rows if r[0]==number]
+    metric = r"$ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}="+latex_value(h.g[0,1])+r"$."
+    if number in (14, 21, 30, 33):
+        convention += " " + PROFILE
+        if number in (14, 21):
+            convention += r" Plots use $v_s=1$, $\kappa=8$, $z=0$."
+        else:
+            convention += r" Here $\beta=-v_s f$ and $r_s^2=(x-v_s t)^2+y^2+z^2$."
+    parts = [
+        "% Generated by python src/run.py from evaluated SymPy and SciPy results.",
+        STYLE,r"\pdfinfo{/Title ("+title+r") /Creator (Python / reports.py)}",
+        r"{\small\sffamily\bfseries\color{teal} ALCUBIERRE \quad / \quad CALCULATION RECORD"
+        +r"\hfill "+f"{number:02d}"+r"}\par\vspace{5pt}",
+        r"{\color{teal}\hrule height .9pt}\vspace{8pt}",
+        r"{\fontsize{21}{24}\selectfont\bfseries "+title+r"\par}",
+        r"\parttitle{01}{Definition}",definition,
+        r"\parttitle{02}{Convention}",
+        r"$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. "+metric,
+        r"Subscripts on $\beta$ denote partial derivatives. "+convention,
+        r"\parttitle{03}{Calculation}",calculation,
+        r"\parttitle{04}{Results}",expression_grid(number,h,rows),sample_table(number,samples)]
     if number in FIGURES:
-        width = {14: ".72", 28: ".70", 30: ".92", 32: ".72", 33: ".79"}.get(number, ".84")
-        image = Path(os.path.relpath(FIGURE_DIR/(FIGURES[number]+".png"), TEX))
-        parts.extend([r"\par\vspace{6pt}\centerline{\includegraphics[width="+width+
-                      r"\linewidth]{"+image.as_posix()+r"}}"])
-    data = DATA.as_posix()+"/"
-    components = component_tables(number, h)
-    if number in INLINE_COMPONENTS:
-        parts.append(components)
-    parts.extend([r"\vfill", checks(tests),
-                  r"\vspace{7pt}{\footnotesize\sffamily\color{muted}"+
-                  r"\texttt{"+data+escape(source)+r".csv}\hfill\texttt{"+data+r"residuals.csv}"+
-                  r"\quad/\quad\texttt{"+data+r"verification.csv}\par}",
-                  "" if number in INLINE_COMPONENTS else components])
-    if number == 30:
-        parts.append(samples_block)
-    parts.extend([r"\end{document}", ""])
+        image = Path(os.path.relpath(FIGURE_DIR/(FIGURES[number]+".png"),TEX))
+        width = {14:".68",21:".74",28:".64",30:".72",33:".68"}.get(number,".78")
+        parts.append(r"\par\vspace{4pt}\centerline{\includegraphics[width="+width+
+                     r"\linewidth]{"+image.as_posix()+r"}}")
+    if number in (14, 21):
+        caption = {14: r"Expansion (teal) lies behind the center. Contraction (red) lies ahead along $+x$.",
+                   21: r"At P the density vanishes. At Q the expansion vanishes. The plot uses $\mathcal E=\rho$."}
+        parts.append(r"\centerline{\footnotesize\sffamily "+caption[number]+"}")
+    parts.extend([r"\vfil\parttitle{05}{Verification}",probe_note(number,probes), checks(tests),
+                  r"\vspace{6pt}{\footnotesize\sffamily\color{muted}"+
+                  r"\texttt{"+DATA.as_posix()+"/"+escape(source)+r".csv}\hfill "
+                  r"Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}",
+                  r"\end{document}",""])
     return "\n".join(parts)
 
 

@@ -1,72 +1,36 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{02}{Geometry}{Christoffel symbols}{How can a flat spatial slice have a nonzero spacetime connection?}
 
-\pdfinfo{/Title (Christoffel symbols) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 02}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Christoffel symbols\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Coordinate basis / nonzero entries, ordered lower pair}
-\begingroup
-\small
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{0}_{00}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta^{2} \beta_{x}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{0}_{01}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{x}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{0}_{02}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{y}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{0}_{03}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{z}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{0}_{11}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta_{x}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{0}_{12}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{y}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{0}_{13}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{z}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{1}_{00}$}\makebox[.045\linewidth][l]{$=$}\fit{\beta^{3} \beta_{x} - \beta \beta_{x} + \beta_{t}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{1}_{01}$}\makebox[.045\linewidth][l]{$=$}\fit{\beta^{2} \beta_{x}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{1}_{02}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta^{2} \beta_{y}}{2} + \frac{\beta_{y}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{1}_{03}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta^{2} \beta_{z}}{2} + \frac{\beta_{z}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{1}_{11}$}\makebox[.045\linewidth][l]{$=$}\fit{\beta \beta_{x}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{1}_{12}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta \beta_{y}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{1}_{13}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta \beta_{z}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{2}_{00}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{y}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{2}_{01}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{y}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{3}_{00}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{z}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$\Gamma^{3}_{01}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{z}}{2}}\par\vspace{2.5pt}
-\endgroup
-\block{Exact probes / largest absolute component at each point}
-{\small\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
-\textsf{Quantity} & \textsf{(t, x, y, z)} & \textsf{Shift} & \textsf{Symbolic} & \textsf{Stencil} & \textsf{Residual}\\\midrule
-connection 011 & (0, 0, 0, 0) & 3/8 & 3/8 & 3/8 & 0\\
-connection 102 & (-1, 2, -1, 1) & -5/4 & 205/128 & 205/128 & 0\\
-connection 100 & (3, -2, 1, 2) & 29/4 & -501209/1024 & -501209/1024 & 0\\
-\bottomrule\end{tabular*}\par}
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-02.01 & Zero torsion & 64 & 0 & exact & \textbf{\color{teal}PASS}\\
-02.02 & Metric compatibility & 64 & 0 & exact & \textbf{\color{teal}PASS}\\
-02.03 & Connection trace & 4 & 0 & exact & \textbf{\color{teal}PASS}\\
-02.04 & Rational stencil / connection & 192 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/christoffel.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+A connection specifies how a basis changes along a curve. In a coordinate basis $\nabla_{\partial_\nu}\partial_\lambda=\Gamma^\mu{}_{\nu\lambda}\partial_\mu$. The Levi-Civita connection preserves the metric and has zero torsion. Solving these two conditions gives
+\be\label{eq:levi}
+ \Gamma^\mu{}_{\nu\lambda}=\frac12 g^{\mu\rho}
+ (\partial_\nu g_{\lambda\rho}+\partial_\lambda g_{\nu\rho}
+ -\partial_\rho g_{\nu\lambda}) .
+\ee
+
+\convention
+Use $\met$ in units $c=1$. Only $g_{tt}=\beta^2-1$ and $g_{tx}=g_{xt}=\beta$ vary. Write $\beta_i=\partial_i\beta$. Lowercase Latin indices are spatial and $A$ ranges over $y,z$.
+
+\calculation
+Set both lower indices in \eqref{eq:levi} equal to $x$. Since $g_{xx}=1$ and all spatial entries are constant, the only derivative comes from $\rho=t$. For the mixed pair $x,A$ only $\partial_A g_{xt}$ survives. Thus
+\be\label{eq:spatial}
+ \Gamma^\mu{}_{xx}=g^{\mu t}\beta_x,\qquad
+ \Gamma^\mu{}_{xA}=\tfrac12 g^{\mu t}\beta_A .
+\ee
+The inverse metric has $g^{tt}=-1$ and $g^{xt}=\beta$. Both enter even though the two directions being differentiated are tangent to the slice.
+
+\results
+For the $xx$ pair, \eqref{eq:spatial} reads
+\be\label{eq:normal}
+ \nabla_{\partial_x}\partial_x
+   =-\beta_x\partial_t+\beta\beta_x\partial_x
+   =-\beta_x n,\qquad n=\partial_t-\beta\partial_x .
+\ee
+The derivative points along the unit normal. Its projection into the slice vanishes, as expected for a Cartesian spatial basis. Its normal component measures the embedding of that slice.
+
+\verification
+Take $\beta=b(t)$. The only surviving coefficient is $\Gamma^x{}_{tt}=\dot b$. Defining $X=x+\int^t b(s)\,\dd s$ makes the interval Minkowskian. A connection coefficient alone cannot diagnose curvature.
 \end{document}

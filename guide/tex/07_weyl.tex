@@ -1,64 +1,29 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{07}{Curvature}{The Weyl tensor}{How much tidal information remains after removing the Ricci traces?}
 
-\pdfinfo{/Title (Weyl tensor) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 07}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Weyl tensor\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Normal frame / nonzero pair representatives}
-\begingroup
-\small
-\noindent\makebox[.21\linewidth][l]{$C_{0101}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{xx}}{3} + \frac{\beta_{tx}}{3} - \frac{\beta_{x}^{2}}{3} + \frac{\beta_{y}^{2}}{6} + \frac{\beta_{z}^{2}}{6}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0102}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{xy}}{4} + \frac{\beta_{ty}}{4} - \frac{\beta_{x} \beta_{y}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0103}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{xz}}{4} + \frac{\beta_{tz}}{4} - \frac{\beta_{x} \beta_{z}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0112}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{xy}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0113}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{xz}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0202}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta \beta_{xx}}{6} - \frac{\beta_{tx}}{6} + \frac{\beta_{x}^{2}}{6} - \frac{\beta_{y}^{2}}{3} + \frac{\beta_{z}^{2}}{6}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0203}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{y} \beta_{z}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0212}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{yy}}{4} + \frac{\beta_{zz}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0213}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{yz}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0223}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta_{xz}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0303}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta \beta_{xx}}{6} - \frac{\beta_{tx}}{6} + \frac{\beta_{x}^{2}}{6} + \frac{\beta_{y}^{2}}{6} - \frac{\beta_{z}^{2}}{3}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0312}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{yz}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0313}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta_{yy}}{4} - \frac{\beta_{zz}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{0323}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{xy}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{1212}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{xx}}{6} + \frac{\beta_{tx}}{6} - \frac{\beta_{x}^{2}}{6} - \frac{\beta_{y}^{2}}{6} + \frac{\beta_{z}^{2}}{3}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{1213}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{y} \beta_{z}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{1223}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta \beta_{xz}}{4} - \frac{\beta_{tz}}{4} + \frac{\beta_{x} \beta_{z}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{1313}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{xx}}{6} + \frac{\beta_{tx}}{6} - \frac{\beta_{x}^{2}}{6} + \frac{\beta_{y}^{2}}{3} - \frac{\beta_{z}^{2}}{6}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{1323}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{xy}}{4} + \frac{\beta_{ty}}{4} - \frac{\beta_{x} \beta_{y}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$C_{2323}$}\makebox[.045\linewidth][l]{$=$}\fit{\frac{\beta \beta_{xx}}{3} - \frac{\beta_{tx}}{3} + \frac{\beta_{x}^{2}}{3} - \frac{\beta_{y}^{2}}{6} - \frac{\beta_{z}^{2}}{6}}\par\vspace{2.5pt}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-07.01 & Weyl traces & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
-07.02 & Independent frame decomposition & 256 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/weyl.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The Weyl tensor is the part of spacetime curvature whose metric traces vanish. Its electric part $C_{\hat i\hat0\hat j\hat0}$ describes the trace-free tidal contribution associated with this part of the curvature. The Ricci tensor can also contribute to anisotropic tides.
+
+\convention
+Use $\met$ with $c=1$, $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$ and $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$. In four dimensions define the Schouten tensor $S_{ab}=(R_{ab}-Rg_{ab}/6)/2$. Write $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$.
+
+\calculation
+The combination that removes each trace while preserving the curvature symmetries is
+\be\label{eq:weyl}
+ C_{abcd}=R_{abcd}-g_{ac}S_{bd}+g_{ad}S_{bc}+g_{bc}S_{ad}-g_{bd}S_{ac}.
+\ee
+For the $0101$ component in the orthonormal frame, the mixed metric entries vanish. Since $g_{\hat0\hat0}=-1$, the correction is $S_{\hat1\hat1}-S_{\hat0\hat0}$. Insert $R_{\hat1\hat1}=-Q-q/2$, $R_{\hat0\hat0}=Q-q/2$ and $R=-2Q+q/2$.
+
+\results
+The curvature component before subtraction is $Q+q/4$. Applying \eqref{eq:weyl} gives
+\be\label{eq:electric}
+ C_{\hat0\hat1\hat0\hat1}=Q+\tfrac14q-Q-\tfrac16 R
+                         =\tfrac13 Q+\tfrac16 q .
+\ee
+Even a shift depending only on $t,x$ may give a nonzero value. Setting all transverse derivatives to zero leaves the longitudinal derivative $Q$ in \eqref{eq:electric}.
+
+\verification
+Contract \eqref{eq:weyl} with $g^{ac}$. The result is $R_{bd}-2S_{bd}-g_{bd}\tr S=0$ because $\tr S=R/6$. In the planar case the two transverse electric entries are equal by symmetry. Each must be $-Q/6$ to cancel the longitudinal entry $Q/3$.
 \end{document}

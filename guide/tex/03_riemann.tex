@@ -1,69 +1,34 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{03}{Curvature}{The Riemann tensor}{How can one detect spacetime curvature using only spatial directions?}
 
-\pdfinfo{/Title (Riemann tensor) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 03}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Riemann tensor\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Normal frame / nonzero pair representatives}
-\begingroup
-\small
-\noindent\makebox[.21\linewidth][l]{$R_{0101}$}\makebox[.045\linewidth][l]{$=$}\fit{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0102}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \beta_{x} \beta_{y}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0103}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \beta_{x} \beta_{z}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0112}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{xy}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0113}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{xz}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0202}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{3 \beta_{y}^{2}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0203}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{3 \beta_{y} \beta_{z}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0212}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{yy}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0213}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{yz}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0303}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{3 \beta_{z}^{2}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0312}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{yz}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{0313}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{zz}}{2}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{1212}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{y}^{2}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{1213}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{y} \beta_{z}}{4}}\par\vspace{2.5pt}
-\noindent\makebox[.21\linewidth][l]{$R_{1313}$}\makebox[.045\linewidth][l]{$=$}\fit{- \frac{\beta_{z}^{2}}{4}}\par\vspace{2.5pt}
-\endgroup
-\block{Exact probes / largest absolute component at each point}
-{\small\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
-\textsf{Quantity} & \textsf{(t, x, y, z)} & \textsf{Shift} & \textsf{Symbolic} & \textsf{Stencil} & \textsf{Residual}\\\midrule
-Riemann 0201 & (0, 0, 0, 0) & 3/8 & -39/128 & -39/128 & 0\\
-Riemann 1202 & (-1, 2, -1, 1) & -5/4 & 291/128 & 291/128 & 0\\
-Riemann 1003 & (3, -2, 1, 2) & 29/4 & 837375/4096 & 837375/4096 & 0\\
-\bottomrule\end{tabular*}\par}
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-03.01 & Second derivative route & 256 & 0 & exact & \textbf{\color{teal}PASS}\\
-03.02 & Both pair antisymmetries and pair exchange & 768 & 0 & exact & \textbf{\color{teal}PASS}\\
-03.03 & Back transformation & 256 & 0 & exact & \textbf{\color{teal}PASS}\\
-03.04 & Rational stencil / Riemann & 768 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/riemann.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+Parallel transport around a small loop compares the two orders of covariant differentiation. In a coordinate basis we define $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Expanding the commutator yields
+\be\label{eq:riemann}
+ R^a{}_{bcd}=\partial_c\Gamma^a{}_{db}-\partial_d\Gamma^a{}_{cb}
+ +\Gamma^a{}_{ce}\Gamma^e{}_{db}-\Gamma^a{}_{de}\Gamma^e{}_{cb}.
+\ee
+
+\convention
+Use $\met$ with $c=1$ and lower the first index with the full metric. The Eulerian basis is $\eh0=\partial_t-\beta\partial_x$ and $(\eh1,\eh2,\eh3)=(\partial_x,\partial_y,\partial_z)$. The spatial vectors agree in both bases.
+
+\calculation
+For four spatial slots, the second derivatives of $g_{ij}=\delta_{ij}$ vanish. Lowering the index in \eqref{eq:riemann} and applying the product rule leaves
+\be\label{eq:lower}
+ R_{xyxy}=g(\Gamma_{xy},\Gamma_{xy})-g(\Gamma_{xx},\Gamma_{yy}),
+ \qquad \Gamma_{ij}=\Gamma^\mu{}_{ij}\partial_\mu .
+\ee
+The connection gives $\Gamma_{yy}=0$ and $\Gamma_{xy}=-(\beta_y/2)\eh0$. The minus sign in the squared norm comes from the timelike normal.
+
+\results
+Evaluating \eqref{eq:lower} and repeating the argument for the transverse directions $A,C\in\{y,z\}$ gives
+\be\label{eq:gauss}
+ R_{xyxy}=-\tfrac14\beta_y^2,\qquad
+ R_{xA xC}=-\tfrac14\beta_A\beta_C .
+\ee
+The intrinsic curvature of each time slice vanishes. The four-dimensional connection also senses the change of the normal between neighboring points. This is why a purely spatial component of spacetime curvature can survive.
+
+\verification
+For $\beta=ay$, equation \eqref{eq:gauss} gives $R_{xyxy}=-a^2/4$ and $R_{xzxz}=0$. Interchanging the last two slots reverses the sign. Exchanging the two antisymmetric pairs preserves it. Both operations are used to shorten the component list.
 \end{document}

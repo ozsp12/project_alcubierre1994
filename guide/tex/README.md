@@ -1,20 +1,21 @@
 # Reading Alcubierre
 
-This study guide follows [Alcubierre’s 1994 letter](../../README.md#reference). The [guide PDFs](../) and the editable LaTeX sources in this directory share the same filenames apart from the extension. For example, [03_riemann.tex](03_riemann.tex) produces [03_riemann.pdf](../03_riemann.pdf). Each section starts from the original calculation sheet and can be revised independently.
+These [34 study notes](../) accompany [Alcubierre’s 1994 letter](../../README.md#reference). Each begins with a question. **Definition** identifies the object of interest. **Convention** fixes the signs, basis and assumptions. **Calculation** develops the argument, **Results** interprets it and **Verification** provides a check that can be worked by hand.
 
-The [Python calculations](../../src/run.py) write only to [assets](../../assets/). For the Riemann tensor, compare the [generated TeX](../../assets/tex/03_riemann.tex), [full report](../../assets/pdf/03_riemann.pdf) and [component data](../../assets/data/riemann.csv). The guide preserves the checks from its last revision. The [verification table](../../assets/data/verification.csv) and [regression results](../../assets/test_results.csv) record the latest full calculation.
+The [Einstein tensor](../05_einstein.pdf) illustrates the division of work. The guide derives the change of basis and works through a transverse shift. The [Python report](../../assets/pdf/05_einstein.pdf) gives the components and measured residuals. In the [complete component data](../../assets/data/einstein.csv), `G_dd` denotes the coordinate basis and `G_frame` the Eulerian orthonormal frame. The spatial block is common to both. Energy and momentum densities follow directly from projections of the prescribed geometry.
 
 ## Revising a section
 
-From `guide/tex/`, compile the section with pdfLaTeX and move the resulting PDF up one directory. For example, to update the Riemann tensor section, run
+Edit the corresponding source here. The [shared style](alcubierre.sty) sets the typography and links each note to its calculation record. From `guide/tex/`, compile twice to resolve equation references. For example, the following commands compile [05_einstein.tex](05_einstein.tex) and update its PDF without leaving auxiliary files in the guide.
 
 ```sh
-pdflatex -halt-on-error 03_riemann.tex && mv 03_riemann.pdf ../
+build=$(mktemp -d)
+pdflatex -halt-on-error -output-directory="$build" 05_einstein.tex &&
+pdflatex -halt-on-error -output-directory="$build" 05_einstein.tex &&
+cp "$build/05_einstein.pdf" ../
 ```
 
-Sections with plots use the [computed figures](../../assets/figures/). Rebuilding the calculations leaves the guide sources and PDFs unchanged.
-
-From the repository root, `python src/run.py` rebuilds the computational results and `python src/run.py --verify` checks them. To print the freshly calculated TeX for the Riemann tensor directly to standard output, run `python src/run.py --print-tex 3`.
+The [Python scripts](../../src/run.py) write exclusively to [assets](../../assets/), including the [figures](../../assets/figures/) used here. From the repository root, `python src/run.py` rebuilds the reports. Use `python src/run.py --verify` to check the recorded hashes and repeat the calculations, or `python src/run.py --print-tex 5` to inspect the [computed LaTeX](../../assets/tex/05_einstein.tex). The [verification table](../../assets/data/verification.csv) lists residuals and tolerances. The [regression results](../../assets/test_results.csv) cover the calculations and their export.
 
 ## Questions on the original letter
 
@@ -34,6 +35,6 @@ From the repository root, `python src/run.py` rebuilds the computational results
 ## Further calculations
 
 - How do [shear](../15_shear.pdf) and [vorticity](../16_vorticity.pdf) enter the [Raychaudhuri equation](../17_raychaudhuri.pdf)? Compare the [tidal spectrum](../30_tidal_forces.pdf) with the normal projection of the Ricci tensor.
-- Contract the [Riemann tensor](../03_riemann.pdf) to obtain the [Ricci tensor](../04_ricci.pdf) and [scalar curvature](../06_ricci_scalar.pdf). Check the [Einstein tensor](../05_einstein.pdf) against the [momentum constraints](../19_momentum.pdf) and [spatial evolution](../20_evolution.pdf). Relate the [Weyl tensor](../07_weyl.pdf) to the [curvature invariants](../08_curvature_invariants.pdf) and the [Bianchi identities](../09_bianchi.pdf) to [stress conservation](../10_stress_conservation.pdf).
+- Contract the [Riemann tensor](../03_riemann.pdf) to obtain the [Ricci tensor](../04_ricci.pdf) and [scalar curvature](../06_ricci_scalar.pdf). Check the [Einstein tensor](../05_einstein.pdf) against the [momentum constraints](../19_momentum.pdf) and [spatial evolution](../20_evolution.pdf). Relate the [Weyl tensor](../07_weyl.pdf) to the [curvature invariants](../08_curvature_invariants.pdf) and the [Bianchi identities](../09_bianchi.pdf) to [the divergence of the Einstein tensor](../10_contracted_bianchi.pdf).
 - How does the shift convention determine the sign of the nonlinear term in the [planar Burgers equation](../31_burgers.pdf)?
 - Compare the [two radial quadratures](../../assets/data/integrals.csv) before estimating the thin-wall error. Repeat the comparison for [stationary roots](../../assets/data/roots.csv) and [axial trajectories](../../assets/data/rays.csv).

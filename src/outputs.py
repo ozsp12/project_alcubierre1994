@@ -70,7 +70,7 @@ def export(folder, h, audit, experiments, probes, results):
               for key, (_, array) in fields.items() for index, value in entries(array)))
     scalars = {**h.invariants, "expansion": h.theta, "K_trace": s.trace(h.K),
                "K_norm2": s.trace(h.K*h.K), "shear_norm2": s.trace(h.shear*h.shear),
-               "energy": h.energy, "T_plus": h.null[0]/(8*s.pi), "T_minus": h.null[1]/(8*s.pi)}
+               "energy": h.energy, "G_null_plus": h.null[0], "G_null_minus": h.null[1]}
     save("scalars", "quantity expression latex",
          ((k, s.sstr(v), latex_value(v)) for k, v in scalars.items()))
     for key, rows in experiments.items():

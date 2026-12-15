@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{10}{Curvature}{The contracted Bianchi identity}{Why does the Einstein tensor have zero covariant divergence?}
+
+\definition
+The contracted Bianchi identity is a geometric relation for the Levi-Civita connection. It holds for every sufficiently smooth metric. It therefore checks a calculation of the Einstein tensor before any physical model for the source is chosen.
+
+\convention
+Use $\met$ with $c=1$ and a $C^3$ shift. The curvature convention is $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$ and $R_{bd}=R^a{}_{bad}$. Metric compatibility permits raising and lowering indices inside a covariant derivative.
+
+\calculation
+In the differential identity, contract the derivative index with the upper curvature index. Antisymmetry in the last two slots gives
+\be\label{eq:once}
+ \nabla_aR^a{}_{bcd}=\nabla_cR_{bd}-\nabla_dR_{bc}.
+\ee
+Multiply \eqref{eq:once} by $g^{bd}$. The left side becomes $\nabla_a R^a{}_c$. The right side becomes $\partial_cR-\nabla^bR_{bc}$. Symmetry of the Ricci tensor puts two identical terms on the same side.
+
+\results
+Rearranging and using the definition of the Einstein tensor gives
+\be\label{eq:twice}
+ 2\nabla^\mu R_{\mu\nu}=\partial_\nu R,\qquad
+ \nabla_\mu G^\mu{}_\nu=\nabla_\mu
+ \bigl(R^\mu{}_\nu-\tfrac12\delta^\mu{}_\nu R\bigr)=0 .
+\ee
+Equation \eqref{eq:twice} is a set of four component relations. It explains exactly why the coefficient of the trace term is one half.
+
+\verification
+Here $\det g=-1$, so $\Gamma^\mu{}_{\mu\lambda}=\partial_\lambda\log\sqrt{-g}=0$. The connection on the remaining lower slot still contributes,
+\be\label{eq:check}
+ \nabla_\mu G^\mu{}_\nu=\partial_\mu G^\mu{}_\nu
+                         -\Gamma^\lambda{}_{\mu\nu}G^\mu{}_\lambda .
+\ee
+The calculation record evaluates \eqref{eq:check} directly and independently compares the two sides of the Ricci relation in \eqref{eq:twice}. All four residuals vanish.
+\end{document}

@@ -15,11 +15,11 @@ if __package__:  # Also allow python -m unittest src.test_calculations
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from checks import Audit
-from geometry import beta, D, n, shift, t, x, y, z
+from geometry import beta, D, n, P, shift, t, x, y, z
 from experiments import f, df
 from outputs import ASSETS, ROOT, DATA, PDF, TEX, FIGURE_DIR, MANIFEST, entries, latex_value
 from probes import evaluate, POINTS
-from reports import component_tables, render
+from reports import component_groups, expression_grid, render
 from results import CATALOG, FIGURES, tensor_sets
 from run import calculate, generate, manifest, verify_assets, compare_calculations
 
@@ -170,6 +170,11 @@ class CalculationTests(unittest.TestCase):
         for number, (stem, _, source) in CATALOG.items():
             path = self.root/TEX/(stem+".tex")
             text = path.read_text()
+            headings = re.findall(r"\\parttitle\{(\d+)\}\{([^}]+)\}", text)
+            self.assertEqual(headings, [("01", "Definition"), ("02", "Convention"),
+                                        ("03", "Calculation"), ("04", "Results"),
+                                        ("05", "Verification")])
+            self.assertEqual(text.count(r"\color{teal}PASS"), sum(r[0] == number for r in self.audit.rows))
             self.assertIn("assets/data/"+source.replace("_", r"\_")+".csv", text)
             self.assertTrue((self.root/DATA/(source+".csv")).is_file())
             if number in FIGURES:
@@ -177,8 +182,8 @@ class CalculationTests(unittest.TestCase):
                 self.assertIn(rel, text)
                 self.assertTrue((path.parent/rel).is_file())
 
-    def test_all_tensor_indices_in_csv_and_tex(self):
-        expected, printed = {}, {}
+    def test_all_tensor_indices_in_csv(self):
+        expected = {}
         for group, fields in tensor_sets(self.h).items():
             with (self.root/DATA/(group+".csv")).open(newline="") as file:
                 rows = list(csv.DictReader(file))
@@ -190,28 +195,70 @@ class CalculationTests(unittest.TestCase):
                     expected[number, name, index] = tex
             self.assertEqual(original, [(r["quantity"], r["indices"], r["expression"], r["latex"])
                                         for r in rows])
-        for number, (stem, _, _) in CATALOG.items():
-            key = None
-            for line in (self.root/TEX/(stem+".tex")).read_text().splitlines():
-                if line.startswith("% array "):
-                    key = line.removeprefix("% array ")
-                row = re.fullmatch(r"\\(?:wide)?componentrow\{([0-9, ]+)\}\{(.+)\}", line)
-                if row:
-                    for index in row[1].split(", "):
-                        self.assertNotIn((number, key, index), printed)
-                        printed[number, key, index] = row[2]
-        self.assertEqual(printed, expected)
         for name in ("R_uddd", "R_dddd", "R_frame", "C_dddd", "C_frame"):
-            self.assertEqual(sum(key == name for _, key, _ in printed), 4**4)
+            self.assertEqual(sum(key == name for _, key, _ in expected), 4**4)
+        self.assertEqual(set(tensor_sets(self.h)["einstein"]), {"G_dd", "G_frame"})
+
+    def test_einstein_projections_and_basis_change(self):
+        h = self.h
+        self.assertEqual((P.T*h.einstein*P - h.G).applyfunc(sp.expand), sp.zeros(4))
+        self.assertEqual(sp.expand((n.T*h.einstein*n)[0] - 8*sp.pi*h.energy), 0)
+        self.assertEqual(((h.einstein*n)[1:, 0] + 8*sp.pi*h.momentum).applyfunc(sp.expand),
+                         sp.zeros(3, 1))
+        # With a transverse gradient, the two temporal components generally differ.
+        field = {beta: y}
+        self.assertEqual(h.einstein[0, 0].subs(field).doit().expand(), -(1+3*y*y)/4)
+        self.assertEqual(h.G[0, 0].subs(field).doit(), -sp.Rational(1, 4))
+
+    def test_shared_spatial_components_appear_once(self):
+        h = self.h
+        for i, glyph, coordinate, frame in ((4, "R", h.ricci, h.Ric), (5, "G", h.einstein, h.G)):
+            groups = component_groups(i, h)
+            self.assertEqual([len(rows) for _, rows in groups], [4, 4, 6])
+            self.assertEqual([v for _, v in groups[0][1]], list(coordinate[0, :]))
+            self.assertEqual([v for _, v in groups[1][1]], list(frame[0, :]))
+            self.assertEqual(coordinate[1:, 1:], frame[1:, 1:])
+            printed = expression_grid(i, h, self.results[i])
+            for label, rows in groups:
+                self.assertEqual(printed.count(label), 1)
+                for symbol, value in rows:
+                    self.assertEqual(printed.count(symbol+"="), 1)
+            self.assertIn(glyph+r"_{\hat0\hat0}", printed)
+            self.assertIn(glyph+r"_{tt}", printed)
+
+    def test_component_representatives_cover_full_arrays(self):
+        """Restore lower-pair or curvature symmetries using only the printed groups."""
+        for number, glyph, data in ((2, "Gamma", self.h.connection),
+                                    (3, "R", self.h.Rf), (7, "C", self.h.Cf)):
+            printed = {}
+            grid = expression_grid(number, self.h, self.results[number])
+            for _, group in component_groups(number, self.h):
+                for label, value in group:
+                    self.assertIn(label + "=" + latex_value(value), grid)
+                    for token in label.split("="):
+                        key = tuple(map(int, re.findall(r"\d", token)))
+                        self.assertNotIn(key, printed)
+                        self.assertIn(glyph, token)
+                        printed[key] = value
+            for indices, exact in data.items():
+                if number == 2:
+                    a, b, c = indices
+                    actual = printed.get((a, min(b,c), max(b,c)), 0)
+                else:
+                    a, b, c, d = indices
+                    left, right = sorted([sorted([a,b]), sorted([c,d])])
+                    parity = (-1 if a>b else 1)*(-1 if c>d else 1)
+                    actual = parity*printed.get(tuple(left+right), 0)
+                self.assertEqual(actual, exact, (glyph, indices))
 
     def test_tex_tracks_a_changed_component(self):
         from copy import copy
         trial = copy(self.h)
-        trial.mixed = dict(trial.mixed)
-        trial.mixed[0, 1, 0, 1] = sp.Rational(17, 29)
-        line = r"\componentrow{0101}{" + sp.latex(trial.mixed[0, 1, 0, 1]) + "}"
-        self.assertIn(line, component_tables(3, trial))
-        self.assertNotIn(line, component_tables(3, self.h))
+        trial.Rf = dict(trial.Rf)
+        trial.Rf[0, 1, 0, 1] = sp.Rational(17, 29)
+        line = r"R_{\hat0\hat1\hat0\hat1}=" + sp.latex(trial.Rf[0, 1, 0, 1])
+        self.assertIn(line, expression_grid(3, trial, self.results[3]))
+        self.assertNotIn(line, expression_grid(3, self.h, self.results[3]))
 
     def test_only_assets_are_generated(self):
         from run import generated_files
@@ -266,16 +313,16 @@ class CalculationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
             editorial = out/"guide"
-            editorial.mkdir()
-            for name in ("README.md", "01_metric.tex", "01_metric.pdf"):
+            (editorial/"tex").mkdir(parents=True)
+            for name in ("tex/README.md", "tex/01_metric.tex", "01_metric.pdf"):
                 (editorial/name).write_bytes(b"Editable study guide")
             generate(out, self.run_data, plots=False)
             self.assertTrue(all(p.read_bytes() == b"Editable study guide"
-                                for p in editorial.iterdir()))
+                                for p in editorial.rglob("*") if p.is_file()))
             self.assertFalse(list((out/ASSETS).rglob("*.pdf")))
             compare_calculations(out, self.root)
             (out/MANIFEST).write_text(json.dumps(manifest(out)))
-            (editorial/"01_metric.tex").write_text("Independent revision")
+            (editorial/"tex/01_metric.tex").write_text("Independent revision")
             verify_assets(out)
             path = out/TEX/"01_metric.tex"
             path.write_text(path.read_text().replace(r"g_{tx}=\beta", r"g_{tx}=-\beta"))

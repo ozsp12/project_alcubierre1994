@@ -1,48 +1,35 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{19}{Spatial constraints}{The momentum constraints}{How can the normal density vanish where a momentum projection survives?}
 
-\pdfinfo{/Title (Momentum constraints) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 19}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Momentum constraints\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Computed expressions}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{$K$}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\beta_{x} & \frac{\beta_{y}}{2} & \frac{\beta_{z}}{2}\\\frac{\beta_{y}}{2} & 0 & 0\\\frac{\beta_{z}}{2} & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small constraint}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}\\- \frac{\beta_{xy}}{2}\\- \frac{\beta_{xz}}{2}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small momentum}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}- \frac{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}\\- \frac{\beta_{xy}}{16 \pi}\\- \frac{\beta_{xz}}{16 \pi}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small source}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}\\- \frac{\beta_{xy}}{2}\\- \frac{\beta_{xz}}{2}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small residual}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-19.01 & Momentum constraints & 3 & 0 & exact & \textbf{\color{teal}PASS}\\
-19.02 & Codazzi equation & 27 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+The three momentum constraints project the Einstein tensor onto one normal and one spatial direction. In Cartesian coordinates on a Euclidean slice, the Codazzi relation takes the form
+\be\label{eq:codazzi}
+ 8\pi j_i=-G(n,\partial_i)=\partial^j K_{ji}-\partial_i K .
+\ee
+The sign here fixes the definition of $j_i$.
+
+\convention
+Take $\met$, $G_{\rm N}=c=1$ and $\Lambda=0$. Use $n=\partial_t-\beta\partial_x$, $\beta_i=\partial_i\beta$, $K_{xx}=K=\beta_x$, $K_{xA}=K_{Ax}=\beta_A/2$ for $A=y,z$. All remaining entries of $K_{ij}$ vanish.
+
+\calculation
+For $i=x$ the derivative of the trace cancels the derivative of $K_{xx}$. For a transverse index only the first row of $K_{ji}$ contributes to the divergence. In detail,
+\begin{align}
+ \partial^jK_{jx}-\partial_x K
+    &=\beta_{xx}+\tfrac12(\beta_{yy}+\beta_{zz})-\beta_{xx},\label{eq:x}\\
+ \partial^jK_{jA}-\partial_A K
+    &=\tfrac12\beta_{xA}-\beta_{Ax} .\label{eq:a}
+\end{align}
+
+\results
+Using equality of mixed derivatives in \eqref{eq:a} gives the spatial components in order $x,y,z$,
+\be\label{eq:momenta}
+ (j_x,j_y,j_z)=\frac1{16\pi}
+     (\beta_{yy}+\beta_{zz},-\beta_{xy},-\beta_{xz}).
+\ee
+Equations \eqref{eq:x} and \eqref{eq:a} involve second derivatives. The normal density, in comparison, depends on squares of first transverse derivatives.
+
+\verification
+Choose $\beta=b(y^2+z^2)$ with $b$ constant. On the axis $y=z=0$, $\beta_y=\beta_z=0$, yet $j_x=b/(4\pi)$ by \eqref{eq:momenta}. In frame components $G_{\hat0\hat1}=-2b$, giving the same value in \eqref{eq:codazzi}. This local example distinguishes a pointwise zero from transverse independence on a neighborhood.
 \end{document}

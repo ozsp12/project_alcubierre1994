@@ -134,9 +134,9 @@ def analytic(geometry, audit):
         23: [("q_eq", wall_q), ("E_eq", density_per_q*wall_q),
              ("positive(q_eq)", wall_q.is_positive)],
         28: [("du/dtau", 1-v-profile_shift), ("u_H", root)],
-        32: [("h", h), ("v_peak", a*h), ("T", duration), ("tau", proper),
-             ("T_example", duration.subs(example)), ("tau_example", proper.subs(example)),
-             ("T_infty", s.limit(duration, a, s.oo)),
+        32: [("h", h), ("v_peak", a*h), ("duration", duration), ("tau", proper),
+             ("duration_example", duration.subs(example)), ("tau_example", proper.subs(example)),
+             ("duration_infty", s.limit(duration, a, s.oo)),
              ("tau_infty", s.limit(proper, a, s.oo))],
         34: [("f_infty", decay[0]), ("slope_infty", decay[1])],
     }

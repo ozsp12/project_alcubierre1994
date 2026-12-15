@@ -92,7 +92,6 @@ class Geometry:
         self.Cf = in_frame(self.weyl, P)
         self.Ric = (P.T*self.ricci*P).applyfunc(s.expand)
         self.G = (P.T*self.einstein*P).applyfunc(s.expand)
-        self.stress = self.G/(8*s.pi)
         self.invariants = {
             "R": self.scalar,
             "Ricci_squared": s.expand(s.trace((eta*self.Ric)**2)),
@@ -108,9 +107,9 @@ class Geometry:
         self.shear = (self.deform+self.deform.T)/2 - s.eye(3)*self.theta/3
         self.rotation = (self.deform-self.deform.T)/2
         self.tides = matrix(3, lambda i, j: self.Rf[i+1, 0, j+1, 0])
-        self.energy = self.stress[0, 0]
-        self.momentum = -self.stress[1:, 0]
-        self.S = self.stress[1:, 1:]
+        # Project the Einstein tensor directly in the Eulerian tetrad.
+        self.energy = self.G[0, 0]/(8*s.pi)
+        self.momentum = -self.G[1:, 0]/(8*s.pi)
 
         def lie(i, j):
             return sum(shift[k]*self.K[i, j].diff(spatial[k])

@@ -69,15 +69,6 @@ normal_evolution_K,12,"-Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y,
 normal_evolution_K,20,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 - 3*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z)/2 + Derivative(beta(t, x, y, z), t, z)/2",- \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \frac{3 \beta_{x} \beta_{z}}{2}
 normal_evolution_K,21,"-Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)",- \beta_{y} \beta_{z}
 normal_evolution_K,22,"-Derivative(beta(t, x, y, z), z)**2",- \beta_{z}^{2}
-momentum_column,00,"-(-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)",- \frac{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}
+momentum_column,00,"(Derivative(beta(t, x, y, z), (y, 2))/2 + Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)",\frac{\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}}{8 \pi}
 momentum_column,10,"-Derivative(beta(t, x, y, z), x, y)/(16*pi)",- \frac{\beta_{xy}}{16 \pi}
 momentum_column,20,"-Derivative(beta(t, x, y, z), x, z)/(16*pi)",- \frac{\beta_{xz}}{16 \pi}
-stress_spatial,00,"(-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)",\frac{- \frac{3 \beta_{y}^{2}}{4} - \frac{3 \beta_{z}^{2}}{4}}{8 \pi}
-stress_spatial,01,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)",\frac{\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}}{8 \pi}
-stress_spatial,02,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)",\frac{\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}}{8 \pi}
-stress_spatial,10,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)",\frac{\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}}{8 \pi}
-stress_spatial,11,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)",\frac{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}
-stress_spatial,12,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)",\frac{\beta_{y} \beta_{z}}{16 \pi}
-stress_spatial,20,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)",\frac{\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}}{8 \pi}
-stress_spatial,21,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)",\frac{\beta_{y} \beta_{z}}{16 \pi}
-stress_spatial,22,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)",\frac{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4}}{8 \pi}

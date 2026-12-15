@@ -1,49 +1,28 @@
-% Editable study guide source. Compile from guide/tex/ and place the PDF in guide/.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\definecolor{ink}{HTML}{142F45}
-\definecolor{teal}{HTML}{006A66}
-\definecolor{muted}{HTML}{496172}
-\definecolor{pale}{HTML}{EBF5F4}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
-\setlength{\emergencystretch}{1em}
-\newsavebox{\form}
-\newcommand{\fit}[1]{\sbox{\form}{$\displaystyle #1$}%
-\ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
-\else\usebox{\form}\fi}
-\newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
-\begin{document}\color{ink}
+\usepackage{alcubierre}
+\begin{document}
+\lesson{29}{Causality}{Global hyperbolicity}{What turns a local time coordinate into a global Cauchy time?}
 
-\pdfinfo{/Title (Causal speed and time function) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 29}\par\vspace{5pt}
-{\color{teal}\hrule height 1pt}\vspace{10pt}
-{\fontsize{21}{24}\selectfont\bfseries Causal speed and time function\par}\vspace{8pt}
-{\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
-\block{Computed expressions}
-\begingroup
-\noindent\makebox[.21\linewidth][l]{\textsf{\small g inverse tt}}\makebox[.045\linewidth][l]{$=$}\fit{-1}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small tangent}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}1 & u_{x} & u_{y} & u_{z}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small norm}}\makebox[.045\linewidth][l]{$=$}\fit{\beta^{2} + 2 \beta u_{x} + u_{x}^{2} + u_{y}^{2} + u_{z}^{2} - 1}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small speeds}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}1 - \beta & - \beta - 1\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small normal norm}}\makebox[.045\linewidth][l]{$=$}\fit{-1}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small spatial}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\endgroup
-\vfill
-\block{Verification}
-{\footnotesize\sffamily\renewcommand{\arraystretch}{1.21}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
-ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
-29.01 & Causal speed identity & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-29.02 & Temporal function & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
-\bottomrule\end{tabularx}\par}
-\vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/metric.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+\definition
+A temporal function has a timelike gradient. A Cauchy surface intersects every inextendible causal curve exactly once. The first property gives a local ordering. The second also requires control of curves that might escape to infinity while the time coordinate stays finite.
+
+\convention
+Assume a smooth metric $\met$ with $c=1$ on $\mathbb R\times\mathbb R^3$. The flat spatial slices are complete. On every compact time interval $I$ suppose that $|\beta|\le M_I$ uniformly in space. A bounded profile and continuous center speed satisfy this assumption for $\beta=-v_s f$.
+
+\calculation
+Since $g^{tt}=-1$, the gradient of $t$ is timelike. Choose the future direction so $t$ increases, and parameterize a future causal curve by $t$. With $\mathbf u=\dd\mathbf x/\dd t$ its tangent obeys
+\be\label{eq:cone}
+ -1+|\mathbf u+\beta\mathbf e_x|^2\le0,\qquad
+ |\mathbf u|\le1+M_I ,
+\ee
+where $\mathbf e_x$ is the spatial unit vector. The second inequality follows by the triangle inequality. Integrating between times in $I$ gives
+\be\label{eq:bound}
+ |\mathbf x(t_2)-\mathbf x(t_1)|\le(1+M_I)|t_2-t_1|.
+\ee
+
+\results
+Suppose the curve had a finite upper time endpoint. By \eqref{eq:bound} its spatial points would form a Cauchy sequence as the endpoint was approached. Completeness supplies a limiting point and smoothness allows continuation along a timelike curve. This contradicts inextendibility. The same argument applies in the past. Hence every slice is met, and strict monotonicity makes the intersection unique.
+
+\verification
+Even if $|\beta|>1$ and $\partial_t$ becomes spacelike, the inverse component $g^{tt}$ remains negative. A causal curve cannot turn back in $t$. The calculation record checks the local cone in \eqref{eq:cone}. The global conclusion additionally uses the bounds and completeness assumed above.
 \end{document}

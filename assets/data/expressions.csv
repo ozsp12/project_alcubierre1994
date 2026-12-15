@@ -118,12 +118,11 @@ report,step,quantity,expression,latex
 9,10,differential_sum,0,0
 9,11,differential_nonzero,0,0
 10,1,div_G,"Matrix([[0, 0, 0, 0]])",\left(\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right)
-10,2,div_T,"Matrix([[0, 0, 0, 0]])",\left(\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right)
-10,3,divRic_t,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, (x, 2)) + Derivative(beta(t, x, y, z), t)*Derivative(beta(t, x, y, z), (x, 2)) + 2*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), t, x) + Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), z)*Derivative(beta(t, x, y, z), t, z)/2 - Derivative(beta(t, x, y, z), (t, 2), x)",\beta \beta_{txx} + \beta_{t} \beta_{xx} - \beta_{ttx} + 2 \beta_{tx} \beta_{x} + \frac{\beta_{ty} \beta_{y}}{2} + \frac{\beta_{tz} \beta_{z}}{2}
-10,4,divRic_x,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 3)) + 3*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), (x, 2)) + Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), z)*Derivative(beta(t, x, y, z), x, z)/2 - Derivative(beta(t, x, y, z), t, (x, 2))",\beta \beta_{xxx} - \beta_{txx} + 3 \beta_{x} \beta_{xx} + \frac{\beta_{xy} \beta_{y}}{2} + \frac{\beta_{xz} \beta_{z}}{2}
-10,5,divRic_y,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2), y) + 2*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), x, y) + Derivative(beta(t, x, y, z), (x, 2))*Derivative(beta(t, x, y, z), y) + Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), (y, 2))/2 + Derivative(beta(t, x, y, z), z)*Derivative(beta(t, x, y, z), y, z)/2 - Derivative(beta(t, x, y, z), t, x, y)",\beta \beta_{xxy} - \beta_{txy} + 2 \beta_{x} \beta_{xy} + \beta_{xx} \beta_{y} + \frac{\beta_{y} \beta_{yy}}{2} + \frac{\beta_{yz} \beta_{z}}{2}
-10,6,divRic_z,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2), z) + 2*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), x, z) + Derivative(beta(t, x, y, z), (x, 2))*Derivative(beta(t, x, y, z), z) + Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), y, z)/2 + Derivative(beta(t, x, y, z), z)*Derivative(beta(t, x, y, z), (z, 2))/2 - Derivative(beta(t, x, y, z), t, x, z)",\beta \beta_{xxz} - \beta_{txz} + 2 \beta_{x} \beta_{xz} + \beta_{xx} \beta_{z} + \frac{\beta_{y} \beta_{yz}}{2} + \frac{\beta_{z} \beta_{zz}}{2}
-10,7,residual,"Matrix([[0, 0, 0, 0]])",\left(\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right)
+10,2,divRic_t,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, (x, 2)) + Derivative(beta(t, x, y, z), t)*Derivative(beta(t, x, y, z), (x, 2)) + 2*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), t, x) + Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), z)*Derivative(beta(t, x, y, z), t, z)/2 - Derivative(beta(t, x, y, z), (t, 2), x)",\beta \beta_{txx} + \beta_{t} \beta_{xx} - \beta_{ttx} + 2 \beta_{tx} \beta_{x} + \frac{\beta_{ty} \beta_{y}}{2} + \frac{\beta_{tz} \beta_{z}}{2}
+10,3,divRic_x,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 3)) + 3*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), (x, 2)) + Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), z)*Derivative(beta(t, x, y, z), x, z)/2 - Derivative(beta(t, x, y, z), t, (x, 2))",\beta \beta_{xxx} - \beta_{txx} + 3 \beta_{x} \beta_{xx} + \frac{\beta_{xy} \beta_{y}}{2} + \frac{\beta_{xz} \beta_{z}}{2}
+10,4,divRic_y,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2), y) + 2*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), x, y) + Derivative(beta(t, x, y, z), (x, 2))*Derivative(beta(t, x, y, z), y) + Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), (y, 2))/2 + Derivative(beta(t, x, y, z), z)*Derivative(beta(t, x, y, z), y, z)/2 - Derivative(beta(t, x, y, z), t, x, y)",\beta \beta_{xxy} - \beta_{txy} + 2 \beta_{x} \beta_{xy} + \beta_{xx} \beta_{y} + \frac{\beta_{y} \beta_{yy}}{2} + \frac{\beta_{yz} \beta_{z}}{2}
+10,5,divRic_z,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2), z) + 2*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), x, z) + Derivative(beta(t, x, y, z), (x, 2))*Derivative(beta(t, x, y, z), z) + Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), y, z)/2 + Derivative(beta(t, x, y, z), z)*Derivative(beta(t, x, y, z), (z, 2))/2 - Derivative(beta(t, x, y, z), t, x, z)",\beta \beta_{xxz} - \beta_{txz} + 2 \beta_{x} \beta_{xz} + \beta_{xx} \beta_{z} + \frac{\beta_{y} \beta_{yz}}{2} + \frac{\beta_{z} \beta_{zz}}{2}
+10,6,residual,"Matrix([[0, 0, 0, 0]])",\left(\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right)
 11,1,f(u),(-tanh(kappa*(u - 1)) + tanh(kappa*(u + 1)))/(2*tanh(kappa)),\frac{- \tanh{\left(\kappa \left(u - 1\right) \right)} + \tanh{\left(\kappa \left(u + 1\right) \right)}}{2 \tanh{\left(\kappa \right)}}
 11,2,beta_s,-v_s*(cosh(2*kappa) + 1)/(cosh(2*kappa) + cosh(2*kappa*u)),- \frac{v_{s} \left(\cosh{\left(2 \kappa \right)} + 1\right)}{\cosh{\left(2 \kappa \right)} + \cosh{\left(2 \kappa u \right)}}
 11,3,f_u,-2*kappa*(cosh(2*kappa) + 1)*sinh(2*kappa*u)/(cosh(2*kappa) + cosh(2*kappa*u))**2,- \frac{2 \kappa \left(\cosh{\left(2 \kappa \right)} + 1\right) \sinh{\left(2 \kappa u \right)}}{\left(\cosh{\left(2 \kappa \right)} + \cosh{\left(2 \kappa u \right)}\right)^{2}}
@@ -213,9 +212,9 @@ report,step,quantity,expression,latex
 [                                          -Derivative(beta(t, x, y, z), x, y)/2],
 [                                          -Derivative(beta(t, x, y, z), x, z)/2]])",\left(\begin{matrix}\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}\\- \frac{\beta_{xy}}{2}\\- \frac{\beta_{xz}}{2}\end{matrix}\right)
 19,3,momentum,"Matrix([
-[-(-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)],
-[                                               -Derivative(beta(t, x, y, z), x, y)/(16*pi)],
-[                                               -Derivative(beta(t, x, y, z), x, z)/(16*pi)]])",\left(\begin{matrix}- \frac{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}\\- \frac{\beta_{xy}}{16 \pi}\\- \frac{\beta_{xz}}{16 \pi}\end{matrix}\right)
+[(Derivative(beta(t, x, y, z), (y, 2))/2 + Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)],
+[                                             -Derivative(beta(t, x, y, z), x, y)/(16*pi)],
+[                                             -Derivative(beta(t, x, y, z), x, z)/(16*pi)]])",\left(\begin{matrix}\frac{\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}}{8 \pi}\\- \frac{\beta_{xy}}{16 \pi}\\- \frac{\beta_{xz}}{16 \pi}\end{matrix}\right)
 19,4,source,"Matrix([
 [Derivative(beta(t, x, y, z), (y, 2))/2 + Derivative(beta(t, x, y, z), (z, 2))/2],
 [                                          -Derivative(beta(t, x, y, z), x, y)/2],
@@ -357,11 +356,11 @@ report,step,quantity,expression,latex
 31,6,Q_linear,"-H(t)**2 + Derivative(H(t), t)",- H^{2}{\left(t \right)} + \frac{d}{d t} H{\left(t \right)}
 32,1,h,sqrt(L)/sqrt(a),\frac{\sqrt{L}}{\sqrt{a}}
 32,2,v_peak,sqrt(L)*sqrt(a),\sqrt{L} \sqrt{a}
-32,3,T,2*sqrt(L)/sqrt(a) + 2*d/v0,\frac{2 \sqrt{L}}{\sqrt{a}} + \frac{2 d}{v_{0}}
+32,3,duration,2*sqrt(L)/sqrt(a) + 2*d/v0,\frac{2 \sqrt{L}}{\sqrt{a}} + \frac{2 d}{v_{0}}
 32,4,tau,2*sqrt(L)/sqrt(a) + 2*d*sqrt(1 - v0**2)/v0,\frac{2 \sqrt{L}}{\sqrt{a}} + \frac{2 d \sqrt{1 - v_{0}^{2}}}{v_{0}}
-32,5,T_example,25/2,\frac{25}{2}
+32,5,duration_example,25/2,\frac{25}{2}
 32,6,tau_example,23/2,\frac{23}{2}
-32,7,T_infty,2*d/v0,\frac{2 d}{v_{0}}
+32,7,duration_infty,2*d/v0,\frac{2 d}{v_{0}}
 32,8,tau_infty,2*d*sqrt(1 - v0**2)/v0,\frac{2 d \sqrt{1 - v_{0}^{2}}}{v_{0}}
 33,1,H,"-p_t**2/2 + p_t*p_x*beta(t, x, y, z) - p_x**2*beta(t, x, y, z)**2/2 + p_x**2/2 + p_y**2/2 + p_z**2/2",- \frac{\beta^{2} p_{x}^{2}}{2} + \beta p_{t} p_{x} - \frac{p_{t}^{2}}{2} + \frac{p_{x}^{2}}{2} + \frac{p_{y}^{2}}{2} + \frac{p_{z}^{2}}{2}
 33,2,dX,"Matrix([[-p_t + p_x*beta(t, x, y, z), p_t*beta(t, x, y, z) - p_x*beta(t, x, y, z)**2 + p_x, p_y, p_z]])",\left(\begin{matrix}\beta p_{x} - p_{t} & - \beta^{2} p_{x} + \beta p_{t} + p_{x} & p_{y} & p_{z}\end{matrix}\right)
