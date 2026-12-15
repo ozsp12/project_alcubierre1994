@@ -1,0 +1,67 @@
+% Template. Filled with computed expressions by reports.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=20.5mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,graphicx,xcolor,booktabs,tabularx,hyperref}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{teal}{HTML}{006B67}
+\definecolor{muted}{HTML}{435D6D}
+\definecolor{pale}{HTML}{EDF5F4}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={@@id@@. @@title@@},pdfauthor={Osvaldo L. Santos-Pereira},
+ colorlinks=true,urlcolor=teal,linkcolor=teal}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\chart}[2]{\par\begingroup\centering
+\includegraphics[width=#1\linewidth]{#2.png}\par\endgroup}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\arcosh}{arcosh}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.055}
+\setlength{\emergencystretch}{1.6em}
+\begin{document}
+\color{ink}
+{\sffamily\small\bfseries\color{teal} ALCUBIERRE GEOMETRY\hfill VERIFICATION\quad @@id@@}\par
+{\color{teal}\hrule height 1pt}\vspace{10pt}
+{\bfseries\fontsize{22}{25}\selectfont @@title@@\par}
+\vspace{1pt}
+{\setlength{\fboxsep}{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\small
+$\dd s^2=-\dd t^2+(\dd x-B\,\dd t)^2+\dd y^2+\dd z^2$\hfill
+$\beta^x=-B\quad G=c=1\quad(-,+,+,+)$\\[2pt]
+$B=B(t,x,y,z)$,\quad $B_i=\partial_iB$,\quad $n=\partial_t+B\partial_x$,\quad
+$q=B_y^2+B_z^2$,\quad $\D=\partial_t+B\partial_x$.}}}\par
+\setlength{\parskip}{5pt plus .055fill}
+\setlength{\abovedisplayskip}{6.7pt plus .10fill}
+\setlength{\belowdisplayskip}{6.7pt plus .10fill}
+\setlength{\abovedisplayshortskip}{4pt plus .10fill}
+\setlength{\belowdisplayshortskip}{4.5pt plus .10fill}
+@@body@@
+\par\setlength{\parskip}{5pt}\vfill
+{\small\sffamily\bfseries\color{teal} Computational checks\hfill @@task@@}\par
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textsf{Identity or comparison} & \textsf{Entries} & \textsf{Max.\ residual} & \textsf{Tolerance}\\\midrule
+@@residuals@@
+\bottomrule
+\end{tabularx}\par}
+{\footnotesize\color{muted}
+\href{https://github.com/ozsp12/wdt_alcubierre/tree/main/src}{\texttt{python src/run.py -{}-report @@id@@}}\hfill
+\href{https://github.com/ozsp12/wdt_alcubierre/blob/main/assets/data/verification.csv}{\textsf{All checks and residuals}}\par
+@@source@@\par
+\href{https://doi.org/10.1088/0264-9381/11/5/001}{M. Alcubierre, \emph{Class.\ Quantum Grav.} \textbf{11}, L73--L77 (1994).}
+\hfill \href{https://github.com/ozsp12/wdt_alcubierre}{Osvaldo L. Santos-Pereira\enspace/\enspace UFRJ}\par}
+\end{document}

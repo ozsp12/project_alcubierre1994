@@ -1,0 +1,513 @@
+quantity,indices,expression
+C_dddd,0000,0
+C_dddd,0001,0
+C_dddd,0002,0
+C_dddd,0003,0
+C_dddd,0010,0
+C_dddd,0011,0
+C_dddd,0012,0
+C_dddd,0013,0
+C_dddd,0020,0
+C_dddd,0021,0
+C_dddd,0022,0
+C_dddd,0023,0
+C_dddd,0030,0
+C_dddd,0031,0
+C_dddd,0032,0
+C_dddd,0033,0
+C_dddd,0100,0
+C_dddd,0101,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 - Derivative(B(t, x, y, z), x)**2/3 + Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/3"
+C_dddd,0102,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/2 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,0103,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/2 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,0110,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 + Derivative(B(t, x, y, z), x)**2/3 - Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/3"
+C_dddd,0111,0
+C_dddd,0112,"Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,0113,"Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,0120,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/2 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,0121,"-Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,0122,0
+C_dddd,0123,0
+C_dddd,0130,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/2 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,0131,"-Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,0132,0
+C_dddd,0133,0
+C_dddd,0200,0
+C_dddd,0201,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/2 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,0202,"-B(t, x, y, z)**3*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)**2/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)**2/3 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), t, x)/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), (y, 2))/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), (z, 2))/2 + Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/3 + Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,0203,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), y, z) - Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,0210,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/2 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,0211,0
+C_dddd,0212,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/3 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 + Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,0213,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,0220,"B(t, x, y, z)**3*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)**2/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)**2/3 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), t, x)/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), (y, 2))/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), (z, 2))/2 - Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/3 - Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,0221,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/3 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 - Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,0222,0
+C_dddd,0223,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, z)/4 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, z)/4 - Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,0230,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), y, z) + Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,0231,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,0232,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, z)/4 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, z)/4 + Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,0233,0
+C_dddd,0300,0
+C_dddd,0301,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/2 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,0302,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), y, z) - Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,0303,"-B(t, x, y, z)**3*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)**2/3 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)**2/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), t, x)/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), (y, 2))/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), (z, 2))/2 + Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/3 + Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,0310,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/2 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,0311,0
+C_dddd,0312,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,0313,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/3 + B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 - Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,0320,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), y, z) + Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,0321,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,0322,0
+C_dddd,0323,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, y)/4 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, y)/4 + Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,0330,"B(t, x, y, z)**3*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)**2/3 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)**2/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), t, x)/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), (y, 2))/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), (z, 2))/2 - Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/3 - Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,0331,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/3 - B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 + Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,0332,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, y)/4 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, y)/4 - Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,0333,0
+C_dddd,1000,0
+C_dddd,1001,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 + Derivative(B(t, x, y, z), x)**2/3 - Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/3"
+C_dddd,1002,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/2 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,1003,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/2 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,1010,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 - Derivative(B(t, x, y, z), x)**2/3 + Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/3"
+C_dddd,1011,0
+C_dddd,1012,"-Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,1013,"-Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,1020,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/2 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,1021,"Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,1022,0
+C_dddd,1023,0
+C_dddd,1030,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/2 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,1031,"Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,1032,0
+C_dddd,1033,0
+C_dddd,1100,0
+C_dddd,1101,0
+C_dddd,1102,0
+C_dddd,1103,0
+C_dddd,1110,0
+C_dddd,1111,0
+C_dddd,1112,0
+C_dddd,1113,0
+C_dddd,1120,0
+C_dddd,1121,0
+C_dddd,1122,0
+C_dddd,1123,0
+C_dddd,1130,0
+C_dddd,1131,0
+C_dddd,1132,0
+C_dddd,1133,0
+C_dddd,1200,0
+C_dddd,1201,"Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,1202,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/3 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 + Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,1203,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,1210,"-Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,1211,0
+C_dddd,1212,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/3 - Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,1213,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,1220,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/3 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 - Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,1221,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/3 + Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,1222,0
+C_dddd,1223,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,1230,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,1231,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,1232,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,1233,0
+C_dddd,1300,0
+C_dddd,1301,"Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,1302,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,1303,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/3 + B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 - Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,1310,"-Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,1311,0
+C_dddd,1312,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,1313,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/3 - Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,1320,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,1321,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,1322,0
+C_dddd,1323,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,1330,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/3 - B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 + Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,1331,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/3 + Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,1332,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,1333,0
+C_dddd,2000,0
+C_dddd,2001,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/2 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,2002,"B(t, x, y, z)**3*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)**2/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)**2/3 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), t, x)/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), (y, 2))/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), (z, 2))/2 - Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/3 - Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,2003,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), y, z) + Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,2010,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/2 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,2011,0
+C_dddd,2012,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/3 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 - Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,2013,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,2020,"-B(t, x, y, z)**3*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)**2/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)**2/3 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), t, x)/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), (y, 2))/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), (z, 2))/2 + Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/3 + Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,2021,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/3 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 + Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,2022,0
+C_dddd,2023,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, z)/4 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, z)/4 + Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,2030,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), y, z) - Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,2031,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,2032,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, z)/4 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, z)/4 - Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,2033,0
+C_dddd,2100,0
+C_dddd,2101,"-Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,2102,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/3 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 - Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,2103,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,2110,"Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,2111,0
+C_dddd,2112,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/3 + Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,2113,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,2120,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/3 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 + Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,2121,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/3 - Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,2122,0
+C_dddd,2123,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,2130,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,2131,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,2132,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,2133,0
+C_dddd,2200,0
+C_dddd,2201,0
+C_dddd,2202,0
+C_dddd,2203,0
+C_dddd,2210,0
+C_dddd,2211,0
+C_dddd,2212,0
+C_dddd,2213,0
+C_dddd,2220,0
+C_dddd,2221,0
+C_dddd,2222,0
+C_dddd,2223,0
+C_dddd,2230,0
+C_dddd,2231,0
+C_dddd,2232,0
+C_dddd,2233,0
+C_dddd,2300,0
+C_dddd,2301,0
+C_dddd,2302,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, z)/4 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, z)/4 - Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,2303,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, y)/4 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, y)/4 + Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,2310,0
+C_dddd,2311,0
+C_dddd,2312,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,2313,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,2320,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, z)/4 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, z)/4 + Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,2321,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,2322,0
+C_dddd,2323,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 + Derivative(B(t, x, y, z), x)**2/3 - Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/3"
+C_dddd,2330,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, y)/4 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, y)/4 - Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,2331,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,2332,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 - Derivative(B(t, x, y, z), x)**2/3 + Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/3"
+C_dddd,2333,0
+C_dddd,3000,0
+C_dddd,3001,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/2 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,3002,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), y, z) + Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,3003,"B(t, x, y, z)**3*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)**2/3 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)**2/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), t, x)/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), (y, 2))/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), (z, 2))/2 - Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/3 - Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,3010,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/2 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,3011,0
+C_dddd,3012,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,3013,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/3 - B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 + Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,3020,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), y, z) - Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,3021,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,3022,0
+C_dddd,3023,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, y)/4 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, y)/4 - Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,3030,"-B(t, x, y, z)**3*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)**2/3 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)**2/6 - B(t, x, y, z)**2*Derivative(B(t, x, y, z), t, x)/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), (y, 2))/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), (z, 2))/2 + Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/3 + Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,3031,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/3 + B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 - Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,3032,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, y)/4 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, y)/4 + Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,3033,0
+C_dddd,3100,0
+C_dddd,3101,"-Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,3102,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,3103,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/3 - B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 + Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,3110,"Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,3111,0
+C_dddd,3112,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,3113,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/3 + Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,3120,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), y, z)/2"
+C_dddd,3121,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_dddd,3122,0
+C_dddd,3123,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,3130,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), (x, 2))/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)**2/6 - B(t, x, y, z)*Derivative(B(t, x, y, z), y)**2/3 + B(t, x, y, z)*Derivative(B(t, x, y, z), z)**2/6 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, x)/6 - Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_dddd,3131,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/3 - Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/6"
+C_dddd,3132,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,3133,0
+C_dddd,3200,0
+C_dddd,3201,0
+C_dddd,3202,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, z)/4 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, z)/4 + Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,3203,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, y)/4 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, y)/4 - Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,3210,0
+C_dddd,3211,0
+C_dddd,3212,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,3213,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,3220,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, z)/4 - B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - B(t, x, y, z)*Derivative(B(t, x, y, z), t, z)/4 - Derivative(B(t, x, y, z), x, z)/4"
+C_dddd,3221,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_dddd,3222,0
+C_dddd,3223,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 - Derivative(B(t, x, y, z), x)**2/3 + Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/3"
+C_dddd,3230,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x, y)/4 + B(t, x, y, z)*Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + B(t, x, y, z)*Derivative(B(t, x, y, z), t, y)/4 + Derivative(B(t, x, y, z), x, y)/4"
+C_dddd,3231,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_dddd,3232,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 + Derivative(B(t, x, y, z), x)**2/3 - Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/3"
+C_dddd,3233,0
+C_dddd,3300,0
+C_dddd,3301,0
+C_dddd,3302,0
+C_dddd,3303,0
+C_dddd,3310,0
+C_dddd,3311,0
+C_dddd,3312,0
+C_dddd,3313,0
+C_dddd,3320,0
+C_dddd,3321,0
+C_dddd,3322,0
+C_dddd,3323,0
+C_dddd,3330,0
+C_dddd,3331,0
+C_dddd,3332,0
+C_dddd,3333,0
+C_frame,0000,0
+C_frame,0001,0
+C_frame,0002,0
+C_frame,0003,0
+C_frame,0010,0
+C_frame,0011,0
+C_frame,0012,0
+C_frame,0013,0
+C_frame,0020,0
+C_frame,0021,0
+C_frame,0022,0
+C_frame,0023,0
+C_frame,0030,0
+C_frame,0031,0
+C_frame,0032,0
+C_frame,0033,0
+C_frame,0100,0
+C_frame,0101,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 - Derivative(B(t, x, y, z), x)**2/3 + Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/3"
+C_frame,0102,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_frame,0103,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_frame,0110,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 + Derivative(B(t, x, y, z), x)**2/3 - Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/3"
+C_frame,0111,0
+C_frame,0112,"Derivative(B(t, x, y, z), x, y)/4"
+C_frame,0113,"Derivative(B(t, x, y, z), x, z)/4"
+C_frame,0120,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_frame,0121,"-Derivative(B(t, x, y, z), x, y)/4"
+C_frame,0122,0
+C_frame,0123,0
+C_frame,0130,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_frame,0131,"-Derivative(B(t, x, y, z), x, z)/4"
+C_frame,0132,0
+C_frame,0133,0
+C_frame,0200,0
+C_frame,0201,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_frame,0202,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/3 + Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/6"
+C_frame,0203,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,0210,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_frame,0211,0
+C_frame,0212,"Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,0213,"Derivative(B(t, x, y, z), y, z)/2"
+C_frame,0220,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/3 - Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/6"
+C_frame,0221,"-Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,0222,0
+C_frame,0223,"-Derivative(B(t, x, y, z), x, z)/4"
+C_frame,0230,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,0231,"-Derivative(B(t, x, y, z), y, z)/2"
+C_frame,0232,"Derivative(B(t, x, y, z), x, z)/4"
+C_frame,0233,0
+C_frame,0300,0
+C_frame,0301,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_frame,0302,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,0303,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/3 + Derivative(B(t, x, y, z), t, x)/6"
+C_frame,0310,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_frame,0311,0
+C_frame,0312,"Derivative(B(t, x, y, z), y, z)/2"
+C_frame,0313,"-Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,0320,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,0321,"-Derivative(B(t, x, y, z), y, z)/2"
+C_frame,0322,0
+C_frame,0323,"Derivative(B(t, x, y, z), x, y)/4"
+C_frame,0330,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/3 - Derivative(B(t, x, y, z), t, x)/6"
+C_frame,0331,"Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,0332,"-Derivative(B(t, x, y, z), x, y)/4"
+C_frame,0333,0
+C_frame,1000,0
+C_frame,1001,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 + Derivative(B(t, x, y, z), x)**2/3 - Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/3"
+C_frame,1002,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_frame,1003,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_frame,1010,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 - Derivative(B(t, x, y, z), x)**2/3 + Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/3"
+C_frame,1011,0
+C_frame,1012,"-Derivative(B(t, x, y, z), x, y)/4"
+C_frame,1013,"-Derivative(B(t, x, y, z), x, z)/4"
+C_frame,1020,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_frame,1021,"Derivative(B(t, x, y, z), x, y)/4"
+C_frame,1022,0
+C_frame,1023,0
+C_frame,1030,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_frame,1031,"Derivative(B(t, x, y, z), x, z)/4"
+C_frame,1032,0
+C_frame,1033,0
+C_frame,1100,0
+C_frame,1101,0
+C_frame,1102,0
+C_frame,1103,0
+C_frame,1110,0
+C_frame,1111,0
+C_frame,1112,0
+C_frame,1113,0
+C_frame,1120,0
+C_frame,1121,0
+C_frame,1122,0
+C_frame,1123,0
+C_frame,1130,0
+C_frame,1131,0
+C_frame,1132,0
+C_frame,1133,0
+C_frame,1200,0
+C_frame,1201,"Derivative(B(t, x, y, z), x, y)/4"
+C_frame,1202,"Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,1203,"Derivative(B(t, x, y, z), y, z)/2"
+C_frame,1210,"-Derivative(B(t, x, y, z), x, y)/4"
+C_frame,1211,0
+C_frame,1212,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/3 - Derivative(B(t, x, y, z), t, x)/6"
+C_frame,1213,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,1220,"-Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,1221,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/3 + Derivative(B(t, x, y, z), t, x)/6"
+C_frame,1222,0
+C_frame,1223,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_frame,1230,"-Derivative(B(t, x, y, z), y, z)/2"
+C_frame,1231,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,1232,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_frame,1233,0
+C_frame,1300,0
+C_frame,1301,"Derivative(B(t, x, y, z), x, z)/4"
+C_frame,1302,"Derivative(B(t, x, y, z), y, z)/2"
+C_frame,1303,"-Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,1310,"-Derivative(B(t, x, y, z), x, z)/4"
+C_frame,1311,0
+C_frame,1312,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,1313,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/3 - Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/6"
+C_frame,1320,"-Derivative(B(t, x, y, z), y, z)/2"
+C_frame,1321,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,1322,0
+C_frame,1323,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_frame,1330,"Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,1331,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/3 + Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/6"
+C_frame,1332,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_frame,1333,0
+C_frame,2000,0
+C_frame,2001,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_frame,2002,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/3 - Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/6"
+C_frame,2003,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,2010,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_frame,2011,0
+C_frame,2012,"-Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,2013,"-Derivative(B(t, x, y, z), y, z)/2"
+C_frame,2020,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/3 + Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/6"
+C_frame,2021,"Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,2022,0
+C_frame,2023,"Derivative(B(t, x, y, z), x, z)/4"
+C_frame,2030,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,2031,"Derivative(B(t, x, y, z), y, z)/2"
+C_frame,2032,"-Derivative(B(t, x, y, z), x, z)/4"
+C_frame,2033,0
+C_frame,2100,0
+C_frame,2101,"-Derivative(B(t, x, y, z), x, y)/4"
+C_frame,2102,"-Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,2103,"-Derivative(B(t, x, y, z), y, z)/2"
+C_frame,2110,"Derivative(B(t, x, y, z), x, y)/4"
+C_frame,2111,0
+C_frame,2112,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/3 + Derivative(B(t, x, y, z), t, x)/6"
+C_frame,2113,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,2120,"Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,2121,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/3 - Derivative(B(t, x, y, z), t, x)/6"
+C_frame,2122,0
+C_frame,2123,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_frame,2130,"Derivative(B(t, x, y, z), y, z)/2"
+C_frame,2131,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,2132,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_frame,2133,0
+C_frame,2200,0
+C_frame,2201,0
+C_frame,2202,0
+C_frame,2203,0
+C_frame,2210,0
+C_frame,2211,0
+C_frame,2212,0
+C_frame,2213,0
+C_frame,2220,0
+C_frame,2221,0
+C_frame,2222,0
+C_frame,2223,0
+C_frame,2230,0
+C_frame,2231,0
+C_frame,2232,0
+C_frame,2233,0
+C_frame,2300,0
+C_frame,2301,0
+C_frame,2302,"-Derivative(B(t, x, y, z), x, z)/4"
+C_frame,2303,"Derivative(B(t, x, y, z), x, y)/4"
+C_frame,2310,0
+C_frame,2311,0
+C_frame,2312,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_frame,2313,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_frame,2320,"Derivative(B(t, x, y, z), x, z)/4"
+C_frame,2321,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_frame,2322,0
+C_frame,2323,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 + Derivative(B(t, x, y, z), x)**2/3 - Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/3"
+C_frame,2330,"-Derivative(B(t, x, y, z), x, y)/4"
+C_frame,2331,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_frame,2332,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 - Derivative(B(t, x, y, z), x)**2/3 + Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/3"
+C_frame,2333,0
+C_frame,3000,0
+C_frame,3001,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_frame,3002,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,3003,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/3 - Derivative(B(t, x, y, z), t, x)/6"
+C_frame,3010,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_frame,3011,0
+C_frame,3012,"-Derivative(B(t, x, y, z), y, z)/2"
+C_frame,3013,"Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,3020,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,3021,"Derivative(B(t, x, y, z), y, z)/2"
+C_frame,3022,0
+C_frame,3023,"-Derivative(B(t, x, y, z), x, y)/4"
+C_frame,3030,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/3 + Derivative(B(t, x, y, z), t, x)/6"
+C_frame,3031,"-Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,3032,"Derivative(B(t, x, y, z), x, y)/4"
+C_frame,3033,0
+C_frame,3100,0
+C_frame,3101,"-Derivative(B(t, x, y, z), x, z)/4"
+C_frame,3102,"-Derivative(B(t, x, y, z), y, z)/2"
+C_frame,3103,"Derivative(B(t, x, y, z), (y, 2))/4 - Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,3110,"Derivative(B(t, x, y, z), x, z)/4"
+C_frame,3111,0
+C_frame,3112,"Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,3113,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 + Derivative(B(t, x, y, z), x)**2/6 - Derivative(B(t, x, y, z), y)**2/3 + Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/6"
+C_frame,3120,"Derivative(B(t, x, y, z), y, z)/2"
+C_frame,3121,"-Derivative(B(t, x, y, z), y)*Derivative(B(t, x, y, z), z)/2"
+C_frame,3122,0
+C_frame,3123,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_frame,3130,"-Derivative(B(t, x, y, z), (y, 2))/4 + Derivative(B(t, x, y, z), (z, 2))/4"
+C_frame,3131,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/6 - Derivative(B(t, x, y, z), x)**2/6 + Derivative(B(t, x, y, z), y)**2/3 - Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/6"
+C_frame,3132,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_frame,3133,0
+C_frame,3200,0
+C_frame,3201,0
+C_frame,3202,"Derivative(B(t, x, y, z), x, z)/4"
+C_frame,3203,"-Derivative(B(t, x, y, z), x, y)/4"
+C_frame,3210,0
+C_frame,3211,0
+C_frame,3212,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), t, z)/4"
+C_frame,3213,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 + Derivative(B(t, x, y, z), t, y)/4"
+C_frame,3220,"-Derivative(B(t, x, y, z), x, z)/4"
+C_frame,3221,"B(t, x, y, z)*Derivative(B(t, x, y, z), x, z)/4 + Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), z)/2 + Derivative(B(t, x, y, z), t, z)/4"
+C_frame,3222,0
+C_frame,3223,"-B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 - Derivative(B(t, x, y, z), x)**2/3 + Derivative(B(t, x, y, z), y)**2/6 + Derivative(B(t, x, y, z), z)**2/6 - Derivative(B(t, x, y, z), t, x)/3"
+C_frame,3230,"Derivative(B(t, x, y, z), x, y)/4"
+C_frame,3231,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x, y)/4 - Derivative(B(t, x, y, z), x)*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), t, y)/4"
+C_frame,3232,"B(t, x, y, z)*Derivative(B(t, x, y, z), (x, 2))/3 + Derivative(B(t, x, y, z), x)**2/3 - Derivative(B(t, x, y, z), y)**2/6 - Derivative(B(t, x, y, z), z)**2/6 + Derivative(B(t, x, y, z), t, x)/3"
+C_frame,3233,0
+C_frame,3300,0
+C_frame,3301,0
+C_frame,3302,0
+C_frame,3303,0
+C_frame,3310,0
+C_frame,3311,0
+C_frame,3312,0
+C_frame,3313,0
+C_frame,3320,0
+C_frame,3321,0
+C_frame,3322,0
+C_frame,3323,0
+C_frame,3330,0
+C_frame,3331,0
+C_frame,3332,0
+C_frame,3333,0

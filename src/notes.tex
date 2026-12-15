@@ -1,0 +1,500 @@
+% Source for the 34 independent reports. Fields between double at signs
+% are replaced with computed values, tables or matrices by reports.py.
+%% REPORT 01 | metric | Metric and inverse | T02 | Alcubierre, Eqs.~(1)--(8). Component inventory in \texttt{data/metric.csv}.
+\sub{Read the cross term}
+Use the coordinate order $(t,x,y,z)$. Expanding the square gives $-2B\,\dd t\,\dd x$. A symmetric metric counts this term twice in $g_{ab}\dd x^a\dd x^b$, so $g_{tx}=-B$. Only the first two rows require inversion.
+\be (g_{ab})=@@metric@@,\quad (g^{ab})=@@inverse@@.\ee
+The determinant of the first block is $(B^2-1)-B^2=-1$. The transverse block is the identity. Consequently
+\be \det g=@@det@@,\qquad \sqrt{-\det g}=1,\qquad g^{tt}=-1.\ee
+
+\sub{Construct a frame carried by an observer}
+The one-forms $\dd t,\dd x-B\,\dd t,\dd y,\dd z$ give the orthonormal coframe. Its dual vectors are $e_0=n$, $e_1=\partial_x$, $e_2=\partial_y$ and $e_3=\partial_z$. Taking these vectors as the columns of $P$ gives
+\be P^{\mathsf T}gP=\eta,\qquad \eta=\operatorname{diag}(-1,1,1,1).\ee
+The spatial slices have metric $\delta_{ij}$, lapse one and shift $(-B,0,0)$.
+
+\sub{Check the apparent singularity}
+Set $B=1$. The vector $\partial_t$ becomes null because its squared norm is $g_{tt}=0$. The covector $\dd t$ still has squared norm $-1$, so the slice remains spacelike and the inverse exists. Mixing these two norms leads to a false singularity.
+
+%% REPORT 02 | christoffel | Christoffel symbols | T07 | All 64 coordinate entries, including zeros, are in \texttt{data/christoffel.csv}.
+\sub{Differentiate in the coordinate basis}
+For coordinates $(t,x,y,z)$ use the unique torsion-free, metric-compatible connection
+\be \Gamma^a{}_{bc}=\tfrac12 g^{ad}
+ (\partial_b g_{dc}+\partial_c g_{db}-\partial_d g_{bc}).\ee
+The table retains each nonzero expression once under $b\leftrightarrow c$. Unlisted lower-index pairs vanish. For example, $\Gamma^t{}_{xx}=g^{tt}\partial_x g_{tx}=B_x$.
+@@symbols@@
+\sub{A check on every column}
+The trace obeys $\Gamma^a{}_{ab}=\partial_b\log\sqrt{-\det g}=0$. The code also evaluates $\nabla_a g_{bc}$ entry by entry. A zero connection trace alone would leave most components untested.
+
+%% REPORT 03 | riemann | Riemann curvature | T08 | Mixed, lowered and orthonormal arrays are in \texttt{data/riemann.csv}.
+\sub{Fix the sign before comparing components}
+Compute in coordinates and then lower the first index with $g_{ab}$.
+\be R^a{}_{bcd}=\partial_c\Gamma^a{}_{db}-\partial_d\Gamma^a{}_{cb}
+ +\Gamma^a{}_{ce}\Gamma^e{}_{db}-\Gamma^a{}_{de}\Gamma^e{}_{cb}.\ee
+In the frame $(n,\partial_x,\partial_y,\partial_z)$, label the slots $0,1,2,3$. The table lists all nonzero representatives with each pair increasing and the first pair lexicographically no larger than the second.
+@@riemann@@
+\sub{Recover an omitted entry}
+For example, $R_{2112}=-R_{1212}=B_y^2/4$. The second calculation uses second derivatives of $g$ and products of Christoffel symbols. It compares all 256 entries before pair symmetries reduce the table.
+
+%% REPORT 04 | ricci | Ricci tensor | T08 | Coordinate and frame components are in \texttt{data/ricci.csv}.
+\sub{Contract the first and third slots}
+The mixed tensor gives $R_{bd}=R^a{}_{bad}$. In an orthonormal frame $e=(n,\partial_x,\partial_y,\partial_z)$ the corresponding contraction of the lowered tensor carries a minus sign for the timelike term.
+\be R_{bd}=-R_{0b0d}+R_{1b1d}+R_{2b2d}+R_{3b3d}.\ee
+The resulting upper triangle in that frame is
+@@ricci@@
+\sub{Work one component by hand}
+The normal component is the sum of the three sectional entries $R_{i0i0}$ for $i=1,2,3$. Write $F=\partial_x(B_t+BB_x)$. Adding the terms gives
+\be R_{00}=(-F+q/4)-3B_y^2/4-3B_z^2/4=-F-q/2.\ee
+A separate calculation starts from $\partial_a\Gamma^a{}_{bd}-\partial_d\Gamma^a{}_{ba}$ and adds both connection products. It avoids reading the stored Riemann array. The two routes agree before and after the change of basis.
+
+%% REPORT 05 | einstein | Einstein tensor | T09 | The full arrays for $G$ and $T$ in both bases are in \texttt{data/einstein.csv}.
+\sub{Subtract the scalar trace}
+In four dimensions define $\R=g^{ab}R_{ab}$. The trace subtraction gives the tensor used in Einstein's equations at zero cosmological constant.
+\be G_{ab}=R_{ab}-\tfrac12\R g_{ab},\qquad G^a{}_a=-\R,\qquad T_{ab}=G_{ab}/(8\pi).\ee
+Entries below are covariant components in $(n,\partial_x,\partial_y,\partial_z)$, in that order. Symmetry gives the lower triangle.
+@@einstein@@
+\sub{Why the time derivatives cancel in the density}
+Set $F=\partial_x(B_t+BB_x)$. Since $\eta_{00}=-1$, the trace contribution in $G_{00}$ enters with a plus sign.
+\be G_{00}=-F-\tfrac12q+\tfrac12(2F+q/2)=-\tfrac14q.\ee
+The stress tensor follows from the prescribed geometry. A physical source model would also have to reproduce the mixed components and spatial stresses in this table.
+
+%% REPORT 06 | ricci_scalar | Ricci scalar | T08 | The scalar and quadratic contractions are in \texttt{data/scalars.csv}.
+\sub{Take a Lorentzian trace}
+The inverse metric has off-diagonal terms. In the coordinate basis these give two equal contributions to the scalar curvature,
+\be \R=-R_{tt}-2B R_{tx}+(1-B^2)R_{xx}+R_{yy}+R_{zz}.\ee
+In the orthonormal frame the same operation is $-R_{00}+R_{11}+R_{22}+R_{33}$. Direct evaluation gives
+\be \R=@@scalar@@.\ee
+Combining the three longitudinal terms as a derivative gives a useful shorter expression.
+\be F=\partial_x(B_t+BB_x)=\D B_x+B_x^2,\qquad \R=2F+q/2.\ee
+
+\sub{Change the shift without creating curvature}
+Let $B=b(t)$ be spatially uniform. All terms in the scalar now vanish. A stronger check sets $B=b(t)$ in each of the 256 lowered Riemann components and finds zero. The coordinate change
+\be X=x-\int^t b(s)\,\dd s,\qquad \dd X=\dd x-b(t)\,\dd t\ee
+then exhibits the Minkowski line element directly. Even a time-dependent shift can describe a flat spacetime.
+
+\sub{Test the converse}
+If $\R=0$ at a point, then $F=-q/4$. For $B_y\ne0$ the component $R_{1212}=-B_y^2/4$ in the normal frame still survives. A scalar trace can hide curvature through cancellation.
+
+%% REPORT 07 | weyl | Weyl tensor | T14 | Both full Weyl arrays are in \texttt{data/weyl.csv}. Indices follow $(n,\partial_x,\partial_y,\partial_z)$.
+Remove the Ricci traces in four dimensions. With $P_{ab}=(R_{ab}-\R g_{ab}/6)/2$,
+\be C_{abcd}=R_{abcd}-g_{ac}P_{bd}+g_{ad}P_{bc}+g_{bc}P_{ad}-g_{bd}P_{ac}.\ee
+The table lists the nonzero frame entries up to pair symmetries. Trace relations still connect these entries. In particular $C_{0101}+C_{0202}+C_{0303}=0$.
+@@weyl@@
+The code removes the traces both before and after changing basis. It also contracts every $g^{ac}C_{abcd}$ directly.
+
+%% REPORT 08 | curvature_invariants | Quadratic curvature invariants | T14 | Full expressions for the unrestricted shift appear in \texttt{data/scalars.csv}.
+\sub{Compute three different contractions}
+Let $\R$ denote the Ricci scalar and $C_{abcd}$ the trace-free Weyl tensor. In four spacetime dimensions define
+\be I_R=R_{ab}R^{ab},\qquad I_K=R_{abcd}R^{abcd},\qquad
+ I_C=C_{abcd}C^{abcd}.\ee
+The second quantity is the Kretschmann scalar. For a covariant rank-four tensor $A$ the orthonormal-frame algorithm uses $\epsilon=(-1,1,1,1)$ and computes
+\be A_{abcd}A^{abcd}=\sum_{a,b,c,d=0}^3\epsilon_a\epsilon_b\epsilon_c\epsilon_d
+ (A_{abcd})^2.\ee
+Every component with an odd number of time indices contributes with a minus sign. The contraction can therefore have either sign in a Lorentzian spacetime. The coordinate calculation raises each index separately with the full inverse metric.
+
+\sub{Check the trace decomposition}
+Contract the decomposition into the Weyl tensor, the trace-free Ricci tensor and the scalar part. Orthogonality of these pieces gives
+\be I_K=I_C+2I_R-\R^2/3.\ee
+For a direct example, restrict the shift to $B(t,x)$ and put $F=\partial_x(B_t+BB_x)$. The sole independent Riemann entry is $R_{0101}=-F$ in the normal frame. It occurs four times in the contraction.
+\be \R=2F,\quad I_R=2F^2,\quad I_K=4F^2,\quad I_C=\tfrac43 F^2.\ee
+All three quadratic invariants have dimensions of inverse length to the fourth power. The script checks this planar example after evaluating the general expressions.
+
+
+%% REPORT 09 | bianchi | Bianchi identities | T16 | The cyclic sums are implemented in \texttt{src/geometry.py} and \texttt{src/checks.py}.
+\sub{Algebraic identity}
+For a torsion-free Levi-Civita connection the cyclic sum over the final three slots of $R_{abcd}$ vanishes. Use the curvature convention $R^a{}_{bcd}V^b=[\nabla_c,\nabla_d]V^a$ in a coordinate basis.
+\be R_{abcd}+R_{acdb}+R_{adbc}=0.\ee
+With indices $0,1,2,3$ in the normal frame, one example reads $R_{0123}+R_{0231}+R_{0312}=0-B_{yz}/2+B_{yz}/2$. The program uses the full lowered coordinate array, including cases with repeated indices.
+
+\sub{Differential identity}
+A covariant derivative of a tensor acts on every index. For the mixed curvature tensor the positive connection term comes from its contravariant slot.
+\be\begin{aligned}
+ \nabla_eR^a{}_{bcd}={}&\partial_eR^a{}_{bcd}
+ +\Gamma^a{}_{em}R^m{}_{bcd}-\Gamma^m{}_{eb}R^a{}_{mcd}\\
+ &-\Gamma^m{}_{ec}R^a{}_{bmd}-\Gamma^m{}_{ed}R^a{}_{bcm}.
+\end{aligned}\ee
+Taking a cyclic sum over the derivative index and the last pair gives
+\be \nabla_eR^a{}_{bcd}+\nabla_c R^a{}_{bde}+\nabla_d R^a{}_{bec}=0.\ee
+For each of 16 choices of $(a,b)$, four strictly increasing triples suffice because the sum is antisymmetric in $(c,d,e)$. The resulting 64 symbolic tests include third derivatives of a smooth $B$. They precede any specialization to a moving bubble.
+
+%% REPORT 10 | stress_conservation | Local stress conservation | T16 | See \texttt{data/einstein.csv} and the divergence checks in \texttt{src/checks.py}.
+\sub{Raise one index first}
+Fix $\Lambda=0$ and set $8\pi T_{ab}=G_{ab}=R_{ab}-g_{ab}\R/2$, with $\R=g^{ab}R_{ab}$. Construct $G^a{}_b=g^{ac}G_{cb}$ before differentiating. For each free index $b$,
+\be \nabla_aG^a{}_b=\partial_aG^a{}_b+
+ \Gamma^a{}_{ac}G^c{}_b-\Gamma^c{}_{ab}G^a{}_c.\ee
+The middle term vanishes after summing $a$, since $\sqrt{-\det g}=1$. The final term can be nonzero. In particular, replacing this divergence by the sum of partial derivatives generally gives an incorrect conservation law.
+
+\sub{Repeat the calculation using Ricci curvature}
+Metric compatibility permits a second route that uses only $R_{ab}$, the Ricci scalar and the connection. It evaluates
+\be g^{ac}\nabla_c R_{ab}=\tfrac12\partial_b\R.\ee
+This is the contracted differential Bianchi identity. Substituting the trace subtraction now gives the same four equations as the direct calculation,
+\be \nabla_a T^a{}_b=0,\qquad b=t,x,y,z.\ee
+
+\sub{Physical scope}
+Local covariant conservation is required of the source. The calculation fixes the stress tensor for a prescribed geometry. An equation of state and a dynamical model for the matter still require separate evidence. The integral of a density over a time slice can also vary even when the local divergence vanishes.
+
+%% REPORT 11 | shape_function | The spherical shape function | T03 | Alcubierre, Eqs.~(6)--(7). The plotted functions are implemented in \texttt{src/experiments.py}.
+\sub{Nondimensionalize the wall}
+Let $r_s^2=(x-x_s)^2+y^2+z^2$, $R>0$, $\sigma>0$, $u=r_s/R$, $\kappa=\sigma R$ and $C=\cosh(2\kappa)$. The original profile in $B=\dot x_s f$ has two equivalent forms.
+\be f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}
+ =\frac{1+C}{C+\cosh(2\kappa u)}.\ee
+The profile is even and $f(0)=1$. Its slope is
+\be f_u=-\frac{2\kappa(1+C)\sinh(2\kappa u)}{[C+\cosh(2\kappa u)]^2},
+ \qquad \frac{\dd f}{\dd r_s}=\frac{f_u}{R}.\ee
+\chart{.85}{shape}
+\sub{Interpret the limiting values}
+The derivative is zero at the center and strictly negative for $u>0$. The profile decays exponentially as $u\to\infty$. At $u=1$ the height is $(1+1/C)/2$, slightly above one half for finite $\kappa$.
+\be \lim_{\kappa\to\infty} f(u)=
+ \begin{cases}1&0\le u<1,\\1/2&u=1,\\0&u>1.\end{cases}\ee
+Keep $\kappa$ finite when computing the energy. The discontinuous limit loses the wall thickness.
+
+%% REPORT 12 | eulerian | Eulerian observers and clocks | T01, T02 | Alcubierre, Eqs.~(13) and (18). The connection is tabulated in \texttt{data/christoffel.csv}.
+\sub{Identify the observer}
+The future unit normal to $t=\mathrm{const}$ has covector $n_a=-\partial_a t$. Raise the index using the inverse metric. Direct multiplication gives
+\be n_a=(-1,0,0,0),\qquad n^a=(1,B,0,0),\qquad n_an^a=-1.\ee
+An integral curve of $n$ satisfies $\dd x/\dd t=B$ with constant $y,z$. Along that curve $\dd s^2=-\dd t^2$, so its proper time agrees with the coordinate time.
+
+\sub{Test free fall}
+With $X^a=(t,x,y,z)$, evaluate the covariant acceleration in the coordinate basis.
+\be a^a=n^b\nabla_b n^a=\D n^a+\Gamma^a{}_{bc}n^bn^c=0.\ee
+The $x$ component of the first term is $B_t+B B_x$. The connection contributes exactly its negative. Equivalently, $n_a$ is an exact one-form, so $n^b\nabla_b n_a=n^b\nabla_a n_b=\nabla_a(n^b n_b)/2=0$.
+
+\sub{Follow the center}
+Set $B=v_s(t)f(r_s)$, $v_s=\dot x_s$ and $f(0)=1$. At $(x_s,0,0)$ the shift term precisely cancels the coordinate motion of the center.
+\be \left.\frac{\dd\tau}{\dd t}\right|_{r_s=0}
+ =\sqrt{1-[v_s-v_s f(0)]^2}=1.\ee
+Thus the center follows a timelike geodesic even when $\dd v_s/\dd t$ is nonzero. Relative accelerations between separated observers require a curvature calculation.
+
+%% REPORT 13 | extrinsic_curvature | Extrinsic curvature | T04 | Alcubierre, Eqs.~(9)--(11). See also \paper{gr-qc/0703035}{Gourgoulhon (2007), Chs.~3--4.}
+\sub{Compare two definitions}
+Adopt $K_{ij}=-g(\nabla_{e_i}n,e_j)$ with $e_i=\partial_i$ tangent to the slice. In this model $\gamma_{ij}=\delta_{ij}$, the lapse is one and $\beta_i=(-B,0,0)$. The spatial metric evolution law gives
+\be K_{ij}=\tfrac12(\partial_i\beta_j+\partial_j\beta_i-\partial_t\gamma_{ij})
+ =-\Gamma^t{}_{ij}.\ee
+The last equality follows separately from $n_b=(-1,0,0,0)$ and $\nabla_a n_b=\Gamma^t{}_{ab}$. The computed matrix in spatial order $x,y,z$ is
+\be (K_{ij})=@@K@@.\ee
+\sub{Count the off-diagonal terms}
+Raising spatial indices uses $\delta^{ij}$. The $xy$ and $yx$ entries each contribute $B_y^2/4$ to the squared norm. The same factor of two applies to the $xz$ pair.
+\be K=\gamma^{ij}K_{ij}=-B_x,\qquad K_{ij}K^{ij}=B_x^2+q/2.\ee
+\sub{Verify the Gauss equation}
+The intrinsic curvature of the slice vanishes. For the spatial projection of the spacetime curvature the Gauss equation therefore reduces to
+\be R_{ijkl}=K_{ik}K_{jl}-K_{il}K_{jk}.\ee
+For instance $R_{xyxy}=-B_y^2/4$. A slice with Euclidean distances can have nonzero extrinsic curvature and lie in a curved spacetime.
+
+%% REPORT 14 | expansion | Expansion and contraction | T01, T04 | Alcubierre, p.~L75, Eqs.~(11)--(12) and Fig.~1. The signed field uses $z=0$, $v_s=1$, $\sigma R=8$.
+\sub{Measure the change of a small comoving volume}
+The expansion $\Theta$ is the fractional rate of change of volume measured by neighboring normals. The determinant is constant, so
+\be \Theta=\nabla_a n^a=\partial_a n^a=B_x=-K.\ee
+Take $B=v_s f(r_s)$, $\xi=x-x_s(t)$ and $r_s^2=\xi^2+y^2+z^2$. Hold time fixed. Then $\partial_x r_s=\xi/r_s$, and
+\be \Theta=v_s\,\frac{x-x_s(t)}{r_s} f'(r_s).\ee
+\chart{.74}{expansion_surface}
+\sub{Check the sign against the published figure}
+For $v_s>0$ the decreasing profile gives expansion behind the center (teal) and contraction ahead (red). The numerator $x_s$ printed in Eq.~(12) on p.~L75 would lose this sign reversal. Differentiating the radius yields the displacement $\xi$.
+
+The central limit is zero because $f'(0)=0$. At any fixed positive radius, $\Theta$ is odd in $\cos\vartheta=\xi/r_s$. Its angular integral vanishes even though local values can be large.
+
+%% REPORT 15 | shear | Shear of the normal congruence | T11 | Spatial matrices and scalar norms appear in \texttt{data/kinematics.csv} and \texttt{data/scalars.csv}.
+\sub{Remove the isotropic expansion}
+Take three neighboring geodesics in the spatial directions $(x,y,z)$. Their instantaneous deformation is measured by $L_{ij}=e_i^a e_j^b\nabla_a n_b=-K_{ij}$. The trace $\Theta=B_x$ gives the volume change. Its trace-free symmetric part describes changes of shape.
+\be \sigma_{ij}=\tfrac12(L_{ij}+L_{ji})-\tfrac13\Theta\,\delta_{ij}.\ee
+Substitution of the projected connection gives
+\be (\sigma_{ij})=@@shear@@.\ee
+Adding the diagonal entries gives $2B_x/3-B_x/3-B_x/3=0$. Contracting with the spatial metric gives
+\be \sigma_{ij}\sigma^{ij}=\tfrac23 B_x^2+\tfrac12 q.\ee
+Here the norm denotes the full contraction. Authors who define a shear scalar $\sigma^2=\sigma_{ij}\sigma^{ij}/2$ must include an extra factor of two in the Raychaudhuri equation.
+
+\sub{A volume-preserving distortion}
+Choose a point where $B_x=B_z=0$ and $B_y=b$. Then $\Theta=0$ and the $xy$ block has eigenvalues $\pm b/2$. Along one principal direction an infinitesimal separation grows, while along the orthogonal direction it shrinks by the same fractional amount. The third eigenvalue is zero. The shear norm is $b^2/2$ and the volume change vanishes to first order.
+
+%% REPORT 16 | vorticity | Vorticity and hypersurfaces | T11 | See \texttt{data/kinematics.csv}. The spatial vorticity array contains all nine entries.
+\sub{Differentiate the covector}
+A congruence is a family of worldlines filling a region of spacetime. Here each worldline is tangent to $n^a$. The vorticity tensor measures the antisymmetric part of its projected velocity gradient. Define the projector $h_a{}^b=\delta_a{}^b+n_a n^b$ and write
+\be \omega_{ab}=h_a{}^c h_b{}^d\nabla_{[c}n_{d]},\qquad
+ \nabla_{[c}n_{d]}=\tfrac12(\nabla_c n_d-\nabla_d n_c).\ee
+The Levi-Civita connection is symmetric in its lower indices. Its contribution cancels in the antisymmetric difference. Since the metric dual of the normal is $n^\flat=-\dd t$,
+\be 2\nabla_{[c}n_{d]}=(\dd n^\flat)_{cd}=0,\qquad \omega_{ab}=0.\ee
+This also verifies the Frobenius condition $n^\flat\wedge\dd n^\flat=0$. The hypersurfaces orthogonal to the observers are the constant-time slices.
+
+\sub{Compare the spatial curl}
+The spatial shift field on a slice is $\boldsymbol\beta=(-B,0,0)$. Its Euclidean curl is
+\be \boldsymbol\nabla\times\boldsymbol\beta=(0,-B_z,B_y).\ee
+Take $B=b\,y$ in a neighborhood. The curl has a constant third component $b$, while the normal vorticity still vanishes. The distinction comes from lowering the spacetime index on $n^a$ with the full metric before computing its exterior derivative.
+
+
+%% REPORT 17 | raychaudhuri | Raychaudhuri equation | T11 | E. Poisson, \emph{A Relativist's Toolkit}, Ch.~2 (2004). See \texttt{data/scalars.csv}.
+\sub{Track an infinitesimal cloud}
+For the future unit normal $n$ the acceleration vanishes, and $n^\flat=-\dd t$ makes the vorticity zero. Write $\Theta=\nabla_a n^a$ and let $\sigma_{ij}$ denote the trace-free part of the spatial deformation. For this congruence in four dimensions the timelike Raychaudhuri equation reads
+\be \D\Theta=-\tfrac13\Theta^2-\sigma_{ij}\sigma^{ij}-R_{ab}n^a n^b.\ee
+All three terms on the right can be computed independently of the derivative on the left. In the normal frame they are determined by
+\be \Theta=B_x,\qquad \sigma_{ij}\sigma^{ij}=\tfrac23 B_x^2+q/2,\ee
+\be R_{ab}n^a n^b=@@nn@@.\ee
+
+\sub{Check the cancellation}
+Set $F=\partial_x(B_t+BB_x)=\D B_x+B_x^2$. Equation (3) becomes $-F-q/2$. Substituting into the right side of Eq.~(1) gives
+\be -\tfrac13 B_x^2-\left(\tfrac23 B_x^2+q/2\right)+F+q/2
+ =F-B_x^2=\D B_x.\ee
+The transverse derivatives cancel exactly. The term $B\partial_x\Theta$ survives because the cloud follows the normal flow.
+
+\sub{Interpret the sign}
+Suppose $R_{ab}n^a n^b\geq0$ along an interval. Expansion then decreases or stays constant there. If the measured expansion is increasing, the Ricci term must be negative enough to offset both nonnegative squares. A positive value of $\Theta$ by itself gives no such conclusion about its derivative.
+
+%% REPORT 18 | hamiltonian | Hamiltonian constraint | T05 | \paper{gr-qc/0703035}{Gourgoulhon (2007), Ch.~4.} See also Alcubierre, Eq.~(19).
+\sub{Project Einstein's equations twice on the normal}
+Take $G_{ab}=8\pi T_{ab}$ and define $\E=T_{ab}n^a n^b$. The intrinsic Ricci scalar of the slice is $ {}^{(3)}R$. Contracting the Gauss equation yields
+\be {}^{(3)}R+K^2-K_{ij}K^{ij}=16\pi\E.\ee
+Here $K$ is the trace of the extrinsic curvature. Since $\gamma_{ij}=\delta_{ij}$, the intrinsic scalar vanishes. With lapse one and shift $\beta^x=-B$ the remaining terms are
+\be K^2=B_x^2,\qquad K_{ij}K^{ij}=B_x^2+\tfrac12(B_y^2+B_z^2).\ee
+The longitudinal squares cancel. The two occurrences of each off-diagonal entry supply the factor $1/2$.
+\be 16\pi\E=-q/2,\qquad \E=@@density@@.\ee
+
+\sub{Compare with a four-dimensional calculation}
+The normal covector is $n_a=(-1,0,0,0)$. A direct contraction with the Einstein tensor gives
+\be 8\pi\E=G^{tt}=G_{tt}+2B G_{tx}+B^2G_{xx}=-q/4.\ee
+This check uses the full inverse metric when raising the two indices. A coordinate component with both indices down can include contributions of momentum and stress.
+
+\sub{Numerical substitution}
+Take $(B_x,B_y,B_z)=(3,4,0)/\ell$. The trace squared is $9/\ell^2$ and the norm squared is $17/\ell^2$. The constraint gives $\E=-1/(2\pi\ell^2)$, in agreement with the projected tensor.
+
+%% REPORT 19 | momentum | Momentum constraints | T10 | \paper{gr-qc/0703035}{Gourgoulhon (2007), Ch.~4.} See \texttt{data/kinematics.csv} for the momentum column.
+\sub{Choose the sign of the momentum density}
+With $e_i=\partial_i$ on the slice and $K_{ij}=-g(\nabla_i n,e_j)$, define $j_i=-T_{ab}n^ae_i^b$. The Codazzi relation projects one time index and three spatial indices of the curvature. The Euclidean spatial connection makes it
+\be R_{0ijk}=\partial_jK_{ik}-\partial_kK_{ij},\qquad e_0=n.\ee
+The contraction combined with Einstein's equations gives three momentum constraints.
+\be 8\pi j_i=\partial_jK^j{}_i-\partial_i K=-G(n,e_i).\ee
+\sub{Evaluate all three components}
+The projected Einstein tensor gives the following column in spatial order $x,y,z$.
+\be 8\pi\begin{pmatrix}j_x\\ j_y\\ j_z\end{pmatrix}=@@J@@.\ee
+For a direct check, the first component receives $-B_{xx}$ from $\partial_xK_{xx}$ and $+B_{xx}$ from $-\partial_xK$. The remaining two terms are $-B_{yy}/2$ and $-B_{zz}/2$. The other components involve mixed longitudinal and transverse derivatives.
+
+\sub{A point on the axis}
+Let $B=v_s f(r_s)$ with $r_s^2=(x-x_s)^2+y^2+z^2$. On the axis away from the center, $B_y=B_z=0$ while $B_{yy}=B_{zz}=v_s f'(r_s)/r_s$. Thus the Eulerian density vanishes there but $8\pi j_x=-v_s f'(r_s)/r_s$ can remain finite and nonzero.
+
+%% REPORT 20 | evolution | Spatial evolution equations | T10 | \paper{gr-qc/0703035}{Gourgoulhon (2007), Eqs.~(4.64)--(4.66).} All arrays are in \texttt{data/kinematics.csv}.
+\sub{Evolve the geometry of the slice}
+Use $\beta=(-B,0,0)$, $\gamma_{ij}=\delta_{ij}$, lapse one and $K_{ij}=-\nabla_i n_j$ on the slice. The metric equation reads
+\be (\partial_t-\mathcal L_\beta)\gamma_{ij}=-2K_{ij}.\ee
+The coordinate components of $\gamma$ are constant. Its Lie derivative is $\partial_i\beta_j+\partial_j\beta_i$, which can vary in space and time. The corresponding derivative for a covariant rank-two tensor contains both index terms,
+\be (\mathcal L_\beta K)_{ij}=\beta^k\partial_k K_{ij}
+       + K_{kj}\partial_i\beta^k + K_{ik}\partial_j\beta^k.\ee
+Direct evaluation of the entire left side in spatial order $x,y,z$ gives
+\be \resizebox{.87\linewidth}{!}{$\displaystyle
+ \big[(\partial_t-\mathcal L_\beta)K\big]_{ij}=@@Kdot@@.$}\ee
+\sub{Compare with the source}
+Write $K=\mathrm{tr}(K_{ij})$, $\E=T(n,n)$, $S_{ij}=T(\partial_i,\partial_j)$ and $S=\delta^{ij}S_{ij}$. The intrinsic spatial Ricci tensor and lapse derivatives vanish. At $\Lambda=0$ the extrinsic curvature equation reduces to
+\be (\partial_t-\mathcal L_\beta)K_{ij}
+ =K K_{ij}-2K_{ik}K^k{}_j-8\pi S_{ij}+4\pi\delta_{ij}(S-\E).\ee
+The script computes the source terms from four-dimensional curvature and checks all nine spatial entries. For example the $xx$ term on the left is $-\D B_x-2B_x^2$. Dropping the Lie derivative's index terms would miss the last contribution.
+
+
+%% REPORT 21 | energy_density | Eulerian energy density | T01, T05 | Alcubierre, Eq.~(19). Both panels use $z=0$, $v_s=1$, $\sigma R=8$ and $\xi=x-x_s$.
+\sub{Specify who measures the energy}
+For $8\pi T_{ab}=G_{ab}$ an observer with four-velocity $n$ measures
+\be \E=T(n,n)=@@density@@.\ee
+Let $B=v_s f(r_s)$, $r_s^2=\xi^2+y^2+z^2$, $\xi=x-x_s(t)$ and $\cos\vartheta=\xi/r_s$. Differentiate in the two directions perpendicular to the motion. For $r_s>0$ this gives
+\be \E=-\frac{v_s^2}{32\pi}\frac{y^2+z^2}{r_s^2}[f'(r_s)]^2
+ =-\frac{v_s^2}{32\pi}\sin^2\vartheta\,[f'(r_s)]^2.\ee
+\chart{.92}{wall_maps}
+\sub{Compare P and Q on the same sphere}
+At P the transverse gradient vanishes and the contraction is strongest on that sphere. At Q the expansion vanishes and the energy density is most negative. With $\Theta=B_x$, the two panels satisfy
+\be \Theta^2-32\pi\E=v_s^2[f'(r_s)]^2.\ee
+The center follows by continuity when $f'(0)=0$. On the axis, zero density alone leaves the momentum density and stresses undetermined.
+
+%% REPORT 22 | integrated_energy | Integrated Eulerian energy | T06, T17 | Quadratures and errors are in \texttt{data/integrals.csv}. See \paper{gr-qc/0406083}{Lobo and Visser (2004).}
+\sub{Separate the angular dependence}
+Use the volume measure $r^2\,\dd r\,\dd\Omega$ of the Euclidean slice. At fixed time the spherical shift is $B=v_s f(r)$ and the polar angle is measured from the $x$ axis. Integrating $\sin^2\vartheta$ over the unit sphere gives $8\pi/3$.
+\be E_{\rm Eul}=\int \E\,\dd^3x=-\frac{v_s^2}{12}
+ \int_0^\infty r^2[f'(r)]^2\,\dd r=-\frac{v_s^2 R}{12}I(\kappa).\ee
+Here $u=r/R$, $\kappa=\sigma R$ and $I=\int_0^\infty u^2 f_u^2\,\dd u$. The profile is $f=(1+\cosh 2\kappa)/[\cosh(2\kappa u)+\cosh 2\kappa]$.
+
+\sub{Estimate the large-$\kappa$ behavior}
+In the wall coordinate $s=\sigma(r-R)$ one has $f'\simeq-(\sigma/2)\sech^2s$ and $r\simeq R$. Using $\int_{-\infty}^\infty\sech^4s\,\dd s=4/3$ gives
+\be I(\kappa)\sim\kappa/3,\qquad E_{\rm Eul}\sim-v_s^2R^2\sigma/36.\ee
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{rrrrr}\toprule
+$\kappa$ & $I(\kappa)$ & $|E_{\rm Eul}|/(Rv_s^2)$ & $\kappa/36$ & Relative error\\\midrule
+@@integrals@@
+\bottomrule\end{tabular}\end{center}
+The last column compares the approximation with the numerical integral. Two quadratures evaluate the full profile, one in $s$ and one in $u$. Their agreement tests the numerical calculation. The approximation error comes from replacing the profile and radial weight by their leading behavior. At $\kappa=8$ it is about half a percent.
+
+
+%% REPORT 23 | weak_energy | Weak energy condition | T12 | Alcubierre, Eq.~(19). See \paper{2105.03079}{Santiago, Schuster and Visser (2022)} for broader hypotheses.
+\sub{Find one timelike observer}
+The weak energy condition requires $T(U,U)\geq0$ for every timelike $U$. With $G_{ab}=8\pi T_{ab}$ the normal is already a unit timelike test vector. It gives
+\be 8\pi T(n,n)=-q/4.\ee
+At any point with $q>0$ this single measurement disproves the condition. For $B=v_s f(r_s)$ take a point on the equator $x=x_s$, $y=R$, $z=0$. With $\kappa=\sigma R$, $C=\cosh(2\kappa)$ and the original smooth profile, the explicit value is
+\be q=\left[\frac{v_s\kappa(1+C)\sinh(2\kappa)}{2R C^2}\right]^2.\ee
+It is strictly positive whenever $v_s\ne0$, $R>0$ and $\kappa>0$. This argument applies even at arbitrarily small nonzero speed.
+
+\sub{Settle the case of zero density}
+If $q=0$, a zero normal measurement alone is inconclusive. The weak condition implies the null condition by continuity. Testing the two axial null directions and their tangent variations (verification 25) then forces the following form in the frame $(n,\partial_x,\partial_y,\partial_z)$,
+\be 8\pi T=\operatorname{diag}(0,0,w,w),\qquad
+ w=-\partial_x(B_t+BB_x)\geq0.\ee
+Conversely this form gives $8\pi T(U,U)=w[(U^2)^2+(U^3)^2]\geq0$ for every timelike $U$, where the superscripts label frame components. Equation (3) is therefore necessary and sufficient at such a point. In particular, a transverse pressure may survive even when the density vanishes.
+
+%% REPORT 24 | dominant_energy | Dominant energy condition | T12 | The coordinate and frame source arrays in \texttt{data/einstein.csv} assume $\Lambda=0$.
+\sub{Check the orientation of energy flow}
+For each future timelike $U$, form $J^a(U)=-T^a{}_bU^b$. The dominant energy condition requires $J(U)$ to be future causal or zero. This implies $T(U,U)=-g(U,J)\geq0$. Choose the orthonormal frame $(n,\partial_x,\partial_y,\partial_z)$ with future direction $n$.
+
+Raise the first tensor index with $\eta^{ab}$ before applying the minus sign. The first column of $G=8\pi T$ gives
+\be 8\pi J(n)=@@flux@@.\ee
+For $q>0$ the time component is strictly negative. This excludes the required orientation irrespective of the norm of the flux.
+
+\sub{Can the condition hold for zero normal energy?}
+At $q=0$ a future causal vector with $J^0(n)=0$ must vanish, since the spatial norm cannot exceed its time component. The first column of $T$ vanishes and symmetry removes its first row. For any spatial unit vector $s$ the vectors
+\be U=n+\epsilon s,\qquad 0<|\epsilon|<1\ee
+are future timelike. Their flux has zero time component as well. A nonzero spatial stress would yield a spacelike flux for some $s$, so every spatial column must vanish. For example, the pressure form allowed by the weak condition gives
+\be 8\pi J(U)=(0,0,-wU^2,-wU^3),\qquad 8\pi T=\operatorname{diag}(0,0,w,w).\ee
+The dominant condition holds at a point of this geometry exactly when the full stress tensor vanishes there.
+
+%% REPORT 25 | null_energy | Null energy condition | T12 | \paper{gr-qc/0406083}{Lobo and Visser (2004), Eq.~(16).} The pointwise classification uses the general shift.
+\sub{Test two null directions}
+The condition requires $T(k,k)\geq0$ for every null $k$. In the frame $(n,\partial_x,\partial_y,\partial_z)$ choose $k_\pm=n\pm\partial_x$. With $G=8\pi T$ the contractions are
+\be \begin{aligned}
+ G(k_+,k_+)&=@@nullplus@@,\\
+ G(k_-,k_-)&=@@nullminus@@.
+\end{aligned}\ee
+Their mean is $-q$. If $q>0$ at least one direction violates the condition. This is a local arithmetic mean over two directions.
+
+\sub{Classify the remaining points}
+When $q=0$, only the first transverse derivatives must vanish. Second derivatives can survive. Write the pointwise Einstein tensor as
+\be G=\begin{pmatrix}0&a&p&r\\a&0&u&v\\p&u&w&0\\r&v&0&w\end{pmatrix},
+ \quad\begin{aligned}
+ 2a&=B_{yy}+B_{zz}, & w&=-\partial_x(B_t+BB_x),\\
+ 2p&=-B_{xy},& 2r&=-B_{xz},\\
+ 2u&=\D B_y,& 2v&=\D B_z.
+ \end{aligned}\ee
+At the two axial poles the values $\pm2a$ force $a=0$. For a nonnegative function on the sphere, both poles are now minima. Parameterize nearby null vectors by
+\be k=(1,\pm\sqrt{1-l^2-m^2},l,m).\ee
+The derivatives of $G(k,k)$ at $l=m=0$ are $2(p\pm u)$ and $2(r\pm v)$. Both signs must vanish, so $p=r=u=v=0$. The remaining contraction is $w(l^2+m^2)$. Thus the condition holds exactly for $G=\operatorname{diag}(0,0,w,w)$ with $w\geq0$ in this frame.
+
+%% REPORT 26 | strong_energy | Strong energy condition | T12 | The argument uses the null directions of verification 25. See also \texttt{data/ricci.csv}.
+\sub{Use the trace-reversed tensor}
+Set $\Lambda=0$ and let $T=g^{ab}T_{ab}$ denote the stress trace. The strong energy condition requires
+\be R_{ab}U^aU^b=8\pi(T_{ab}-\tfrac12Tg_{ab})U^a U^b\geq0\ee
+for every timelike $U$. On a null vector $k$ the trace term vanishes. Hence any negative null contraction can be approached by negative timelike contractions. This gives a direct test even where the normal itself has positive Ricci focusing.
+
+\sub{Construct a timelike direction}
+In the orthonormal frame $(n,\partial_x,\partial_y,\partial_z)$ take $k_\pm=n\pm\partial_x$. Their Ricci contractions have mean $-q$, so for $q>0$ choose a sign with $R(k_\pm,k_\pm)<0$. Define
+\be U_\epsilon=n\pm(1-\epsilon)\partial_x,\qquad
+ g(U_\epsilon,U_\epsilon)=-\epsilon(2-\epsilon).\ee
+For $0<\epsilon<1$ this vector is future timelike. By continuity $R(U_\epsilon,U_\epsilon)<0$ for sufficiently small positive $\epsilon$. Normalizing $U_\epsilon$ preserves the sign.
+
+\sub{Complete the zero-gradient case}
+At $q=0$ the null condition is necessary by the same limit. Verification 25 shows that it forces $8\pi T_{ab}=\operatorname{diag}(0,0,w,w)$ in the normal frame, with $w=-\partial_x(B_t+BB_x)\geq0$. Trace reversal gives
+\be R(U,U)=w[(U^0)^2-(U^1)^2].\ee
+The bracket is positive for timelike $U$, establishing sufficiency. Thus the strong, weak and null conditions coincide pointwise for this restricted metric family. The dominant condition additionally requires $w=0$ there.
+
+
+%% REPORT 27 | axial_null_geodesics | Axial null geodesics | T13 | Compare \paper{gr-qc/9907019}{Clark, Hiscock and Larson (1999)} for light rays beyond the axis.
+\sub{Solve the null condition}
+Set $\dd y=\dd z=0$. On the light cone $-\dd t^2+(\dd x-B\,\dd t)^2=0$. For rays directed toward increasing coordinate time,
+\be \frac{\dd x}{\dd t}=B\pm1,\qquad k_\pm^a=(1,B\pm1,0,0).\ee
+The diagrams show the two coordinate speeds and the normal observer (dashed). For $B=1.5$ both rays move toward increasing $x$, with opposite local velocities relative to $n$.
+\chart{.91}{local_cones}
+\sub{Check whether a ray stays on the line}
+A null tangent can change its direction. Test the geodesic equation directly using the connection in the coordinate basis.
+\be k_\pm^b\nabla_b k_\pm^a=B_x k_\pm^a\pm(0,0,B_y,B_z)^a.\ee
+For a smooth spherical profile centered on the $x$ axis the two transverse derivatives vanish there. The acceleration is parallel to the tangent, so the path is a null geodesic parameterized by $t$. An affine parameter $\lambda$ instead satisfies
+\be \frac{\dd}{\dd t}\ln\!\left(\frac{\dd t}{\dd\lambda}\right)=-B_x.\ee
+Off the axis, a nonzero transverse term in Eq.~(2) bends a ray launched with the same instantaneous tangent. The four-dimensional integration in verification 33 accounts for this effect.
+
+%% REPORT 28 | horizons | Stationary axial horizons | T13, T17 | Root locations and trajectories are in \texttt{data/roots.csv} and \texttt{data/rays.csv}.
+\sub{Find the stationary forward limit}
+Let $x_s=vt$, $u=(x-x_s)/R$, $\tau=t/R$, $\kappa=\sigma R$ and $C=\cosh(2\kappa)$. A forward axial ray obeys
+\be \frac{\dd u}{\dd\tau}=1-v[1-f(u)],\qquad f(u)=\frac{1+C}{C+\cosh(2\kappa u)}.\ee
+For $0<v\leq1$ this is positive at every finite $u$. For $v>1$ the two zeros are $\pm u_H$ with
+\be u_H=\frac{1}{2\kappa}\arcosh\!\left(\frac{C+v}{v-1}\right).\ee
+\chart{.84}{outgoing_rays}
+The positive root attracts forward rays because $v f_u(u_H)<0$. The negative root repels them. At $v=2$ and $\kappa=4$ the forward limit is $u_H\simeq1.000168$. The curves use initial positions $0$, $0.4$ and $1.45$. A stationary barrier does not determine the event horizon of a bubble that later switches off.
+
+%% REPORT 29 | global_hyperbolicity | Global hyperbolicity | T01, T13 | Alcubierre, pp.~L74 and L77. The program checks the local identities used in the global argument.
+\sub{State the hypotheses}
+Assume the domain is all of $\mathbb R\times\mathbb R^3$ with a smooth shift bounded uniformly in space on every compact time interval $I$. Thus $|B|\leq M_I<\infty$. The original smooth profile with continuous, locally bounded speed satisfies the bound since $0\leq f\leq1$.
+
+\sub{Control the coordinate speed of every causal curve}
+The covector $\dd t$ has squared norm $g^{tt}=-1$. With $n$ future directed, $t$ increases strictly on every future causal curve. Parameterize such a curve by $t$ and use dots for its coordinate velocities. The causal inequality is
+\be (\dot x-B)^2+\dot y^2+\dot z^2\leq1.\ee
+The triangle inequality gives $|\dot{\boldsymbol x}|\leq1+M_I$ on $I$. Integrating between any two times on the curve gives
+\be |\boldsymbol x(t_2)-\boldsymbol x(t_1)|\leq(1+M_I)|t_2-t_1|.\ee
+
+\sub{Prove the Cauchy property}
+If an inextendible causal curve had a finite upper endpoint $t_*$ in coordinate time, the estimate would make its spatial positions Cauchy as $t\to t_*$. Completeness of $\mathbb R^3$ supplies a limiting point. The limiting event belongs to the domain, and a future integral curve of $n$ extends the original curve beyond it. This contradicts inextendibility. The past case follows by reversing the argument.
+
+Every inextendible causal curve therefore meets each $t=\mathrm{const}$ slice exactly once. These slices are Cauchy surfaces, establishing global hyperbolicity. The proof uses the domain and the speed bound in addition to the spacelike character of the slices.
+
+%% REPORT 30 | tidal_forces | Tidal curvature and relative motion | T14, T17 | E. Poisson, \emph{A Relativist's Toolkit}, Ch.~2 (2004). Eigenvalues are in \texttt{data/tides.csv}.
+\sub{Calculate the relative acceleration}
+Use a parallel transported frame initially aligned with $(n,\partial_x,\partial_y,\partial_z)$. A spatial separation $\eta^i$ between neighboring geodesics satisfies
+\be \frac{\dd^2\eta^i}{\dd\tau^2}=-\mathcal T^i{}_j\eta^j,\qquad
+ \mathcal T_{ij}=R_{i0j0}.\ee
+At the event of alignment, projection gives
+\be \resizebox{.9\linewidth}{!}{$\displaystyle
+ \mathcal T=@@tides@@.$}\ee
+A second calculation gives $\mathcal T_{ij}=(\partial_t-\mathcal L_\beta)K_{ij}+K_{ik}K^k{}_j$. Both traces equal $R(n,n)$.
+
+\sub{Resolve the principal directions}
+For a translating spherical profile with $v_s=1$, $\sigma R=8$ and $x-x_s=z=0$, diagonalize the symmetric matrix at 151 positions across the equator.
+\chart{.80}{tides}
+At $y=R$ the ordered dimensionless eigenvalues $R^2\lambda_i$ are
+\be (@@modes@@).\ee
+The minus sign in Eq.~(1) makes negative modes stretch and positive modes compress.
+
+
+%% REPORT 31 | burgers | Planar reduction and Burgers flow | T15 | \paper{2008.06560}{Santos-Pereira, Abreu and Ribeiro (2020).} Here the line element uses $\dd x-B\,\dd t$.
+\sub{Impose the planar ansatz on a region}
+Let $B=B(t,x)$ throughout an open set. All transverse derivatives, including mixed second derivatives, vanish. Substituting in the full Einstein tensor in the frame $(n,\partial_x,\partial_y,\partial_z)$ gives
+\be G_{ab}=\operatorname{diag}(0,0,-F,-F),\qquad
+ F=\partial_x(B_t+BB_x).\ee
+The normal energy density already vanishes. The transverse stresses vanish only if $F=0$. In vacuum with $\Lambda=0$, integration in $x$ on a connected interval yields
+\be \partial_t B+B\partial_x B=h(t).\ee
+A spatial boundary condition can fix $h(t)$. For instance decay of $B_t$ and $BB_x$ at a spatial end sets $h=0$, giving the inviscid Burgers equation.
+
+\sub{Determine the spacetime curvature}
+The only independent planar curvature entry is $R_{0101}=-F$. Thus a smooth vacuum region in this sector is locally flat. For $B=H(t)x$ one obtains
+\be F=\dot H+H^2,\qquad H=0\quad\text{or}\quad H=(t+C)^{-1}\quad(F=0).\ee
+The second solution holds on intervals excluding $t=-C$.
+
+\sub{Follow characteristics}
+For $h=0$, $B$ remains constant along $\dot x=B$. Hence initial data $B_0(a)$ give $x=a+tB_0(a)$. At $1+tB_0'(a)=0$ this map loses its smooth local inverse. Extending the metric beyond loss of differentiability requires additional analysis. Plane symmetry also removes transverse localization, a central feature of the spherical model.
+
+%% REPORT 32 | travel_times | Travel times and clock readings | T01 | Alcubierre, Eqs.~(14)--(17). The idealization neglects the durations of changes between legs.
+\sub{Keep the two ordinary legs}
+Let the star separation be $D$, the distance of each end leg $d$, the ordinary speed $0<v<1$, and $\gamma=(1-v^2)^{-1/2}$. On the middle leg of length $L=D-2d>0$ the coordinate acceleration is $+a$ for time $h$ and $-a$ for the same time. Starting from rest, the area under the velocity curve is
+\be L=2\int_0^h at\,\dd t=ah^2,\qquad h=\sqrt{L/a},\qquad v_{\rm peak}=\sqrt{aL}.\ee
+\chart{.91}{travel_time}
+\sub{Compare the clocks}
+During the middle leg $B=v_s$ at the center, so $\dd\tau=\dd t$ there. Each ordinary leg contributes $d/v$ to the time of the stars and $d/(\gamma v)$ to the time aboard.
+\be T=2\left(\frac dv+\sqrt{\frac La}\right),\qquad
+ \tau=2\left(\frac d{\gamma v}+\sqrt{\frac La}\right).\ee
+Use light-years and years. For $D=102$, $d=1$, $v=0.8$ and $a=4\,{\rm yr}^{-1}$, the totals are $12.5$ and $11.5$ years one way, respectively. A symmetric return doubles both readings.
+
+At fixed $d,v$, increasing $a$ leaves $T\to2d/v$. The approximation $T\simeq\tau\simeq2\sqrt{D/a}$ needs both $2d\ll D$ and $d/v\ll\sqrt{L/a}$. The second condition eventually fails as $a$ increases.
+
+%% REPORT 33 | oblique_geodesics | An oblique null geodesic | T17 | All 151 samples, momenta and residuals are in \texttt{data/oblique.csv}. See \paper{gr-qc/9907019}{Clark et al. (1999).}
+\sub{Launch a photon at the center}
+Use $R=1$, $x_s=0.6t$ and $\sigma R=4$. In the normal frame the initial direction is $(0.8,0.48,0.36)$, a unit vector. The initial event is the origin and the coordinate tangent is $k=(1,1.4,0.48,0.36)$. Integrate with affine parameter $\lambda$ by two methods,
+\be \dot X^a=k^a,\quad \dot k^a=-\Gamma^a{}_{bc}k^bk^c,\qquad
+ 2H=g^{ab}p_ap_b=-(p_t+Bp_x)^2+\boldsymbol p^2.\ee
+The second method uses $\dot X^a=\partial H/\partial p_a$, $\dot p_a=-\partial_a H$ and $p_a(0)=g_{ab}k^b(0)$. Both runs use the DOP853 integrator.
+\begin{center}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{rrrrr}\toprule
+$\lambda$ & $t$ & $x$ & $y$ & $z$\\\midrule
+@@oblique@@
+\bottomrule\end{tabular}\end{center}
+\chart{.78}{oblique}
+The plot uses $\xi=x-0.6t$ and $\rho=\sqrt{y^2+z^2}$. The translating profile has Killing vector $\partial_t+0.6\partial_x$, so the conserved charge $p_t+0.6p_x$ is initially $-1$. The numerical checks monitor this charge, the null norm and the four position differences at each sample.
+
+%% REPORT 34 | adm_energy | Energy at spatial infinity | T06 | \paper{gr-qc/0703035}{Gourgoulhon (2007), Ch.~7.} Numerical slice integrals are in \texttt{data/integrals.csv}.
+\sub{Specify the boundary conditions}
+Consider an asymptotically flat slice in Cartesian coordinates with $B=v_s f(r_s)$, finite $v_s$ and the smooth profile at finite $R,\sigma>0$. The profile and its first radial derivative decay exponentially, so the extrinsic curvature vanishes at spatial infinity. The lapse tends to one and the shift tends to zero.
+
+\sub{Evaluate the surface integral}
+The Arnowitt--Deser--Misner (ADM) energy in these coordinates uses the spatial metric $\gamma_{ij}$, the outward Euclidean unit normal $s^i$ and large coordinate spheres $S_r$.
+\be E_{\rm ADM}=\frac{1}{16\pi}\lim_{r\to\infty}
+ \int_{S_r}(\partial_j\gamma_{ij}-\partial_i\gamma_{jj})s^i\,\dd A.\ee
+Every derivative in this expression vanishes identically because $\gamma_{ij}=\delta_{ij}$ throughout each slice. The three components of the integrand therefore give
+\be \partial_j\gamma_{ij}-\partial_i\gamma_{jj}=0,\qquad E_{\rm ADM}=0.\ee
+
+\sub{Compare with the volume integral}
+For the same slice and the same geometry, normal observers measure $\E=T(n,n)=-q/(32\pi)$. Integrating their local measurements yields
+\be E_{\rm Eul}=-\frac{v_s^2}{12}\int_0^\infty r_s^2 [f'(r_s)]^2\,\dd r_s.\ee
+For a moving, nonconstant smooth profile this quantity is strictly negative. It depends on the chosen observers and foliation. The ADM expression measures the asymptotic gravitational energy. The different definitions account for the two results. Neither integral gives a fuel requirement for making the geometry.
+

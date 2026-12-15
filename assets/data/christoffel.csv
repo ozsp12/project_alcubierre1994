@@ -1,0 +1,65 @@
+quantity,indices,expression
+Gamma_udd,000,"B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)"
+Gamma_udd,001,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x)"
+Gamma_udd,002,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,003,"-B(t, x, y, z)*Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,010,"-B(t, x, y, z)*Derivative(B(t, x, y, z), x)"
+Gamma_udd,011,"Derivative(B(t, x, y, z), x)"
+Gamma_udd,012,"Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,013,"Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,020,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,021,"Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,022,0
+Gamma_udd,023,0
+Gamma_udd,030,"-B(t, x, y, z)*Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,031,"Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,032,0
+Gamma_udd,033,0
+Gamma_udd,100,"B(t, x, y, z)**3*Derivative(B(t, x, y, z), x) - B(t, x, y, z)*Derivative(B(t, x, y, z), x) - Derivative(B(t, x, y, z), t)"
+Gamma_udd,101,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)"
+Gamma_udd,102,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,103,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,110,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), x)"
+Gamma_udd,111,"B(t, x, y, z)*Derivative(B(t, x, y, z), x)"
+Gamma_udd,112,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,113,"B(t, x, y, z)*Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,120,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), y)/2 - Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,121,"B(t, x, y, z)*Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,122,0
+Gamma_udd,123,0
+Gamma_udd,130,"-B(t, x, y, z)**2*Derivative(B(t, x, y, z), z)/2 - Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,131,"B(t, x, y, z)*Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,132,0
+Gamma_udd,133,0
+Gamma_udd,200,"-B(t, x, y, z)*Derivative(B(t, x, y, z), y)"
+Gamma_udd,201,"Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,202,0
+Gamma_udd,203,0
+Gamma_udd,210,"Derivative(B(t, x, y, z), y)/2"
+Gamma_udd,211,0
+Gamma_udd,212,0
+Gamma_udd,213,0
+Gamma_udd,220,0
+Gamma_udd,221,0
+Gamma_udd,222,0
+Gamma_udd,223,0
+Gamma_udd,230,0
+Gamma_udd,231,0
+Gamma_udd,232,0
+Gamma_udd,233,0
+Gamma_udd,300,"-B(t, x, y, z)*Derivative(B(t, x, y, z), z)"
+Gamma_udd,301,"Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,302,0
+Gamma_udd,303,0
+Gamma_udd,310,"Derivative(B(t, x, y, z), z)/2"
+Gamma_udd,311,0
+Gamma_udd,312,0
+Gamma_udd,313,0
+Gamma_udd,320,0
+Gamma_udd,321,0
+Gamma_udd,322,0
+Gamma_udd,323,0
+Gamma_udd,330,0
+Gamma_udd,331,0
+Gamma_udd,332,0
+Gamma_udd,333,0
