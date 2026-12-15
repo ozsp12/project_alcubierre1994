@@ -4,15 +4,16 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 
 from checks import Audit, geometry_checks, hypersurface_checks
 from experiments import run as experiments
 from geometry import Geometry
-from outputs import (DATA, FIGURE_DIR, GENERATED_DIRS, GUIDE, MANIFEST, ROOT, TEST_RESULTS,
+from outputs import (ASSETS, DATA, FIGURE_DIR, MANIFEST, ROOT, TEST_RESULTS,
                      TEX, export, write_csv)
 from probes import evaluate
-from reports import write_sources, compile_all
+from reports import write_sources, compile_all, render
 from results import CATALOG, collect
 
 
@@ -36,15 +37,10 @@ def digest(path):
 
 
 def generated_files(root):
-    """Track the catalogued reports directly in guide/ alongside its figures."""
-    for part in GENERATED_DIRS:
-        yield from (p for p in (root/part).rglob("*") if p.is_file())
-    for name, _, _ in CATALOG.values():
-        pdf = root/GUIDE/(name+".pdf")
-        if pdf.is_file():
-            yield pdf
-    if (root/TEST_RESULTS).is_file():
-        yield root/TEST_RESULTS
+    """Only the assets tree belongs to this calculation."""
+    for path in (root/ASSETS).rglob("*"):
+        if path.is_file() and path != root/MANIFEST:
+            yield path
 
 
 def manifest(root):
@@ -99,6 +95,8 @@ def main():
     mode.add_argument("--compute", action="store_true", help="Write CSV, PNG and generated TeX only.")
     mode.add_argument("--report", type=int, choices=CATALOG, metavar="N",
                       help="Recompute results and compile one PDF (1 through 34).")
+    mode.add_argument("--print-tex", type=int, choices=CATALOG, metavar="N",
+                      help="Print a computed TeX report to stdout without reading or writing assets.")
     parser.add_argument("--jobs", type=int, default=3, help="Parallel pdfLaTeX jobs.")
     args = parser.parse_args()
     if args.jobs < 1:
@@ -106,6 +104,11 @@ def main():
     if args.verify:
         verify_assets(ROOT)
     calculation = calculate()
+    if args.print_tex is not None:
+        h, audit, samples, probes, results = calculation
+        number = args.print_tex
+        sys.stdout.buffer.write(render(number, h, results[number], audit, probes, samples).encode("utf-8"))
+        return
     audit = calculation[1]
     for kind in ("symbolic", "numerical"):
         subset = [r for r in audit.rows if r[2] == kind]

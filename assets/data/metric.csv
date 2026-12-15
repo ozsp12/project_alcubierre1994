@@ -1,33 +1,33 @@
-quantity,indices,expression
-g_down,00,"beta(t, x, y, z)**2 - 1"
-g_down,01,"beta(t, x, y, z)"
-g_down,02,0
-g_down,03,0
-g_down,10,"beta(t, x, y, z)"
-g_down,11,1
-g_down,12,0
-g_down,13,0
-g_down,20,0
-g_down,21,0
-g_down,22,1
-g_down,23,0
-g_down,30,0
-g_down,31,0
-g_down,32,0
-g_down,33,1
-g_up,00,-1
-g_up,01,"beta(t, x, y, z)"
-g_up,02,0
-g_up,03,0
-g_up,10,"beta(t, x, y, z)"
-g_up,11,"1 - beta(t, x, y, z)**2"
-g_up,12,0
-g_up,13,0
-g_up,20,0
-g_up,21,0
-g_up,22,1
-g_up,23,0
-g_up,30,0
-g_up,31,0
-g_up,32,0
-g_up,33,1
+quantity,indices,expression,latex
+g_down,00,"beta(t, x, y, z)**2 - 1",\beta^{2} - 1
+g_down,01,"beta(t, x, y, z)",\beta
+g_down,02,0,0
+g_down,03,0,0
+g_down,10,"beta(t, x, y, z)",\beta
+g_down,11,1,1
+g_down,12,0,0
+g_down,13,0,0
+g_down,20,0,0
+g_down,21,0,0
+g_down,22,1,1
+g_down,23,0,0
+g_down,30,0,0
+g_down,31,0,0
+g_down,32,0,0
+g_down,33,1,1
+g_up,00,-1,-1
+g_up,01,"beta(t, x, y, z)",\beta
+g_up,02,0,0
+g_up,03,0,0
+g_up,10,"beta(t, x, y, z)",\beta
+g_up,11,"1 - beta(t, x, y, z)**2",1 - \beta^{2}
+g_up,12,0,0
+g_up,13,0,0
+g_up,20,0,0
+g_up,21,0,0
+g_up,22,1,1
+g_up,23,0,0
+g_up,30,0,0
+g_up,31,0,0
+g_up,32,0,0
+g_up,33,1,1

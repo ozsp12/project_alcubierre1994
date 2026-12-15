@@ -47,6 +47,30 @@ FIGURES = {
 }
 
 
+def tensor_sets(h):
+    """Map each CSV quantity to its report number and its evaluated array.
+
+    Covariant and mixed coordinate tensors and normal-frame tensors are kept
+    separately. The same arrays feed both exporters, including all zeros.
+    """
+    return {
+        "metric": {"g_down": (1, h.g), "g_up": (1, h.inverse)},
+        "christoffel": {"Gamma_udd": (2, h.connection)},
+        "riemann": {"R_uddd": (3, h.mixed), "R_dddd": (3, h.riemann),
+                    "R_frame": (3, h.Rf)},
+        "ricci": {"Ricci_dd": (4, h.ricci), "Ricci_frame": (4, h.Ric)},
+        "einstein": {"G_dd": (5, h.einstein), "G_frame": (5, h.G),
+                     "T_dd": (5, h.einstein/(8*s.pi)), "T_frame": (5, h.stress)},
+        "weyl": {"C_dddd": (7, h.weyl), "C_frame": (7, h.Cf)},
+        "kinematics": {"nabla_n": (12, h.grad_n), "K": (13, h.K),
+                       "shear": (15, h.shear), "vorticity": (16, h.rotation),
+                       "tidal": (30, h.tides), "lie_shift_K": (20, h.lie_K),
+                       "normal_evolution_K": (20, h.evolution),
+                       "momentum_column": (19, h.momentum), "stress_spatial": (20, h.S)},
+        "frame": {"shift": (1, shift), "normal": (12, n), "coframe": (12, h.coframe)},
+    }
+
+
 def representatives(tensor, name):
     pairs = combinations(I, 2)
     return [(name+"_"+''.join(map(str, i+j)), tensor[i+j])

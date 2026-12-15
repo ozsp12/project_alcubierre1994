@@ -72,6 +72,7 @@ report,test,method,scalar_entries,max_abs_residual,tolerance,status,id
 21,Spherical density,symbolic,1,0,0,PASS,21.03
 21,Angular identity,symbolic,1,0,0,PASS,21.04
 21,Radial projection,symbolic,1,0,0,PASS,21.05
+21,Profile substitution in the energy projection,symbolic,1,0,0,PASS,21.06
 22,Solid angle and boundary layer coefficient,symbolic,3,0,0,PASS,22.01
 22,Radial integrals in two variables,numerical,5,1.7763568394002505e-15,1e-10,PASS,22.02
 22,Reference at kappa = 8,numerical,1,4.440892098500626e-16,1e-11,PASS,22.03

@@ -2,7 +2,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx}
+\usepackage{amsmath,amssymb,mathpazo,graphicx,xcolor,booktabs,tabularx,longtable,fancyhdr}
 \usepackage[scaled=.91]{helvet}
 \renewcommand{\ttdefault}{lmtt}
 \pdfinfoomitdate=1
@@ -21,20 +21,39 @@
 \ifdim\wd\form>.738\linewidth\resizebox{.738\linewidth}{!}{\usebox{\form}}%
 \else\usebox{\form}\fi}
 \newcommand{\block}[1]{\par\vspace{10pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{4pt}}
+\newcommand{\widecomponentrow}[2]{\multicolumn{2}{@{}p{\linewidth}@{}}{%
+\raggedright\color{muted}\sffamily Value $#2$ for indices\quad
+\texttt{\footnotesize #1}}\\[6pt]}
+\newcommand{\componentrow}[2]{\texttt{\footnotesize #1} &
+\sbox{\form}{$\displaystyle #2$}%
+\ifdim\wd\form>\linewidth\resizebox{\linewidth}{!}{\usebox{\form}}%
+\else\usebox{\form}\fi\\[4pt]}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Momentum constraints) /Creator (Python / reports.py)}
-{\small\sffamily\bfseries\color{teal} WDT\quad / \quad ALCUBIERRE\hfill COMPUTATION\quad 19}\par\vspace{5pt}
+{\small\sffamily\bfseries\color{teal} WDT\quad / \quad PYTHON OUTPUT\hfill COMPUTATION\quad 19}\par\vspace{5pt}
 {\color{teal}\hrule height 1pt}\vspace{10pt}
 {\fontsize{21}{24}\selectfont\bfseries Momentum constraints\par}\vspace{8pt}
 {\setlength{\fboxsep}{7pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-14pt\relax][l]{$\boldsymbol{\beta}=\left(\begin{matrix}\beta & 0 & 0\end{matrix}\right)\quad g_{tx}=\beta\quad n^\mu=\left(\begin{matrix}1 & - \beta & 0 & 0\end{matrix}\right)$\hfill\small\sffamily $(-,+,+,+)$}}}\par
 \block{Computed expressions}
 \begingroup
-\noindent\makebox[.21\linewidth][l]{$K$}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\beta_{x} & \frac{\beta_{y}}{2} & \frac{\beta_{z}}{2}\\\frac{\beta_{y}}{2} & 0 & 0\\\frac{\beta_{z}}{2} & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small constraint}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}\\- \frac{\beta_{xy}}{2}\\- \frac{\beta_{xz}}{2}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small momentum}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}- \frac{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}\\- \frac{\beta_{xy}}{16 \pi}\\- \frac{\beta_{xz}}{16 \pi}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small source}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}\\- \frac{\beta_{xy}}{2}\\- \frac{\beta_{xz}}{2}\end{matrix}\right)}\par\vspace{10pt plus .10fill}
-\noindent\makebox[.21\linewidth][l]{\textsf{\small residual}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0\end{matrix}\right)}\par\vspace{10pt plus .10fill}
+\noindent\makebox[.21\linewidth][l]{$K$}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\beta_{x} & \frac{\beta_{y}}{2} & \frac{\beta_{z}}{2}\\\frac{\beta_{y}}{2} & 0 & 0\\\frac{\beta_{z}}{2} & 0 & 0\end{matrix}\right)}\par\vspace{7pt}
+\noindent\makebox[.21\linewidth][l]{\textsf{\small constraint}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}\\- \frac{\beta_{xy}}{2}\\- \frac{\beta_{xz}}{2}\end{matrix}\right)}\par\vspace{7pt}
+\noindent\makebox[.21\linewidth][l]{\textsf{\small momentum}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}- \frac{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}\\- \frac{\beta_{xy}}{16 \pi}\\- \frac{\beta_{xz}}{16 \pi}\end{matrix}\right)}\par\vspace{7pt}
+\noindent\makebox[.21\linewidth][l]{\textsf{\small source}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}\frac{\beta_{yy}}{2} + \frac{\beta_{zz}}{2}\\- \frac{\beta_{xy}}{2}\\- \frac{\beta_{xz}}{2}\end{matrix}\right)}\par\vspace{7pt}
+\noindent\makebox[.21\linewidth][l]{\textsf{\small residual}}\makebox[.045\linewidth][l]{$=$}\fit{\left(\begin{matrix}0 & 0 & 0\end{matrix}\right)}\par\vspace{7pt}
+\endgroup
+\begingroup\small\setlength{\LTpre}{9pt}
+\par\medskip{\footnotesize\sffamily Spatial indices in the CSV start at zero in the order $(x,y,z)$.}\par
+% array momentum_column
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.265\linewidth}@{\hspace{.035\linewidth}}p{.70\linewidth}@{}}
+\multicolumn{2}{@{}l@{}}{\color{teal}\bfseries\ttfamily momentum\_column\quad\small\sffamily 3 entries\quad / \quad kinematics.csv}\\[3pt]\toprule
+\sffamily Indices & \sffamily Computed value\\\midrule\endhead
+\bottomrule\endfoot
+\componentrow{00}{- \frac{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}}
+\componentrow{10}{- \frac{\beta_{xy}}{16 \pi}}
+\componentrow{20}{- \frac{\beta_{xz}}{16 \pi}}
+\end{longtable}
 \endgroup
 \vfill
 \block{Verification}
@@ -45,4 +64,5 @@ ID & Test & Entries & Max. abs. residual & Tolerance & Status\\\midrule
 19.02 & Codazzi equation & 27 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{7pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill\texttt{assets/data/residuals.csv}\quad/\quad\texttt{assets/data/verification.csv}\par}
+
 \end{document}

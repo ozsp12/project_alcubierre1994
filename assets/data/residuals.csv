@@ -3783,6 +3783,7 @@ report,test_id,entry,signed_residual,tolerance,status
 21,21.03,1,0,0,PASS
 21,21.04,1,0,0,PASS
 21,21.05,1,0,0,PASS
+21,21.06,1,0,0,PASS
 22,22.01,1,0,0,PASS
 22,22.01,2,0,0,PASS
 22,22.01,3,0,0,PASS

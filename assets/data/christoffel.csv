@@ -1,65 +1,65 @@
-quantity,indices,expression
-Gamma_udd,000,"-beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x)"
-Gamma_udd,001,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)"
-Gamma_udd,002,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,003,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,010,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)"
-Gamma_udd,011,"-Derivative(beta(t, x, y, z), x)"
-Gamma_udd,012,"-Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,013,"-Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,020,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,021,"-Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,022,0
-Gamma_udd,023,0
-Gamma_udd,030,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,031,"-Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,032,0
-Gamma_udd,033,0
-Gamma_udd,100,"beta(t, x, y, z)**3*Derivative(beta(t, x, y, z), x) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), x) + Derivative(beta(t, x, y, z), t)"
-Gamma_udd,101,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x)"
-Gamma_udd,102,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), y)/2 + Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,103,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), z)/2 + Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,110,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x)"
-Gamma_udd,111,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)"
-Gamma_udd,112,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,113,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,120,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), y)/2 + Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,121,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,122,0
-Gamma_udd,123,0
-Gamma_udd,130,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), z)/2 + Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,131,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,132,0
-Gamma_udd,133,0
-Gamma_udd,200,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)"
-Gamma_udd,201,"-Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,202,0
-Gamma_udd,203,0
-Gamma_udd,210,"-Derivative(beta(t, x, y, z), y)/2"
-Gamma_udd,211,0
-Gamma_udd,212,0
-Gamma_udd,213,0
-Gamma_udd,220,0
-Gamma_udd,221,0
-Gamma_udd,222,0
-Gamma_udd,223,0
-Gamma_udd,230,0
-Gamma_udd,231,0
-Gamma_udd,232,0
-Gamma_udd,233,0
-Gamma_udd,300,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)"
-Gamma_udd,301,"-Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,302,0
-Gamma_udd,303,0
-Gamma_udd,310,"-Derivative(beta(t, x, y, z), z)/2"
-Gamma_udd,311,0
-Gamma_udd,312,0
-Gamma_udd,313,0
-Gamma_udd,320,0
-Gamma_udd,321,0
-Gamma_udd,322,0
-Gamma_udd,323,0
-Gamma_udd,330,0
-Gamma_udd,331,0
-Gamma_udd,332,0
-Gamma_udd,333,0
+quantity,indices,expression,latex
+Gamma_udd,000,"-beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x)",- \beta^{2} \beta_{x}
+Gamma_udd,001,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)",- \beta \beta_{x}
+Gamma_udd,002,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)/2",- \frac{\beta \beta_{y}}{2}
+Gamma_udd,003,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)/2",- \frac{\beta \beta_{z}}{2}
+Gamma_udd,010,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)",- \beta \beta_{x}
+Gamma_udd,011,"-Derivative(beta(t, x, y, z), x)",- \beta_{x}
+Gamma_udd,012,"-Derivative(beta(t, x, y, z), y)/2",- \frac{\beta_{y}}{2}
+Gamma_udd,013,"-Derivative(beta(t, x, y, z), z)/2",- \frac{\beta_{z}}{2}
+Gamma_udd,020,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)/2",- \frac{\beta \beta_{y}}{2}
+Gamma_udd,021,"-Derivative(beta(t, x, y, z), y)/2",- \frac{\beta_{y}}{2}
+Gamma_udd,022,0,0
+Gamma_udd,023,0,0
+Gamma_udd,030,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)/2",- \frac{\beta \beta_{z}}{2}
+Gamma_udd,031,"-Derivative(beta(t, x, y, z), z)/2",- \frac{\beta_{z}}{2}
+Gamma_udd,032,0,0
+Gamma_udd,033,0,0
+Gamma_udd,100,"beta(t, x, y, z)**3*Derivative(beta(t, x, y, z), x) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), x) + Derivative(beta(t, x, y, z), t)",\beta^{3} \beta_{x} - \beta \beta_{x} + \beta_{t}
+Gamma_udd,101,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x)",\beta^{2} \beta_{x}
+Gamma_udd,102,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), y)/2 + Derivative(beta(t, x, y, z), y)/2",\frac{\beta^{2} \beta_{y}}{2} + \frac{\beta_{y}}{2}
+Gamma_udd,103,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), z)/2 + Derivative(beta(t, x, y, z), z)/2",\frac{\beta^{2} \beta_{z}}{2} + \frac{\beta_{z}}{2}
+Gamma_udd,110,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x)",\beta^{2} \beta_{x}
+Gamma_udd,111,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)",\beta \beta_{x}
+Gamma_udd,112,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)/2",\frac{\beta \beta_{y}}{2}
+Gamma_udd,113,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)/2",\frac{\beta \beta_{z}}{2}
+Gamma_udd,120,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), y)/2 + Derivative(beta(t, x, y, z), y)/2",\frac{\beta^{2} \beta_{y}}{2} + \frac{\beta_{y}}{2}
+Gamma_udd,121,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)/2",\frac{\beta \beta_{y}}{2}
+Gamma_udd,122,0,0
+Gamma_udd,123,0,0
+Gamma_udd,130,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), z)/2 + Derivative(beta(t, x, y, z), z)/2",\frac{\beta^{2} \beta_{z}}{2} + \frac{\beta_{z}}{2}
+Gamma_udd,131,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)/2",\frac{\beta \beta_{z}}{2}
+Gamma_udd,132,0,0
+Gamma_udd,133,0,0
+Gamma_udd,200,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)",- \beta \beta_{y}
+Gamma_udd,201,"-Derivative(beta(t, x, y, z), y)/2",- \frac{\beta_{y}}{2}
+Gamma_udd,202,0,0
+Gamma_udd,203,0,0
+Gamma_udd,210,"-Derivative(beta(t, x, y, z), y)/2",- \frac{\beta_{y}}{2}
+Gamma_udd,211,0,0
+Gamma_udd,212,0,0
+Gamma_udd,213,0,0
+Gamma_udd,220,0,0
+Gamma_udd,221,0,0
+Gamma_udd,222,0,0
+Gamma_udd,223,0,0
+Gamma_udd,230,0,0
+Gamma_udd,231,0,0
+Gamma_udd,232,0,0
+Gamma_udd,233,0,0
+Gamma_udd,300,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)",- \beta \beta_{z}
+Gamma_udd,301,"-Derivative(beta(t, x, y, z), z)/2",- \frac{\beta_{z}}{2}
+Gamma_udd,302,0,0
+Gamma_udd,303,0,0
+Gamma_udd,310,"-Derivative(beta(t, x, y, z), z)/2",- \frac{\beta_{z}}{2}
+Gamma_udd,311,0,0
+Gamma_udd,312,0,0
+Gamma_udd,313,0,0
+Gamma_udd,320,0,0
+Gamma_udd,321,0,0
+Gamma_udd,322,0,0
+Gamma_udd,323,0,0
+Gamma_udd,330,0,0
+Gamma_udd,331,0,0
+Gamma_udd,332,0,0
+Gamma_udd,333,0,0

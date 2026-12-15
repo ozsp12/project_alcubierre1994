@@ -1,4 +1,5 @@
 test,status
+test_all_tensor_indices_in_csv_and_tex,PASS
 test_all_verifications_have_data_and_tests,PASS
 test_cross_term_and_null_slopes,PASS
 test_csv_residuals_and_exact_sign,PASS
@@ -7,9 +8,9 @@ test_exact_stencil_coverage_and_values,PASS
 test_latex_steps_match_symbolic_results,PASS
 test_oblique_ray_original_metric,PASS
 test_one_changed_riemann_component_is_detected,PASS
+test_only_assets_are_generated,PASS
 test_original_shift_and_normal,PASS
 test_profile_and_derivative,PASS
-test_readme_links,PASS
 test_rebuild_and_tamper_detection,PASS
 test_report_layout,PASS
 test_reversed_cross_term_is_detected,PASS
@@ -17,4 +18,5 @@ test_scalar_and_planar_burgers_sign,PASS
 test_shift_gradient_signs,PASS
 test_space_independent_shift_is_flat,PASS
 test_tex_contains_actual_expressions_and_test_ids,PASS
+test_tex_tracks_a_changed_component,PASS
 test_verified_groups_match_recorded_residuals,PASS

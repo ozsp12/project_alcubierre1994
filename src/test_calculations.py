@@ -17,10 +17,10 @@ if __package__:  # Also allow python -m unittest src.test_calculations
 from checks import Audit
 from geometry import beta, D, n, shift, t, x, y, z
 from experiments import f, df
-from outputs import ROOT, DATA, TEX, FIGURE_DIR, MANIFEST, TEST_RESULTS, latex_value
+from outputs import ASSETS, ROOT, DATA, PDF, TEX, FIGURE_DIR, MANIFEST, entries, latex_value
 from probes import evaluate, POINTS
-from reports import render
-from results import CATALOG, FIGURES
+from reports import component_tables, render
+from results import CATALOG, FIGURES, tensor_sets
 from run import calculate, generate, manifest, verify_assets, compare_calculations
 
 
@@ -156,7 +156,7 @@ class CalculationTests(unittest.TestCase):
                 if row[0] == number:
                     line = next(line for line in source.splitlines() if line.startswith(row[7]+" & "))
                     self.assertIn(r"\textbf{\color{teal}"+row[6]+"}", line)
-            self.assertTrue((self.root/"guide"/(stem+".pdf")).read_bytes().startswith(b"%PDF-"))
+            self.assertTrue((self.root/PDF/(stem+".pdf")).read_bytes().startswith(b"%PDF-"))
         self.assertFalse(list((ROOT/"src").glob("*.tex")))
 
     def test_report_layout(self):
@@ -164,33 +164,62 @@ class CalculationTests(unittest.TestCase):
         self.assertEqual({p.stem for p in (self.root/TEX).glob("*.tex")}, names)
         self.assertEqual({p.name for p in (self.root/FIGURE_DIR).glob("*.png")},
                          {name+".png" for name in FIGURES.values()})
-        expected = {self.root/"guide"/(stem+".pdf") for stem in names}
-        self.assertEqual(set((self.root/"guide").rglob("*.pdf")), expected)
-        self.assertFalse(list(self.root.glob("*.pdf")))
-        self.assertFalse(list((self.root/"assets").rglob("*.pdf")))
+        expected = {self.root/PDF/(stem+".pdf") for stem in names}
+        self.assertEqual(set((self.root/ASSETS).rglob("*.pdf")), expected)
+        self.assertTrue(all(p.parent == self.root/"assets"/"pdf" for p in expected))
         for number, (stem, _, source) in CATALOG.items():
             path = self.root/TEX/(stem+".tex")
             text = path.read_text()
             self.assertIn("assets/data/"+source.replace("_", r"\_")+".csv", text)
             self.assertTrue((self.root/DATA/(source+".csv")).is_file())
             if number in FIGURES:
-                rel = "../../guide/figures/"+FIGURES[number]+".png"
+                rel = "../figures/"+FIGURES[number]+".png"
                 self.assertIn(rel, text)
                 self.assertTrue((path.parent/rel).is_file())
 
-    def test_readme_links(self):
-        for folder in ("guide", "assets", "src"):
-            self.assertFalse(list((ROOT/folder).rglob("*.md")))
-        readme = (ROOT/"README.md").read_text(encoding="utf-8")
-        for target in re.findall(r"\]\(([^)]+)\)", readme):
-            if target.startswith(("http://", "https://", "mailto:", "#")):
-                continue
-            rel = Path(target.split("#", 1)[0])
-            if rel == TEST_RESULTS and self.root != ROOT:
-                # In a staged build this file is emitted after the suite passes.
-                continue
-            base = ROOT if rel.parts[0] == "src" else self.root
-            self.assertTrue((base/rel).exists(), f"README.md: {target}")
+    def test_all_tensor_indices_in_csv_and_tex(self):
+        expected, printed = {}, {}
+        for group, fields in tensor_sets(self.h).items():
+            with (self.root/DATA/(group+".csv")).open(newline="") as file:
+                rows = list(csv.DictReader(file))
+            original = []
+            for name, (number, array) in fields.items():
+                for index, value in entries(array):
+                    tex = latex_value(value)
+                    original.append((name, index, sp.sstr(value), tex))
+                    expected[number, name, index] = tex
+            self.assertEqual(original, [(r["quantity"], r["indices"], r["expression"], r["latex"])
+                                        for r in rows])
+        for number, (stem, _, _) in CATALOG.items():
+            key = None
+            for line in (self.root/TEX/(stem+".tex")).read_text().splitlines():
+                if line.startswith("% array "):
+                    key = line.removeprefix("% array ")
+                row = re.fullmatch(r"\\(?:wide)?componentrow\{([0-9, ]+)\}\{(.+)\}", line)
+                if row:
+                    for index in row[1].split(", "):
+                        self.assertNotIn((number, key, index), printed)
+                        printed[number, key, index] = row[2]
+        self.assertEqual(printed, expected)
+        for name in ("R_uddd", "R_dddd", "R_frame", "C_dddd", "C_frame"):
+            self.assertEqual(sum(key == name for _, key, _ in printed), 4**4)
+
+    def test_tex_tracks_a_changed_component(self):
+        from copy import copy
+        trial = copy(self.h)
+        trial.mixed = dict(trial.mixed)
+        trial.mixed[0, 1, 0, 1] = sp.Rational(17, 29)
+        line = r"\componentrow{0101}{" + sp.latex(trial.mixed[0, 1, 0, 1]) + "}"
+        self.assertIn(line, component_tables(3, trial))
+        self.assertNotIn(line, component_tables(3, self.h))
+
+    def test_only_assets_are_generated(self):
+        from run import generated_files
+        output = list(generated_files(self.root))
+        for path in output:
+            self.assertTrue(path.is_relative_to(self.root/"assets"))
+        self.assertEqual(sum(p.suffix == ".pdf" for p in output), len(CATALOG))
+        self.assertEqual(sum(p.suffix == ".tex" for p in output), len(CATALOG))
 
     def test_latex_steps_match_symbolic_results(self):
         with (self.root/DATA/"expressions.csv").open(newline="") as file:
@@ -236,13 +265,17 @@ class CalculationTests(unittest.TestCase):
             verify_assets(ROOT)
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
-            readme = out/"README.md"
-            readme.write_text("Editable study guide")
+            editorial = out/"guide"
+            editorial.mkdir()
+            for name in ("README.md", "01_metric.tex", "01_metric.pdf"):
+                (editorial/name).write_bytes(b"Editable study guide")
             generate(out, self.run_data, plots=False)
-            self.assertEqual(readme.read_text(), "Editable study guide")
-            self.assertFalse(list(out.rglob("*.pdf")))
+            self.assertTrue(all(p.read_bytes() == b"Editable study guide"
+                                for p in editorial.iterdir()))
+            self.assertFalse(list((out/ASSETS).rglob("*.pdf")))
             compare_calculations(out, self.root)
             (out/MANIFEST).write_text(json.dumps(manifest(out)))
+            (editorial/"01_metric.tex").write_text("Independent revision")
             verify_assets(out)
             path = out/TEX/"01_metric.tex"
             path.write_text(path.read_text().replace(r"g_{tx}=\beta", r"g_{tx}=-\beta"))

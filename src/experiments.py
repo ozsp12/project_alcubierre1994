@@ -37,7 +37,7 @@ def trip(audit):
     return list(zip(times, velocities, position))
 
 
-def analytic(audit):
+def analytic(geometry, audit):
     zero = audit.zero
     r, k, v, R = s.symbols("r kappa v_s R", positive=True)
     c, u, w = s.symbols("x_s u w", real=True)
@@ -52,18 +52,24 @@ def analytic(audit):
           for p, goal in [(s.Rational(1, 2), 1), (1, s.Rational(1, 2)), (2, 0)]))
     zero(11, "Wall height", shape.subs(u, 1)-(1+1/C)/2)
     profile_shift = -v*shape
-    center = s.sqrt(1-(v+profile_shift.subs(u, 0))**2)
+    tangent = s.Matrix([1, v, 0, 0])
+    clock_squared = -(tangent.T*geometry.g*tangent)[0]
+    center = s.sqrt(clock_squared.subs(beta, profile_shift.subs(u, 0)).expand())
     zero(11, "Original center shift sign", profile_shift.subs(u, 0)+v)
     zero(12, "Central proper time", center-1)
     radius = s.sqrt((x-c)**2+y**2+z**2)
     profile = s.Function("f")
     b = -v*profile(radius)
     prime = profile(r).diff(r).subs(r, radius)
-    theta = -A.subs(beta, b).doit()
+    theta = geometry.theta.subs(beta, b).doit()
     zero(14, "Chain rule at fixed center", theta-v*(x-c)*prime/radius)
     zero(14, "Oddness about center", theta+theta.subs(x, 2*c-x))
     zero(14, "Odd angular integral of expansion", s.integrate(w, (w, -1, 1)))
+    # Derive the radial density from the Einstein projection computed for
+    # the general shift. Its coefficient is independent of the profile.
+    density_per_q = s.cancel(geometry.energy/q)
     qr = q.subs(beta, b).doit()
+    density = geometry.energy.subs(beta, b).doit()
     zero(21, "Spherical density", s.cancel(qr-v**2*(y*y+z*z)*prime**2/radius**2))
     zero(21, "Angular identity", s.cancel(qr+b.diff(x)**2-v*v*prime**2))
     angular = 2*s.pi*s.integrate(1-w*w, (w, -1, 1))
@@ -83,9 +89,12 @@ def analytic(audit):
     root = s.acosh(roots[0])/(2*k)
     zero(28, "Root equation in cosh form", s.cancel(1-v*(1-(1+C)/(C+roots[0]))))
     a, d, speed = s.symbols("a d v0", positive=True)
-    h = s.sqrt(L/a)
+    half_time = s.Symbol("h", positive=True)
+    middle_distance = 2*s.integrate(a*t, (t, 0, half_time))
+    h, = s.solve(middle_distance-L, half_time)
+    coast_rate = s.sqrt(clock_squared.subs({beta: 0, v: speed}))
     duration = 2*(d/speed+h)
-    proper = 2*(d*s.sqrt(1-speed**2)/speed+h)
+    proper = 2*(d*coast_rate/speed+h*center)
     zero(32, "Distance and end-leg limits", [
         2*s.integrate(a*t, (t, 0, h))-L,
         s.limit(duration, a, s.oo)-2*d/speed,
@@ -106,6 +115,7 @@ def analytic(audit):
     radial_q = qr.xreplace(radial)
     zero(14, "Radial contraction", radial_theta.subs({delta:x-c, rho:radius, fprime:prime})-theta)
     zero(21, "Radial projection", radial_q.subs({rho:radius, fprime:prime})-qr)
+    zero(21, "Profile substitution in the energy projection", density-density_per_q*qr)
     return {
         1: [("beta", -v*profile(rho))],
         11: [("f(u)", raw), ("beta_s", profile_shift), ("f_u", shape.diff(u)),
@@ -116,12 +126,12 @@ def analytic(audit):
              ("fprime", profile(r).diff(r)), ("Theta_s", radial_theta),
              ("Theta_reflected", radial_theta.subs(delta, -delta))],
         21: [("r_s", radius), ("fprime", profile(r).diff(r)),
-             ("q_s", s.factor(radial_q)), ("E_s", s.factor(-radial_q/(32*s.pi)))],
+             ("q_s", s.factor(radial_q)), ("E_s", s.factor(density.xreplace(radial)))],
         22: [("Omega_eff", angular), ("I_wall", factor),
-             ("E_radial", -v**2*angular/(32*s.pi)*s.Integral(
+             ("E_radial", density_per_q*v**2*angular*s.Integral(
                 r**2*profile(r).diff(r)**2, (r, 0, s.oo))),
-             ("E_thin", -v**2*R*k*angular*factor/(32*s.pi*4))],
-        23: [("q_eq", wall_q), ("E_eq", -wall_q/(32*s.pi)),
+             ("E_thin", density_per_q*v**2*R*k*angular*factor/4)],
+        23: [("q_eq", wall_q), ("E_eq", density_per_q*wall_q),
              ("positive(q_eq)", wall_q.is_positive)],
         28: [("du/dtau", 1-v-profile_shift), ("u_H", root)],
         32: [("h", h), ("v_peak", a*h), ("T", duration), ("tau", proper),
@@ -257,7 +267,7 @@ def samples(h, audit):
 
 
 def run(h, audit):
-    analytic_results = analytic(audit)
+    analytic_results = analytic(h, audit)
     rays, roots = axial(audit)
     return analytic_results, {"trip": trip(audit), "integrals": integrals(audit), "rays": rays, "roots": roots,
             "oblique": geodesic(h, audit), "tides": samples(h, audit)}

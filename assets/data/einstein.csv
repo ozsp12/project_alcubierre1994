@@ -1,65 +1,65 @@
-quantity,indices,expression
-G_dd,00,"-3*beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), z)**2/4 - beta(t, x, y, z)*Derivative(beta(t, x, y, z), (y, 2)) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), (z, 2)) - Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4"
-G_dd,01,"-3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)**2/4 - Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2"
-G_dd,02,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, y)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), x, y)/2"
-G_dd,03,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, z)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, z)/2 + Derivative(beta(t, x, y, z), x, z)/2"
-G_dd,10,"-3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)**2/4 - Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2"
-G_dd,11,"-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4"
-G_dd,12,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2"
-G_dd,13,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2"
-G_dd,20,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, y)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), x, y)/2"
-G_dd,21,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2"
-G_dd,22,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x)"
-G_dd,23,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/2"
-G_dd,30,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, z)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, z)/2 + Derivative(beta(t, x, y, z), x, z)/2"
-G_dd,31,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2"
-G_dd,32,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/2"
-G_dd,33,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x)"
-G_frame,00,"-Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4"
-G_frame,01,"-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2"
-G_frame,02,"Derivative(beta(t, x, y, z), x, y)/2"
-G_frame,03,"Derivative(beta(t, x, y, z), x, z)/2"
-G_frame,10,"-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2"
-G_frame,11,"-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4"
-G_frame,12,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2"
-G_frame,13,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2"
-G_frame,20,"Derivative(beta(t, x, y, z), x, y)/2"
-G_frame,21,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2"
-G_frame,22,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x)"
-G_frame,23,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/2"
-G_frame,30,"Derivative(beta(t, x, y, z), x, z)/2"
-G_frame,31,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2"
-G_frame,32,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/2"
-G_frame,33,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x)"
-T_dd,00,"(-3*beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), z)**2/4 - beta(t, x, y, z)*Derivative(beta(t, x, y, z), (y, 2)) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), (z, 2)) - Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)"
-T_dd,01,"(-3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)**2/4 - Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)"
-T_dd,02,"(beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, y)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), x, y)/2)/(8*pi)"
-T_dd,03,"(beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, z)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, z)/2 + Derivative(beta(t, x, y, z), x, z)/2)/(8*pi)"
-T_dd,10,"(-3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)**2/4 - Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)"
-T_dd,11,"(-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)"
-T_dd,12,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)"
-T_dd,13,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)"
-T_dd,20,"(beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, y)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), x, y)/2)/(8*pi)"
-T_dd,21,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)"
-T_dd,22,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)"
-T_dd,23,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)"
-T_dd,30,"(beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, z)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, z)/2 + Derivative(beta(t, x, y, z), x, z)/2)/(8*pi)"
-T_dd,31,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)"
-T_dd,32,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)"
-T_dd,33,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)"
-T_frame,00,"(-Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)"
-T_frame,01,"(-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)"
-T_frame,02,"Derivative(beta(t, x, y, z), x, y)/(16*pi)"
-T_frame,03,"Derivative(beta(t, x, y, z), x, z)/(16*pi)"
-T_frame,10,"(-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)"
-T_frame,11,"(-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)"
-T_frame,12,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)"
-T_frame,13,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)"
-T_frame,20,"Derivative(beta(t, x, y, z), x, y)/(16*pi)"
-T_frame,21,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)"
-T_frame,22,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)"
-T_frame,23,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)"
-T_frame,30,"Derivative(beta(t, x, y, z), x, z)/(16*pi)"
-T_frame,31,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)"
-T_frame,32,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)"
-T_frame,33,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)"
+quantity,indices,expression,latex
+G_dd,00,"-3*beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), z)**2/4 - beta(t, x, y, z)*Derivative(beta(t, x, y, z), (y, 2)) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), (z, 2)) - Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4",- \frac{3 \beta^{2} \beta_{y}^{2}}{4} - \frac{3 \beta^{2} \beta_{z}^{2}}{4} - \beta \beta_{yy} - \beta \beta_{zz} - \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}
+G_dd,01,"-3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)**2/4 - Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2",- \frac{3 \beta \beta_{y}^{2}}{4} - \frac{3 \beta \beta_{z}^{2}}{4} - \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}
+G_dd,02,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, y)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), x, y)/2",\frac{\beta^{2} \beta_{xy}}{2} - \frac{\beta \beta_{ty}}{2} + \beta \beta_{x} \beta_{y} + \frac{\beta_{xy}}{2}
+G_dd,03,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, z)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, z)/2 + Derivative(beta(t, x, y, z), x, z)/2",\frac{\beta^{2} \beta_{xz}}{2} - \frac{\beta \beta_{tz}}{2} + \beta \beta_{x} \beta_{z} + \frac{\beta_{xz}}{2}
+G_dd,10,"-3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)**2/4 - Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2",- \frac{3 \beta \beta_{y}^{2}}{4} - \frac{3 \beta \beta_{z}^{2}}{4} - \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}
+G_dd,11,"-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4",- \frac{3 \beta_{y}^{2}}{4} - \frac{3 \beta_{z}^{2}}{4}
+G_dd,12,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2",\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}
+G_dd,13,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2",\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}
+G_dd,20,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, y)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), x, y)/2",\frac{\beta^{2} \beta_{xy}}{2} - \frac{\beta \beta_{ty}}{2} + \beta \beta_{x} \beta_{y} + \frac{\beta_{xy}}{2}
+G_dd,21,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2",\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}
+G_dd,22,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x)",- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}
+G_dd,23,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/2",\frac{\beta_{y} \beta_{z}}{2}
+G_dd,30,"beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, z)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, z)/2 + Derivative(beta(t, x, y, z), x, z)/2",\frac{\beta^{2} \beta_{xz}}{2} - \frac{\beta \beta_{tz}}{2} + \beta \beta_{x} \beta_{z} + \frac{\beta_{xz}}{2}
+G_dd,31,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2",\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}
+G_dd,32,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/2",\frac{\beta_{y} \beta_{z}}{2}
+G_dd,33,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x)",- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4}
+G_frame,00,"-Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4",- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}
+G_frame,01,"-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2",- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}
+G_frame,02,"Derivative(beta(t, x, y, z), x, y)/2",\frac{\beta_{xy}}{2}
+G_frame,03,"Derivative(beta(t, x, y, z), x, z)/2",\frac{\beta_{xz}}{2}
+G_frame,10,"-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2",- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}
+G_frame,11,"-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4",- \frac{3 \beta_{y}^{2}}{4} - \frac{3 \beta_{z}^{2}}{4}
+G_frame,12,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2",\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}
+G_frame,13,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2",\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}
+G_frame,20,"Derivative(beta(t, x, y, z), x, y)/2",\frac{\beta_{xy}}{2}
+G_frame,21,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2",\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}
+G_frame,22,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x)",- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}
+G_frame,23,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/2",\frac{\beta_{y} \beta_{z}}{2}
+G_frame,30,"Derivative(beta(t, x, y, z), x, z)/2",\frac{\beta_{xz}}{2}
+G_frame,31,"beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2",\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}
+G_frame,32,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/2",\frac{\beta_{y} \beta_{z}}{2}
+G_frame,33,"-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x)",- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4}
+T_dd,00,"(-3*beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), z)**2/4 - beta(t, x, y, z)*Derivative(beta(t, x, y, z), (y, 2)) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), (z, 2)) - Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)",\frac{- \frac{3 \beta^{2} \beta_{y}^{2}}{4} - \frac{3 \beta^{2} \beta_{z}^{2}}{4} - \beta \beta_{yy} - \beta \beta_{zz} - \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}
+T_dd,01,"(-3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)**2/4 - Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)",\frac{- \frac{3 \beta \beta_{y}^{2}}{4} - \frac{3 \beta \beta_{z}^{2}}{4} - \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}
+T_dd,02,"(beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, y)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), x, y)/2)/(8*pi)",\frac{\frac{\beta^{2} \beta_{xy}}{2} - \frac{\beta \beta_{ty}}{2} + \beta \beta_{x} \beta_{y} + \frac{\beta_{xy}}{2}}{8 \pi}
+T_dd,03,"(beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, z)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, z)/2 + Derivative(beta(t, x, y, z), x, z)/2)/(8*pi)",\frac{\frac{\beta^{2} \beta_{xz}}{2} - \frac{\beta \beta_{tz}}{2} + \beta \beta_{x} \beta_{z} + \frac{\beta_{xz}}{2}}{8 \pi}
+T_dd,10,"(-3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), y)**2/4 - 3*beta(t, x, y, z)*Derivative(beta(t, x, y, z), z)**2/4 - Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)",\frac{- \frac{3 \beta \beta_{y}^{2}}{4} - \frac{3 \beta \beta_{z}^{2}}{4} - \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}
+T_dd,11,"(-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)",\frac{- \frac{3 \beta_{y}^{2}}{4} - \frac{3 \beta_{z}^{2}}{4}}{8 \pi}
+T_dd,12,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)",\frac{\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}}{8 \pi}
+T_dd,13,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)",\frac{\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}}{8 \pi}
+T_dd,20,"(beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, y)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, y)/2 + Derivative(beta(t, x, y, z), x, y)/2)/(8*pi)",\frac{\frac{\beta^{2} \beta_{xy}}{2} - \frac{\beta \beta_{ty}}{2} + \beta \beta_{x} \beta_{y} + \frac{\beta_{xy}}{2}}{8 \pi}
+T_dd,21,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)",\frac{\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}}{8 \pi}
+T_dd,22,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)",\frac{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}
+T_dd,23,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)",\frac{\beta_{y} \beta_{z}}{16 \pi}
+T_dd,30,"(beta(t, x, y, z)**2*Derivative(beta(t, x, y, z), x, z)/2 + beta(t, x, y, z)*Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - beta(t, x, y, z)*Derivative(beta(t, x, y, z), t, z)/2 + Derivative(beta(t, x, y, z), x, z)/2)/(8*pi)",\frac{\frac{\beta^{2} \beta_{xz}}{2} - \frac{\beta \beta_{tz}}{2} + \beta \beta_{x} \beta_{z} + \frac{\beta_{xz}}{2}}{8 \pi}
+T_dd,31,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)",\frac{\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}}{8 \pi}
+T_dd,32,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)",\frac{\beta_{y} \beta_{z}}{16 \pi}
+T_dd,33,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)",\frac{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4}}{8 \pi}
+T_frame,00,"(-Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)",\frac{- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}
+T_frame,01,"(-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)",\frac{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}
+T_frame,02,"Derivative(beta(t, x, y, z), x, y)/(16*pi)",\frac{\beta_{xy}}{16 \pi}
+T_frame,03,"Derivative(beta(t, x, y, z), x, z)/(16*pi)",\frac{\beta_{xz}}{16 \pi}
+T_frame,10,"(-Derivative(beta(t, x, y, z), (y, 2))/2 - Derivative(beta(t, x, y, z), (z, 2))/2)/(8*pi)",\frac{- \frac{\beta_{yy}}{2} - \frac{\beta_{zz}}{2}}{8 \pi}
+T_frame,11,"(-3*Derivative(beta(t, x, y, z), y)**2/4 - 3*Derivative(beta(t, x, y, z), z)**2/4)/(8*pi)",\frac{- \frac{3 \beta_{y}^{2}}{4} - \frac{3 \beta_{z}^{2}}{4}}{8 \pi}
+T_frame,12,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)",\frac{\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}}{8 \pi}
+T_frame,13,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)",\frac{\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}}{8 \pi}
+T_frame,20,"Derivative(beta(t, x, y, z), x, y)/(16*pi)",\frac{\beta_{xy}}{16 \pi}
+T_frame,21,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, y)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), y) - Derivative(beta(t, x, y, z), t, y)/2)/(8*pi)",\frac{\frac{\beta \beta_{xy}}{2} - \frac{\beta_{ty}}{2} + \beta_{x} \beta_{y}}{8 \pi}
+T_frame,22,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 + Derivative(beta(t, x, y, z), y)**2/4 - Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)",\frac{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}
+T_frame,23,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)",\frac{\beta_{y} \beta_{z}}{16 \pi}
+T_frame,30,"Derivative(beta(t, x, y, z), x, z)/(16*pi)",\frac{\beta_{xz}}{16 \pi}
+T_frame,31,"(beta(t, x, y, z)*Derivative(beta(t, x, y, z), x, z)/2 + Derivative(beta(t, x, y, z), x)*Derivative(beta(t, x, y, z), z) - Derivative(beta(t, x, y, z), t, z)/2)/(8*pi)",\frac{\frac{\beta \beta_{xz}}{2} - \frac{\beta_{tz}}{2} + \beta_{x} \beta_{z}}{8 \pi}
+T_frame,32,"Derivative(beta(t, x, y, z), y)*Derivative(beta(t, x, y, z), z)/(16*pi)",\frac{\beta_{y} \beta_{z}}{16 \pi}
+T_frame,33,"(-beta(t, x, y, z)*Derivative(beta(t, x, y, z), (x, 2)) - Derivative(beta(t, x, y, z), x)**2 - Derivative(beta(t, x, y, z), y)**2/4 + Derivative(beta(t, x, y, z), z)**2/4 + Derivative(beta(t, x, y, z), t, x))/(8*pi)",\frac{- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} - \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4}}{8 \pi}
