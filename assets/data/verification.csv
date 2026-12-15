@@ -1,103 +1,124 @@
-report,test,method,scalar_entries,max_abs_residual,tolerance
-1,Inverse on both sides,symbolic,32,0,0
-1,Determinant and inverse time component,symbolic,2,0,0
-1,Orthonormal frame,symbolic,16,0,0
-2,Zero torsion,symbolic,64,0,0
-2,Metric compatibility,symbolic,64,0,0
-2,Connection trace,symbolic,4,0,0
-3,Second derivative route,symbolic,256,0,0
-3,Both pair antisymmetries and pair exchange,symbolic,768,0,0
-3,Back transformation,symbolic,256,0,0
-4,Direct Ricci calculation,symbolic,16,0,0
-4,Ricci symmetry,symbolic,16,0,0
-4,Frame contraction,symbolic,16,0,0
-5,Closed frame components,symbolic,16,0,0
-5,Einstein trace and symmetry,symbolic,17,0,0
-6,Frame trace and scalar formula,symbolic,2,0,0
-6,Uniform translation is flat,symbolic,256,0,0
-7,Weyl traces,symbolic,16,0,0
-7,Independent frame decomposition,symbolic,256,0,0
-8,Four dimensional scalar decomposition,symbolic,1,0,0
-8,Kretschmann in coordinates,symbolic,1,0,0
-8,Weyl squared in coordinates,symbolic,1,0,0
-8,Ricci norm in coordinates,symbolic,1,0,0
-8,Planar invariant limits,symbolic,3,0,0
-9,First Bianchi identity,symbolic,256,0,0
-9,Second Bianchi identity,symbolic,64,0,0
-10,Divergence of the mixed Einstein tensor,symbolic,4,0,0
-10,Trace reversed conservation,symbolic,4,0,0
-11,Profile identity,symbolic,1,0,0
-11,"Central value, slope and far limit",symbolic,3,0,0
-11,"Thin wall at half radius, wall and twice radius",symbolic,3,0,0
-11,Wall height,symbolic,1,0,0
-12,Normal covector and norm,symbolic,5,0,0
-12,Four acceleration,symbolic,4,0,0
-12,Central proper time,symbolic,1,0,0
-13,Shift gradient versus projected connection,symbolic,9,0,0
-13,Spatial Gauss equation,symbolic,81,0,0
-13,Trace and norm,symbolic,2,0,0
-14,"Divergence, unit lapse and trace",symbolic,3,0,0
-14,Chain rule at fixed center,symbolic,1,0,0
-14,Oddness about center,symbolic,1,0,0
-14,Odd angular integral of expansion,symbolic,1,0,0
-15,Trace-free symmetric part,symbolic,10,0,0
-15,Shear norm,symbolic,1,0,0
-16,Exterior derivative of the normal,symbolic,16,0,0
-16,Projected vorticity,symbolic,9,0,0
-17,Raychaudhuri evolution,symbolic,1,0,0
-17,Ricci focusing,symbolic,1,0,0
-18,Hamiltonian constraint,symbolic,1,0,0
-18,Energy projection,symbolic,1,0,0
-19,Momentum constraints,symbolic,3,0,0
-19,Codazzi equation,symbolic,27,0,0
-20,Extrinsic curvature evolution,symbolic,9,0,0
-20,Spatial metric evolution,symbolic,9,0,0
-21,Eulerian density,symbolic,1,0,0
-21,Projection in the coordinate basis,symbolic,1,0,0
-21,Spherical density,symbolic,1,0,0
-21,Angular identity,symbolic,1,0,0
-22,Solid angle and boundary layer coefficient,symbolic,3,0,0
-22,Radial integrals in two variables,numerical,5,1.77636e-15,1.0e-10
-22,Reference at kappa = 8,numerical,1,4.44089e-16,1.0e-11
-23,Weak condition witness,symbolic,1,0,0
-23,Timelike contraction in exceptional case,symbolic,1,0,0
-23,Equator squared gradient,symbolic,1,0,0
-24,Flux in the normal rest frame,symbolic,4,0,0
-24,Transverse flux in exceptional case,symbolic,4,0,0
-25,Both null norms,symbolic,2,0,0
-25,Signed null contractions,symbolic,2,0,0
-25,Null directional average,symbolic,1,0,0
-25,Pointwise zero gradient form,symbolic,16,0,0
-25,Values and first derivatives at both poles,symbolic,6,0,0
-25,Necessary vanishing coefficients,symbolic,5,0,0
-26,Trace reversal,symbolic,16,0,0
-26,"Timelike limit, direction 1",symbolic,2,0,0
-26,"Timelike limit, direction -1",symbolic,2,0,0
-26,Trace reversal in exceptional case,symbolic,1,0,0
-27,"Null norm, direction 1",symbolic,1,0,0
-27,"Nonaffinity, direction 1",symbolic,4,0,0
-27,"Null norm, direction -1",symbolic,1,0,0
-27,"Nonaffinity, direction -1",symbolic,4,0,0
-28,Root equation in cosh form,symbolic,1,0,0
-28,Stationary root versus bisection and interpolation,numerical,12,1.77636e-15,2.0e-13
-28,"Axial solvers v=0.6, initial offset 0",numerical,121,2.16708e-11,1.0e-08
-28,"Axial solvers v=0.6, initial offset 0.4",numerical,121,1.84741e-11,1.0e-08
-28,"Axial solvers v=0.6, initial offset 1.45",numerical,121,2.17160e-13,1.0e-08
-28,"Axial solvers v=2, initial offset 0",numerical,121,3.37168e-11,1.0e-08
-28,"Axial solvers v=2, initial offset 0.4",numerical,121,4.34717e-11,1.0e-08
-28,"Axial solvers v=2, initial offset 1.45",numerical,121,4.22025e-11,1.0e-08
-29,Causal speed identity,symbolic,1,0,0
-29,Temporal function,symbolic,1,0,0
-30,Tidal symmetry and trace,symbolic,10,0,0
-30,Tides from the normal evolution,symbolic,9,0,0
-30,Tidal trace on the equator,numerical,151,1.77636e-15,1.0e-11
-31,All planar Einstein equations,symbolic,16,0,0
-31,Planar Riemann bivector,symbolic,256,0,0
-31,Homogeneous gradient example,symbolic,1,0,0
-32,Distance and end-leg limits,symbolic,4,0,0
-32,Worked one-way example,symbolic,2,0,0
-33,Null norm,numerical,151,1.05221e-13,2.0e-09
-33,Killing charge plus unity,numerical,151,5.75096e-14,2.0e-09
-33,Affine versus Hamiltonian positions,numerical,604,2.93099e-14,2.0e-09
-34,ADM energy surface integrand,symbolic,3,0,0
-34,Decay of the shape and its derivative,symbolic,2,0,0
+report,test,method,scalar_entries,max_abs_residual,tolerance,status,id
+1,Longitudinal shift and mixed terms,symbolic,4,0,0,PASS,01.01
+1,Inverse on both sides,symbolic,32,0,0,PASS,01.02
+1,Determinant and inverse time component,symbolic,2,0,0,PASS,01.03
+1,Orthonormal frame,symbolic,16,0,0,PASS,01.04
+1,Rational stencil / metric,symbolic,48,0,0,PASS,01.05
+1,Rational stencil / inverse,symbolic,48,0,0,PASS,01.06
+1,Interval from coframe and metric,symbolic,2,0,0,PASS,01.07
+2,Zero torsion,symbolic,64,0,0,PASS,02.01
+2,Metric compatibility,symbolic,64,0,0,PASS,02.02
+2,Connection trace,symbolic,4,0,0,PASS,02.03
+2,Rational stencil / connection,symbolic,192,0,0,PASS,02.04
+3,Second derivative route,symbolic,256,0,0,PASS,03.01
+3,Both pair antisymmetries and pair exchange,symbolic,768,0,0,PASS,03.02
+3,Back transformation,symbolic,256,0,0,PASS,03.03
+3,Rational stencil / Riemann,symbolic,768,0,0,PASS,03.04
+4,Direct Ricci calculation,symbolic,16,0,0,PASS,04.01
+4,Ricci symmetry,symbolic,16,0,0,PASS,04.02
+4,Frame contraction,symbolic,16,0,0,PASS,04.03
+4,Rational stencil / Ricci,symbolic,48,0,0,PASS,04.04
+5,Closed frame components,symbolic,16,0,0,PASS,05.01
+5,Einstein trace and symmetry,symbolic,17,0,0,PASS,05.02
+5,Rational stencil / Einstein,symbolic,48,0,0,PASS,05.03
+6,Frame trace and scalar formula,symbolic,2,0,0,PASS,06.01
+6,Uniform translation is flat,symbolic,256,0,0,PASS,06.02
+6,Rational stencil / scalar,symbolic,3,0,0,PASS,06.03
+7,Weyl traces,symbolic,16,0,0,PASS,07.01
+7,Independent frame decomposition,symbolic,256,0,0,PASS,07.02
+8,Four dimensional scalar decomposition,symbolic,1,0,0,PASS,08.01
+8,Kretschmann in coordinates,symbolic,1,0,0,PASS,08.02
+8,Weyl squared in coordinates,symbolic,1,0,0,PASS,08.03
+8,Ricci norm in coordinates,symbolic,1,0,0,PASS,08.04
+8,Planar invariant limits,symbolic,3,0,0,PASS,08.05
+8,Re-expand R,symbolic,1,0,0,PASS,08.06
+8,Re-expand Ricci squared,symbolic,1,0,0,PASS,08.07
+8,Re-expand Kretschmann,symbolic,1,0,0,PASS,08.08
+8,Re-expand Weyl squared,symbolic,1,0,0,PASS,08.09
+9,First Bianchi identity,symbolic,256,0,0,PASS,09.01
+9,Second Bianchi identity,symbolic,64,0,0,PASS,09.02
+10,Divergence of the mixed Einstein tensor,symbolic,4,0,0,PASS,10.01
+10,Trace reversed conservation,symbolic,4,0,0,PASS,10.02
+11,Profile identity,symbolic,1,0,0,PASS,11.01
+11,"Central value, slope and far limit",symbolic,3,0,0,PASS,11.02
+11,"Thin wall at half radius, wall and twice radius",symbolic,3,0,0,PASS,11.03
+11,Wall height,symbolic,1,0,0,PASS,11.04
+11,Original center shift sign,symbolic,1,0,0,PASS,11.05
+12,Normal covector and norm,symbolic,5,0,0,PASS,12.01
+12,Four acceleration,symbolic,4,0,0,PASS,12.02
+12,Central proper time,symbolic,1,0,0,PASS,12.03
+13,Shift gradient versus projected connection,symbolic,9,0,0,PASS,13.01
+13,Spatial Gauss equation,symbolic,81,0,0,PASS,13.02
+13,Trace and norm,symbolic,2,0,0,PASS,13.03
+14,"Divergence, unit lapse and trace",symbolic,3,0,0,PASS,14.01
+14,Chain rule at fixed center,symbolic,1,0,0,PASS,14.02
+14,Oddness about center,symbolic,1,0,0,PASS,14.03
+14,Odd angular integral of expansion,symbolic,1,0,0,PASS,14.04
+14,Radial contraction,symbolic,1,0,0,PASS,14.05
+15,Trace-free symmetric part,symbolic,10,0,0,PASS,15.01
+15,Shear norm,symbolic,1,0,0,PASS,15.02
+16,Exterior derivative of the normal,symbolic,16,0,0,PASS,16.01
+16,Projected vorticity,symbolic,9,0,0,PASS,16.02
+17,Raychaudhuri evolution,symbolic,1,0,0,PASS,17.01
+17,Ricci focusing,symbolic,1,0,0,PASS,17.02
+18,Hamiltonian constraint,symbolic,1,0,0,PASS,18.01
+18,Energy projection,symbolic,1,0,0,PASS,18.02
+19,Momentum constraints,symbolic,3,0,0,PASS,19.01
+19,Codazzi equation,symbolic,27,0,0,PASS,19.02
+20,Extrinsic curvature evolution,symbolic,9,0,0,PASS,20.01
+20,Spatial metric evolution,symbolic,9,0,0,PASS,20.02
+21,Eulerian density,symbolic,1,0,0,PASS,21.01
+21,Projection in the coordinate basis,symbolic,1,0,0,PASS,21.02
+21,Spherical density,symbolic,1,0,0,PASS,21.03
+21,Angular identity,symbolic,1,0,0,PASS,21.04
+21,Radial projection,symbolic,1,0,0,PASS,21.05
+22,Solid angle and boundary layer coefficient,symbolic,3,0,0,PASS,22.01
+22,Radial integrals in two variables,numerical,5,1.7763568394002505e-15,1e-10,PASS,22.02
+22,Reference at kappa = 8,numerical,1,4.440892098500626e-16,1e-11,PASS,22.03
+23,Weak condition witness,symbolic,1,0,0,PASS,23.01
+23,Timelike contraction in exceptional case,symbolic,1,0,0,PASS,23.02
+23,Equator squared gradient,symbolic,1,0,0,PASS,23.03
+24,Flux in the normal rest frame,symbolic,4,0,0,PASS,24.01
+24,Transverse flux in exceptional case,symbolic,4,0,0,PASS,24.02
+24,Flux norm for a transverse observer,symbolic,2,0,0,PASS,24.03
+25,Both null norms,symbolic,2,0,0,PASS,25.01
+25,Signed null contractions,symbolic,2,0,0,PASS,25.02
+25,Null directional average,symbolic,1,0,0,PASS,25.03
+25,Pointwise zero gradient form,symbolic,16,0,0,PASS,25.04
+25,Values and first derivatives at both poles,symbolic,6,0,0,PASS,25.05
+25,Necessary vanishing coefficients,symbolic,5,0,0,PASS,25.06
+25,Saturation with transverse null vector,symbolic,1,0,0,PASS,25.07
+26,Trace reversal,symbolic,16,0,0,PASS,26.01
+26,"Timelike limit, direction 1",symbolic,2,0,0,PASS,26.02
+26,"Timelike limit, direction -1",symbolic,2,0,0,PASS,26.03
+26,Trace reversal in exceptional case,symbolic,1,0,0,PASS,26.04
+27,"Null norm, direction 1",symbolic,1,0,0,PASS,27.01
+27,"Nonaffinity, direction 1",symbolic,4,0,0,PASS,27.02
+27,"Null norm, direction -1",symbolic,1,0,0,PASS,27.03
+27,"Nonaffinity, direction -1",symbolic,4,0,0,PASS,27.04
+28,Root equation in cosh form,symbolic,1,0,0,PASS,28.01
+28,Stationary root versus bisection and interpolation,numerical,12,1.7763568394002505e-15,2e-13,PASS,28.02
+28,"Axial solvers v=0.6, initial offset 0",numerical,121,2.1670998329170743e-11,1e-08,PASS,28.03
+28,"Axial solvers v=0.6, initial offset 0.4",numerical,121,1.8474111129762605e-11,1e-08,PASS,28.04
+28,"Axial solvers v=0.6, initial offset 1.45",numerical,121,2.1715962361668062e-13,1e-08,PASS,28.05
+28,"Axial solvers v=2, initial offset 0",numerical,121,3.371680712405123e-11,1e-08,PASS,28.06
+28,"Axial solvers v=2, initial offset 0.4",numerical,121,4.3471670707617704e-11,1e-08,PASS,28.07
+28,"Axial solvers v=2, initial offset 1.45",numerical,121,4.2202463745866226e-11,1e-08,PASS,28.08
+29,Causal speed identity,symbolic,1,0,0,PASS,29.01
+29,Temporal function,symbolic,1,0,0,PASS,29.02
+30,Tidal symmetry and trace,symbolic,10,0,0,PASS,30.01
+30,Tides from the normal evolution,symbolic,9,0,0,PASS,30.02
+30,Tidal trace on the equator,numerical,151,1.7763568394002505e-15,1e-11,PASS,30.03
+31,All planar Einstein equations,symbolic,16,0,0,PASS,31.01
+31,Planar Riemann bivector,symbolic,256,0,0,PASS,31.02
+31,Homogeneous gradient example,symbolic,1,0,0,PASS,31.03
+31,Burgers flux derivative,symbolic,1,0,0,PASS,31.04
+32,Distance and end-leg limits,symbolic,4,0,0,PASS,32.01
+32,Worked one-way example,symbolic,2,0,0,PASS,32.02
+32,Integrated travel distance,numerical,1,4.263256414560601e-14,1e-11,PASS,32.03
+33,Null norm,numerical,151,1.0522138715884921e-13,2e-09,PASS,33.01
+33,Killing charge plus unity,numerical,151,5.750955267558311e-14,2e-09,PASS,33.02
+33,Affine versus Hamiltonian positions,numerical,604,2.930988785010413e-14,2e-09,PASS,33.03
+33,Hamiltonian from inverse metric,symbolic,1,0,0,PASS,33.04
+34,ADM energy surface integrand,symbolic,3,0,0,PASS,34.01
+34,Decay of the shape and its derivative,symbolic,2,0,0,PASS,34.02

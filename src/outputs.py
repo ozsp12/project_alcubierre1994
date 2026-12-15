@@ -2,12 +2,13 @@
 import csv
 from pathlib import Path
 from itertools import product
+from geometry import shift, n
 import sympy as s
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT/"assets"
-DATA = ASSETS/"data"
 HEADERS = {
+    "trip": "time_years v_s distance_light_years",
     "integrals": "kappa I_wall I_radial abs_E_over_Rv2 thin_abs_E_over_Rv2 relative_error_percent",
     "rays": "v_s kappa xi0_over_R t_over_R xi_over_R_DOP853 xi_over_R_RK45",
     "roots": "v_s kappa root_over_R_Brent root_over_R_exact linear_rate_times_R",
@@ -17,8 +18,8 @@ HEADERS = {
 }
 
 
-def write_csv(name, header, rows):
-    with (DATA/(name+".csv")).open("w", newline="", encoding="utf-8") as file:
+def write_csv(folder, name, header, rows):
+    with (folder/(name+".csv")).open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(header.split())
         for row in rows:
@@ -36,8 +37,12 @@ def entries(fields):
             yield name, "".join(map(str, idx)), s.sstr(value)
 
 
-def export(h, audit, experiments):
-    DATA.mkdir(parents=True, exist_ok=True)
+def export(folder, h, audit, experiments, probes, results):
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def save(name, header, rows):
+        write_csv(folder, name, header, rows)
+
     groups = {
         "metric": {"g_down": h.g, "g_up": h.inverse},
         "christoffel": {"Gamma_udd": h.connection},
@@ -52,13 +57,21 @@ def export(h, audit, experiments):
                        "momentum_column": h.momentum, "stress_spatial": h.S},
     }
     for name, fields in groups.items():
-        write_csv(name, "quantity indices expression", entries(fields))
+        save(name, "quantity indices expression", entries(fields))
     scalars = {**h.invariants, "expansion": h.theta, "K_trace": s.trace(h.K),
                "K_norm2": s.trace(h.K*h.K), "shear_norm2": s.trace(h.shear*h.shear),
                "energy": h.energy, "T_plus": h.null[0]/(8*s.pi), "T_minus": h.null[1]/(8*s.pi)}
-    write_csv("scalars", "quantity expression", [(k, s.sstr(v)) for k, v in scalars.items()])
+    save("scalars", "quantity expression", [(k, s.sstr(v)) for k, v in scalars.items()])
     for key, rows in experiments.items():
-        write_csv(key, HEADERS[key], rows)
-    write_csv("verification", "report test method scalar_entries max_abs_residual tolerance",
-              sorted(audit.rows, key=lambda row: row[0]))
+        save(key, HEADERS[key], rows)
+    save("verification", "report test method scalar_entries max_abs_residual tolerance status id",
+         sorted(audit.rows, key=lambda row: row[0]))
+    save("residuals", "report test_id entry signed_residual tolerance", sorted(audit.details))
+    save("probes", "report quantity indices t x y z beta symbolic stencil residual", probes)
+    save("expressions", "report quantity expression",
+         ((number, name, s.sstr(value)) for number, rows in results.items()
+          for name, value in rows))
+    save("frame", "quantity indices expression", entries({"shift": shift, "normal": n,
+                                                          "coframe": h.coframe}))
+
 

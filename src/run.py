@@ -1,44 +1,116 @@
-"""Run from any directory. Use --check for a read-only audit."""
+"""Compute and verify the original Alcubierre shift convention. Run from any directory."""
 import argparse
-import sys
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import tempfile
+
 from checks import Audit, geometry_checks, hypersurface_checks
 from experiments import run as experiments
 from geometry import Geometry
-from outputs import export
+from outputs import ASSETS, ROOT, export
+from probes import evaluate
+from reports import write_sources, compile_all
+from results import CATALOG, collect
+
+
+def calculate():
+    h = Geometry()
+    audit = Audit()
+    geometry_checks(h, audit)
+    hypersurface_checks(h, audit)
+    analytic, samples = experiments(h, audit)
+    probes = evaluate(h, audit)
+    results = collect(h, audit, analytic)
+    if {r[0] for r in audit.rows} != set(CATALOG):
+        raise RuntimeError("Incomplete test coverage")
+    if any(r[6] != "PASS" for r in audit.rows):
+        raise RuntimeError("Unverified result")
+    return h, audit, samples, probes, results
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def manifest(root):
+    tracked = [*sorted((ROOT/"src").glob("*.py")), ROOT/"requirements.txt"]
+    return {
+        "generator": "python src/run.py",
+        "sources": {p.relative_to(ROOT).as_posix(): digest(p) for p in tracked},
+        "outputs": {p.relative_to(root).as_posix(): digest(p)
+                    for p in sorted(root.rglob("*")) if p.is_file() and p.name != "manifest.json"},
+    }
+
+
+def verify_assets(root):
+    expected = json.loads((root/"manifest.json").read_text(encoding="utf-8"))
+    actual = manifest(root)
+    for group in ("sources", "outputs"):
+        left, right = expected[group], actual[group]
+        bad = [key for key in left.keys() | right.keys() if left.get(key) != right.get(key)]
+        if bad:
+            raise ValueError(f"Stale or modified {group}: {sorted(bad)}")
+
+
+def generate(folder, calculation, plots=True):
+    h, audit, samples, probes, results = calculation
+    export(folder/"data", h, audit, samples, probes, results)
+    write_sources(folder, h, results, audit, probes, samples)
+    if plots:
+        from figures import draw
+        draw(samples, folder/"figures")
+
+
+def compare_calculations(folder, assets):
+    for part in ("data", "tex"):
+        fresh = {p.name: digest(p) for p in (folder/part).iterdir()}
+        current = {p.name: digest(p) for p in (assets/part).iterdir()}
+        different = [k for k in fresh.keys() | current.keys() if fresh.get(k) != current.get(k)]
+        if different:
+            raise ValueError(f"Regenerated {part} differs: {sorted(different)}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--check", action="store_true", help="Run all tests without writing results.")
-    mode.add_argument("--compute", action="store_true", help="Regenerate CSV and PNG files only.")
-    mode.add_argument("--report", type=int, choices=range(1, 35), metavar="N",
-                      help="Regenerate data, plots and only verification PDF N.")
-    parser.add_argument("--jobs", type=int, default=3, help="Parallel TeX processes (default 3).")
+    mode.add_argument("--check", action="store_true", help="Run all calculation checks, write nothing.")
+    mode.add_argument("--verify", action="store_true",
+                      help="Check hashes, recalculate, then compare every CSV and TeX file.")
+    mode.add_argument("--compute", action="store_true", help="Write CSV, PNG and generated TeX only.")
+    mode.add_argument("--report", type=int, choices=CATALOG, metavar="N",
+                      help="Recompute results and compile one PDF (1 through 34).")
+    parser.add_argument("--jobs", type=int, default=3, help="Parallel pdfLaTeX jobs.")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
-    h = Geometry()
-    audit = Audit()
-    geometry_checks(h, audit)
-    hypersurface_checks(h, audit)
-    samples = experiments(h, audit)
-    if {r[0] for r in audit.rows} != set(range(1, 35)):
-        raise RuntimeError("Incomplete verification coverage")
+    if args.verify:
+        verify_assets(ASSETS)
+    calculation = calculate()
+    audit = calculation[1]
     for kind in ("symbolic", "numerical"):
         subset = [r for r in audit.rows if r[2] == kind]
-        print(f"{kind}: {len(subset)} groups, {sum(r[3] for r in subset)} scalar entries passed")
-    sys.stdout.flush()
-    if not args.check:
-        from figures import draw
-        export(h, audit, samples)
-        draw(samples)
-        print("Generated data tables and figures.", flush=True)
+        print(f"PASS {kind}: {len(subset)} groups, {sum(r[3] for r in subset)} entries", flush=True)
+    if args.check:
+        return
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        generate(root, calculation, plots=not args.verify)
+        if args.verify:
+            compare_calculations(root, ASSETS)
+            print("PASS asset and source hashes, regenerated CSV and TeX.")
+            return
         if not args.compute:
-            from reports import build
-            build(h, audit, samples, args.report, args.jobs)
+            compile_all(root, args.jobs, args.report)
+        if not args.report and not args.compute:
+            data = json.dumps(manifest(root), indent=2, sort_keys=True)+"\n"
+            (root/"manifest.json").write_bytes(data.encode())
+        # Only a full build certifies the complete set. A partial build cannot
+        # silently approve old or manually edited outputs.
+        shutil.copytree(root, ASSETS, dirs_exist_ok=True)
+        print("Wrote", sum(p.is_file() for p in root.rglob("*")), "files to assets.")
 
 
 if __name__ == "__main__":
     main()
-

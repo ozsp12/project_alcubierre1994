@@ -1,0 +1,24 @@
+quantity,indices,expression
+shift,00,"beta(t, x, y, z)"
+shift,10,0
+shift,20,0
+normal,00,1
+normal,10,"-beta(t, x, y, z)"
+normal,20,0
+normal,30,0
+coframe,00,1
+coframe,01,0
+coframe,02,0
+coframe,03,0
+coframe,10,"beta(t, x, y, z)"
+coframe,11,1
+coframe,12,0
+coframe,13,0
+coframe,20,0
+coframe,21,0
+coframe,22,1
+coframe,23,0
+coframe,30,0
+coframe,31,0
+coframe,32,0
+coframe,33,1

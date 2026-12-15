@@ -1,31 +1,32 @@
-"""Levi-Civita geometry of ds² = -dt² + (dx - B dt)² + dy² + dz².
+"""Levi-Civita geometry of ds² = -dt² + (dx + beta dt)² + dy² + dz².
 
 Coordinates have indices 0..3 in the order t, x, y, z. The tetrad matrix P
 has coordinate components in rows and orthonormal basis labels in columns.
-All derivatives are exact. No field equation or profile restricts B here.
+All derivatives are exact. No field equation or profile restricts beta here.
 """
 from functools import lru_cache
 from itertools import product
 import sympy as s
 
 X = t, x, y, z = s.symbols("t x y z", real=True)
-B = s.Function("B")(*X)
+beta = s.Function("beta")(*X)
 spatial = X[1:]
-A, Y, Z = (B.diff(u) for u in spatial)
+shift = s.Matrix([beta, 0, 0])
+A, Y, Z = (beta.diff(u) for u in spatial)
 q = Y**2 + Z**2
-F = s.expand((B.diff(t) + B*A).diff(x))
+F = s.expand((beta.diff(t) - beta*A).diff(x))
 I = range(4)
 J = range(3)
 sign = (-1, 1, 1, 1)
 eta = s.diag(*sign)
 P = s.eye(4)
-P[1, 0] = B
+P[1:, 0] = -shift
 n = P[:, 0]
 
 
 def D(expr):
     """Derivative of a scalar along the geodesic unit normal."""
-    return expr.diff(t) + B*expr.diff(x)
+    return expr.diff(t) - beta*expr.diff(x)
 
 
 def matrix(dim, rule):
@@ -66,8 +67,9 @@ class Geometry:
     """Compute full coordinate arrays before using any index symmetries."""
 
     def __init__(self):
-        g = self.g = s.Matrix([[B**2-1, -B, 0, 0], [-B, 1, 0, 0],
-                               [0, 0, 1, 0], [0, 0, 0, 1]])
+        self.coframe = s.eye(4)
+        self.coframe[1:, 0] = shift
+        g = self.g = self.coframe.T * eta * self.coframe
         u = self.inverse = g.inv()
 
         def gamma(a, b, c):
@@ -110,6 +112,26 @@ class Geometry:
         self.momentum = -self.stress[1:, 0]
         self.S = self.stress[1:, 1:]
 
+        def lie(i, j):
+            return sum(shift[k]*self.K[i, j].diff(spatial[k])
+                       + self.K[k, j]*shift[k].diff(spatial[i])
+                       + self.K[i, k]*shift[k].diff(spatial[j]) for k in J)
+
+        self.lie_K = matrix(3, lie)
+        self.evolution = self.K.diff(t) - self.lie_K
+        self.null_vectors = [s.Matrix([1, d, 0, 0]) for d in (1, -1)]
+        self.null = [(k.T*self.G*k)[0] for k in self.null_vectors]
+        self.flux = -eta*self.G[:, 0]
+        self.acceleration = s.Matrix([s.expand(D(n[i]) +
+            sum(C[i, a, b]*n[a]*n[b] for a, b in product(I, repeat=2))) for i in I])
+        self.axial = []
+        for kf in self.null_vectors:
+            tangent = P*kf
+            force = s.Matrix([s.expand(sum(tangent[j]*tangent[i].diff(X[j]) for j in I)
+                + sum(C[i, j, m]*tangent[j]*tangent[m] for j, m in product(I, repeat=2)))
+                for i in I])
+            self.axial.append((tangent, force))
+
     def direct_ricci(self, i, j):
         """Connection-only route, with both traces retained."""
         C = self.connection
@@ -125,7 +147,7 @@ class Geometry:
         return part + sum(g[m, k]*(C[m, a, d]*C[k, b, c] - C[m, a, c]*C[k, b, d])
                           for m, k in product(I, repeat=2) if g[m, k])
 
-    def differential_bianchi(self):
+    def differential_bianchi(self, split=False):
         """Return the 64 cyclic sums with three distinct antisymmetrized indices."""
         from itertools import combinations
         R, C = self.mixed, self.connection
@@ -138,8 +160,8 @@ class Geometry:
 
         for a, b in product(I, repeat=2):
             for c, d, e in combinations(I, 3):
-                yield (nabla(e, a, b, c, d) + nabla(c, a, b, d, e)
-                       + nabla(d, a, b, e, c))
+                terms = (nabla(e, a, b, c, d), nabla(c, a, b, d, e), nabla(d, a, b, e, c))
+                yield ((a, b, c, d, e), terms) if split else sum(terms)
 
     def divergence(self):
         mixed = (self.inverse*self.einstein).applyfunc(s.expand)

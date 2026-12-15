@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap as Map
 from matplotlib.collections import PolyCollection, LineCollection
 
-OUT=Path(__file__).resolve().parents[1]/'assets'/'figures'
+OUT = None
 
 ink,teal,orange,grey,grid='#142f46','#00746e','#b34427','#415c6d','#d4e2e5'
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'mathtext.fontset':'stix',
@@ -74,20 +74,20 @@ def cover():
 def cones():
     fig,aa=plt.subplots(1,3,figsize=(8,2.55))
     fig.subplots_adjust(wspace=.23)
-    for ax,b in zip(aa,[0,.75,1.5]):
+    for ax,b in zip(aa,[0,-.75,-1.5]):
         ax.set_xlim(-1.25,2.85); ax.set_ylim(-.24,1.28)
         ax.axis('off')
-        ax.fill([0,b-1,b+1],[0,1,1],color='#dcf0ed')
+        ax.fill([0,-b-1,-b+1],[0,1,1],color='#dcf0ed')
         for d in (-1,1):
-            ax.plot([0,b+d],[0,1],color=teal,lw=2)
-            ax.text(b+d,1.035,f'{b+d:g}'.replace('-','−'),ha='center',va='bottom',
+            ax.plot([0,-b+d],[0,1],color=teal,lw=2)
+            ax.text(-b+d,1.035,f'{-b+d:g}'.replace('-','−'),ha='center',va='bottom',
                     color=teal,fontsize=10,weight='bold')
-        ax.plot([0,b],[0,1],ls=(1,(3,2)),color=orange,lw=1.8,zorder=3)
+        ax.plot([0,-b],[0,1],ls=(1,(3,2)),color=orange,lw=1.8,zorder=3)
         ax.annotate('',(2.79,0),(-1.22,0),arrowprops=dict(arrowstyle='->',color=grey,lw=1.0))
-        ax.annotate('',(0,1.02 if b==.75 else 1.23),(0,0),arrowprops=dict(arrowstyle='->',color=grey,lw=.85),zorder=1)
-        ax.text(.17 if b==.75 else -.15,.81,r'$t$',ha='center',fontsize=12)
+        ax.annotate('',(0,1.02 if b==-.75 else 1.23),(0,0),arrowprops=dict(arrowstyle='->',color=grey,lw=.85),zorder=1)
+        ax.text(.17 if b==-.75 else -.15,.81,r'$t$',ha='center',fontsize=12)
         ax.text(2.7,-.04,r'$x$',ha='center',va='top',fontsize=12)
-        ax.text(.5,-.04,'$B='+str(b)+'$',transform=ax.transAxes,ha='center',fontsize=13)
+        ax.text(.5,-.04,r'$\beta='+str(b)+'$',transform=ax.transAxes,ha='center',fontsize=13)
     save(fig,'local_cones')
 
 
@@ -130,19 +130,25 @@ def maps():
     save(fig,'wall_maps')
 
 
-def trip():
-    fig,a=plt.subplots(figsize=(8.1,2.55))
-    a.fill_between([0,5,10],0,[0,20,0],color='#e0f3ef')
-    a.plot([0,5,10],[0,20,0],lw=2.3,color=teal)
-    a.plot([0,10],[1,1],lw=1.4,color=orange,ls='--')
-    a.text(5,7.3,'Area = 100 light-years',ha='center',weight='bold',color=ink)
-    a.text(8.4,1.80,'$c=1$',ha='right',color=orange,fontsize=11)
-    a.annotate('Peak $v_s=20$',xy=(5,20),xytext=(6.4,18.8),fontsize=10,
-               arrowprops=dict(arrowstyle='-',color=grey,linewidth=.8))
-    a.set_ylabel('$v_s$');a.set_xlabel('Elapsed coordinate time on the middle leg (years)',fontsize=10)
-    a.set_ylim(0,22);a.set_xlim(0,10);a.set_xticks([0,2.5,5,7.5,10])
-    a.set_yticks([0,5,10,15,20]);gridlines(a)
-    save(fig,'travel_time')
+def trip(samples):
+    times, speed, position = np.array(samples).T
+    peak = np.argmax(speed)
+    fig, ax = plt.subplots(figsize=(8.1, 2.55))
+    ax.fill_between(times, 0, speed, color="#e0f3ef")
+    ax.plot(times, speed, lw=2.3, color=teal)
+    ax.axhline(1, lw=1.4, color=orange, ls="--")
+    ax.text(times[peak], .36*speed[peak], f"Area = {position[-1]:g} light-years",
+            ha="center", weight="bold", color=ink)
+    ax.text(.84*times[-1], 1.8, "$c=1$", ha="right", color=orange, fontsize=11)
+    ax.annotate(f"Peak $v_s={speed[peak]:g}$", xy=(times[peak], speed[peak]),
+                xytext=(.64*times[-1], .94*speed[peak]), fontsize=10,
+                arrowprops=dict(arrowstyle="-", color=grey, linewidth=.8))
+    ax.set_ylabel("$v_s$")
+    ax.set_xlabel("Elapsed coordinate time on the middle leg (years)", fontsize=10)
+    ax.set_ylim(0, 1.1*speed[peak])
+    ax.set_xlim(0, times[-1])
+    gridlines(ax)
+    save(fig, "travel_time")
 
 
 def light(rows):
@@ -192,13 +198,15 @@ def diagnostic(rows, key):
 
 
 
-def draw(samples):
+def draw(samples, folder):
+    global OUT
+    OUT = Path(folder)
     OUT.mkdir(exist_ok=True, parents=True)
     cover()
     cones()
     wall()
     maps()
-    trip()
+    trip(samples["trip"])
     light(samples["rays"])
     diagnostic(samples["oblique"],"oblique")
     diagnostic(samples["tides"],"tides")
