@@ -21,14 +21,94 @@ For four spatial slots, the second derivatives of $g_{ij}=\delta_{ij}$ vanish. L
 \ee
 The connection gives $\Gamma_{yy}=0$ and $\Gamma_{xy}=-(\beta_y/2)\eh0$. The minus sign in the squared norm comes from the timelike normal.
 
-\results
-Evaluating \eqref{eq:lower} and repeating the argument for the transverse directions $A,C\in\{y,z\}$ gives
+Evaluating \eqref{eq:lower} and repeating the calculation for the two transverse directions $A,C\in\{y,z\}$ gives
 \be\label{eq:gauss}
- R_{xyxy}=-\tfrac14\beta_y^2,\qquad
- R_{xA xC}=-\tfrac14\beta_A\beta_C .
+ R_{xyxy}=-\tfrac14\beta_y^2,\qquad R_{xA xC}=-\tfrac14\beta_A\beta_C .
 \ee
-The intrinsic curvature of each time slice vanishes. The four-dimensional connection also senses the change of the normal between neighboring points. This is why a purely spatial component of spacetime curvature can survive.
+The spatial slices are intrinsically flat. The spacetime connection also measures the variation of the normal, which is why the purely spatial slots in \eqref{eq:gauss} can carry curvature.
+
+\matrixhead{From four indices to a row and a column}
+For the covariant curvature tensor the Levi-Civita connection implies
+\be\label{eq:pairs}
+ R_{abcd}=-R_{bacd}=-R_{abdc}=R_{cdab}.
+\ee
+By \eqref{eq:pairs} a repeated index within either pair gives zero. Reverse each unsorted pair, keeping one minus sign per reversal. Of the sixteen ordered choices for a pair, six remain after these operations. They label both axes of a symmetric matrix. Its $21$ upper-triangle entries obey one further relation, the first Bianchi identity, leaving at most $20$ independent components in four dimensions.
+
+For example, $R_{yxxz}=-R_{xyxz}$ uses row $xy$ and column $xz$ with a minus sign. Equation \eqref{eq:gauss} gives $R_{yxxz}=\beta_y\beta_z/4$. This same rule recovers the signs of all 256 entries from either covariant matrix below.
+
+\nexttopic{Curvature in the Eulerian frame}{A pair such as $02$ stands for the plane spanned by the normal and the $y$ direction.}
+\results
+Let $0,1,2,3$ on this page stand for the orthonormal vectors $n,\partial_x,\partial_y,\partial_z$ respectively. Subscripts on $\beta$ denote coordinate derivatives. Define
+\begin{align}
+ D&=\partial_t-\beta\partial_x,\qquad q=\beta_y^2+\beta_z^2,\qquad
+ Q=\partial_x(D\beta),\label{eq:short}\\
+ U_A&=D\beta_A-2\beta_x\beta_A,\qquad A=y,z.\label{eq:transverse}
+\end{align}
+In \eqref{eq:short}, $Q=\beta_{tx}-\beta\beta_{xx}-\beta_x^2$. In \eqref{eq:transverse}, $D$ acts on the already differentiated slope $\beta_A$. Exchanging these operations would change the answer.
+
+\matrixhead{The complete covariant array}
+Substitute the connection into \eqref{eq:riemann}, lower the first index, then project all four slots with the frame vectors. Each entry below is four times the corresponding component. The thin lines separate pairs containing the normal from purely spatial pairs.
+\begingroup\matrixspace
+\be\label{eq:riemann-frame}
+ 4[R_{\hat a\hat b\hat c\hat d}]=
+ \begin{array}{c|ccc|ccc}
+ \hattedpairs
+ \pairlabel{01}&4Q+q&2U_y&2U_z&-2\beta_{xy}&-2\beta_{xz}&0\\
+ \pairlabel{02}&2U_y&-3\beta_y^2&-3\beta_y\beta_z&-2\beta_{yy}&-2\beta_{yz}&0\\
+ \pairlabel{03}&2U_z&-3\beta_y\beta_z&-3\beta_z^2&-2\beta_{yz}&-2\beta_{zz}&0\\\hline
+ \pairlabel{12}&-2\beta_{xy}&-2\beta_{yy}&-2\beta_{yz}&-\beta_y^2&-\beta_y\beta_z&0\\
+ \pairlabel{13}&-2\beta_{xz}&-2\beta_{yz}&-2\beta_{zz}&-\beta_y\beta_z&-\beta_z^2&0\\
+ \pairlabel{23}&0&0&0&0&0&0
+ \end{array}.
+\ee
+\endgroup
+The upper left block determines tidal acceleration. The lower right block recovers \eqref{eq:gauss}. The off-diagonal blocks contain spatial second derivatives and join the two types of planes. No factor of two arises from pairing indices. The overall factor four simply clears fractions.
+
+\matrixhead{Reading a component and a contraction}
+Row $02$, column $13$ in \eqref{eq:riemann-frame} gives $R_{\hat0\hat2\hat1\hat3}=-\beta_{yz}/2$. To read $R_{\hat2\hat0\hat1\hat3}$, reverse the first pair once, obtaining $+\beta_{yz}/2$. The top three diagonal entries give a different observable when added,
+\be\label{eq:trace}
+ R_{\hat0\hat0}=\sum_{i=1}^3R_{\hat i\hat0\hat i\hat0}
+  =Q+\tfrac14q-\tfrac34\beta_y^2-\tfrac34\beta_z^2=Q-\tfrac12q .
+\ee
+Equation \eqref{eq:trace} measures the trace of the tidal field. It does not specify the three principal tidal directions.
+
+\nexttopic{Coordinate and mixed components}{The basis change acts on all four slots. Raising the first index is a separate operation.}
+\matrixhead{Coordinate basis}
+Since $\partial_t=n+\beta\partial_x$, the pair $tx$ equals $01$ by antisymmetry. The pair $ty$ becomes $02+\beta\,12$ and $tz$ becomes $03+\beta\,13$. Apply these substitutions to both axes of \eqref{eq:riemann-frame}. For $A,C\in\{y,z\}$ write
+\begin{align}
+ V_A&=U_A-\beta\beta_{xA},\qquad
+ J_{AC}=-2\beta_{AC}-\beta\beta_A\beta_C,\label{eq:short-coord}\\
+ F_{AC}&=-(3+\beta^2)\beta_A\beta_C-4\beta\beta_{AC}.\label{eq:timeblock}
+\end{align}
+The $\beta^2$ term in \eqref{eq:timeblock} occurs when both pairs contain $\partial_t$. Together with \eqref{eq:short-coord}, this gives
+\begingroup\matrixspace
+\be\label{eq:riemann-coord}
+ 4[R_{\mu\nu\rho\sigma}]=
+ \begin{array}{c|ccc|ccc}
+ \coordpairs
+ \pairlabel{tx}&4Q+q&2V_y&2V_z&-2\beta_{xy}&-2\beta_{xz}&0\\
+ \pairlabel{ty}&2V_y&F_{yy}&F_{yz}&J_{yy}&J_{yz}&0\\
+ \pairlabel{tz}&2V_z&F_{yz}&F_{zz}&J_{yz}&J_{zz}&0\\\hline
+ \pairlabel{xy}&-2\beta_{xy}&J_{yy}&J_{yz}&-\beta_y^2&-\beta_y\beta_z&0\\
+ \pairlabel{xz}&-2\beta_{xz}&J_{yz}&J_{zz}&-\beta_y\beta_z&-\beta_z^2&0\\
+ \pairlabel{yz}&0&0&0&0&0&0
+ \end{array}.
+\ee
+\endgroup
+
+\matrixhead{One upper and three lower indices}
+Fix a column $I=\rho\sigma$ of \eqref{eq:riemann-coord} and divide it by four. Call the resulting six entries $(a,b,c,d,e,f)$ from top to bottom. Set $s=1-\beta^2$. Multiplying the antisymmetric array $R_{\lambda\nu I}$ by $g^{\mu\lambda}$ on the left gives, in order $t,x,y,z$,
+\be\label{eq:riemann-mixed}
+ [R^\mu{}_{\nu I}]=
+ \begin{pmatrix}
+ -\beta a&-a&-b+\beta d&-c+\beta e\\
+ -s a&\beta a&\beta b+s d&\beta c+s e\\
+ -b&-d&0&f\\
+ -c&-e&-f&0
+ \end{pmatrix}.
+\ee
+Each of the six columns gives a full matrix in \eqref{eq:riemann-mixed}. Reversing $I$ changes the sign, and a repeated final index gives zero. Antisymmetry of the first two slots applies only after lowering the upper index.
 
 \verification
-For $\beta=ay$, equation \eqref{eq:gauss} gives $R_{xyxy}=-a^2/4$ and $R_{xzxz}=0$. Interchanging the last two slots reverses the sign. Exchanging the two antisymmetric pairs preserves it. Both operations are used to shorten the component list.
+Take $I=ty$. Reading $b=F_{yy}/4$ and $d=J_{yy}/4$ gives $R^t{}_{yty}=-b+\beta d=3\beta_y^2/4+\beta\beta_{yy}/2$. Lowering the first index restores $R_{tyty}=F_{yy}/4$. For $\beta=\beta(t)$ all three arrays vanish.
 \end{document}

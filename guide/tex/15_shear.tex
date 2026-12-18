@@ -10,7 +10,13 @@ Shear measures the anisotropic part of the local deformation of a congruence. If
 Take $\met$ with $c=1$, $\gamma_{ij}=\delta_{ij}$, $n=\partial_t-\beta\partial_x$ and $\bx=\beta\partial_x$. Write $a=\partial_x\beta$, $b=\partial_y\beta$ and $d=\partial_z\beta$. Shear squared here means the full contraction $\sigma_{ij}\sigma^{ij}$.
 
 \calculation
-The normal gradient satisfies $L_{ij}=-(\partial_i\beta_j+\partial_j\beta_i)/2$ and $\Theta=-a$. Removing one third of the trace from each diagonal entry gives
+The projected gradient $L_{ij}=-(\partial_i\beta_j+\partial_j\beta_i)/2$ has trace $\Theta=-a$. In spatial order $x,y,z$ the starting matrix is
+\be\label{eq:deformation}
+ [L_{ij}]=\frac12\begin{pmatrix}
+ -2a&-b&-d\\ -b&0&0\\ -d&0&0
+ \end{pmatrix}.
+\ee
+Subtract the isotropic part $-a\,\delta_{ij}/3$ from \eqref{eq:deformation}. Only the diagonal changes,
 \be\label{eq:shear}
  (\sigma_{ij})=\begin{pmatrix}
  -2a/3&-b/2&-d/2\\

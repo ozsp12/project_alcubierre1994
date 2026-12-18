@@ -16,14 +16,99 @@ The combination that removes each trace while preserving the curvature symmetrie
 \ee
 For the $0101$ component in the orthonormal frame, the mixed metric entries vanish. Since $g_{\hat0\hat0}=-1$, the correction is $S_{\hat1\hat1}-S_{\hat0\hat0}$. Insert $R_{\hat1\hat1}=-Q-q/2$, $R_{\hat0\hat0}=Q-q/2$ and $R=-2Q+q/2$.
 
-\results
-The curvature component before subtraction is $Q+q/4$. Applying \eqref{eq:weyl} gives
+The component before subtraction is $Q+q/4$. Applying \eqref{eq:weyl} gives
 \be\label{eq:electric}
- C_{\hat0\hat1\hat0\hat1}=Q+\tfrac14q-Q-\tfrac16 R
+ C_{\hat0\hat1\hat0\hat1}=Q+\tfrac14 q-Q-\tfrac16 R
                          =\tfrac13 Q+\tfrac16 q .
 \ee
-Even a shift depending only on $t,x$ may give a nonzero value. Setting all transverse derivatives to zero leaves the longitudinal derivative $Q$ in \eqref{eq:electric}.
+Even a purely longitudinal shift can give a nonzero value through the first term in \eqref{eq:electric}.
+
+\matrixhead{A component with four different directions}
+Take slots $\hat0,\hat2,\hat1,\hat3$. All four metric coefficients multiplying $S$ in \eqref{eq:weyl} vanish by orthogonality. The original Riemann entry survives unchanged,
+\be\label{eq:all-different}
+ C_{\hat0\hat2\hat1\hat3}=R_{\hat0\hat2\hat1\hat3}=-\tfrac12\beta_{yz}.
+\ee
+Thus \eqref{eq:all-different} measures the mixed transverse derivative, which is absent from the longitudinal entry in \eqref{eq:electric}. Both are needed for a general shift.
+
+\matrixhead{How to read the arrays}
+The two pairs of covariant indices are separately antisymmetric and their exchange leaves the component unchanged. A repeated index within a pair gives zero. Sort each pair into the order shown on the next page, multiplying by $-1$ for each reversal. The first pair selects a row and the second a column. This specifies every one of the $4^4$ components.
+
+\nexttopic{Weyl in the Eulerian frame}{The trace-free condition relates different entries of the same six-by-six array.}
+\results
+On this page $0,1,2,3$ label $n,\partial_x,\partial_y,\partial_z$ in the orthonormal frame. Let $D=\partial_t-\beta\partial_x$, $Q=\partial_x(D\beta)$ and $q=\beta_y^2+\beta_z^2$. For the electric block define
+\begin{align}
+ W&=(2Q+q)/6,\qquad Z=-\beta_y\beta_z/2,\label{eq:wz}\\
+ X&=-W/2-(\beta_y^2-\beta_z^2)/4,\qquad
+ Y=-W/2+(\beta_y^2-\beta_z^2)/4 .\label{eq:xy}
+\end{align}
+The diagonal in \eqref{eq:wz}--\eqref{eq:xy} has $W+X+Y=0$. The remaining terms couple different planes. For $A=y,z$ use
+\begin{align}
+ P_A&=(D\beta_A-2\beta_x\beta_A)/4,\qquad S_A=\beta_{xA}/4,\label{eq:ps}\\
+ F&=(\beta_{zz}-\beta_{yy})/4,\qquad H=-\beta_{yz}/2 .\label{eq:fh}
+\end{align}
+Here $S_A$ in \eqref{eq:ps} is a scalar abbreviation distinct from the two-index Schouten tensor. The term $H$ in \eqref{eq:fh} is the component derived in \eqref{eq:all-different}.
+
+\matrixhead{All covariant components}
+\begingroup\matrixspace
+\be\label{eq:weyl-frame}
+ [C_{\hat a\hat b\hat c\hat d}]=
+ \begin{array}{c|ccc|ccc}
+ \hattedpairs
+ \pairlabel{01}&W&P_y&P_z&-S_y&-S_z&0\\
+ \pairlabel{02}&P_y&X&Z&F&H&S_z\\
+ \pairlabel{03}&P_z&Z&Y&H&-F&-S_y\\\hline
+ \pairlabel{12}&-S_y&F&H&-Y&Z&-P_z\\
+ \pairlabel{13}&-S_z&H&-F&Z&-X&P_y\\
+ \pairlabel{23}&0&S_z&-S_y&-P_z&P_y&-W
+ \end{array}.
+\ee
+\endgroup
+The upper left block in \eqref{eq:weyl-frame} is the symmetric electric tensor $C_{\hat i\hat0\hat j\hat0}$. Its off-diagonal entries tilt the principal directions away from the coordinate axes. The block in the lower right has no independent diagonal entries.
+
+\matrixhead{A trace that involves two different blocks}
+With the two free slots fixed at $\hat2$, contraction gives
+\be\label{eq:trace22}
+ -C_{\hat0\hat2\hat0\hat2}+C_{\hat1\hat2\hat1\hat2}
+ +C_{\hat3\hat2\hat3\hat2}=-X-Y-W=0 .
+\ee
+The minus sign in \eqref{eq:trace22} comes from the inverse frame metric. An ordinary unsigned trace of this selection would give the wrong test.
+
+\nexttopic{Weyl in the coordinate basis}{A component with two temporal slots receives a correction from each slot.}
+\matrixhead{Transforming a single entry}
+In the coordinate basis $\partial_t=n+\beta\partial_x$. Inserting this vector twice and using \eqref{eq:weyl-frame} gives
+\begin{align}
+ C_{tyty}
+ &=C_{\hat0\hat2\hat0\hat2}+2\beta C_{\hat0\hat2\hat1\hat2}
+      +\beta^2 C_{\hat1\hat2\hat1\hat2}\label{eq:replace}\\
+ &=X+2\beta F-\beta^2Y .\label{eq:tyty}
+\end{align}
+The last term in \eqref{eq:replace} uses the spatial entry $-Y$. Equation \eqref{eq:tyty} is the first of the following substitutions. Bars denote combinations in the coordinate array, with $A=y,z$,
+\begin{align}
+ \bar X&=X+2\beta F-\beta^2Y,\qquad
+ \bar Y=Y-2\beta F-\beta^2X,\label{eq:diag}\\
+ \bar Z&=(1+\beta^2)Z+2\beta H,\qquad \bar H=H+\beta Z,\label{eq:mix}\\
+ F_y&=F-\beta Y,\qquad F_z=-F-\beta X,\label{eq:cross}\\
+ \bar P_A&=P_A-\beta S_A,\qquad \bar S_A=S_A-\beta P_A .\label{eq:psbar}
+\end{align}
+
+\matrixhead{All coordinate components}
+The terms in \eqref{eq:diag} and \eqref{eq:mix} change the $ty,tz$ block. Equations \eqref{eq:cross} and \eqref{eq:psbar} supply the remaining entries in these rows and columns. The pair $tx$ is unchanged because $xx$ vanishes by antisymmetry.
+\begingroup\matrixspace
+\be\label{eq:weyl-coord}
+ [C_{\mu\nu\rho\sigma}]=
+ \begin{array}{c|ccc|ccc}
+ \coordpairs
+ \pairlabel{tx}&W&\bar P_y&\bar P_z&-S_y&-S_z&0\\
+ \pairlabel{ty}&\bar P_y&\bar X&\bar Z&F_y&\bar H&\bar S_z\\
+ \pairlabel{tz}&\bar P_z&\bar Z&\bar Y&\bar H&F_z&-\bar S_y\\\hline
+ \pairlabel{xy}&-S_y&F_y&\bar H&-Y&Z&-P_z\\
+ \pairlabel{xz}&-S_z&\bar H&F_z&Z&-X&P_y\\
+ \pairlabel{yz}&0&\bar S_z&-\bar S_y&-P_z&P_y&-W
+ \end{array}.
+\ee
+\endgroup
+For instance, row $ty$ and column $yz$ in \eqref{eq:weyl-coord} give $C_{tyyz}=S_z-\beta P_z$. Interchanging the last two indices reverses this sign.
 
 \verification
-Contract \eqref{eq:weyl} with $g^{ac}$. The result is $R_{bd}-2S_{bd}-g_{bd}\tr S=0$ because $\tr S=R/6$. In the planar case the two transverse electric entries are equal by symmetry. Each must be $-Q/6$ to cancel the longitudinal entry $Q/3$.
+Contract \eqref{eq:weyl} with $g^{ac}$. The result is $R_{bd}-2S_{bd}-g_{bd}\tr S=0$ since $\tr S=R/6$. For a planar shift the electric diagonal of \eqref{eq:weyl-frame} reduces to $(Q/3,-Q/6,-Q/6)$. At an event with $\beta=0$ the two arrays coincide, even if the derivatives are nonzero.
 \end{document}

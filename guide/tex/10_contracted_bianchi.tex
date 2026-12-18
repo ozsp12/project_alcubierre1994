@@ -25,6 +25,17 @@ Rearranging and using the definition of the Einstein tensor gives
 \ee
 Equation \eqref{eq:twice} is a set of four component relations. It explains exactly why the coefficient of the trace term is one half.
 
+For $Q=\partial_x(\beta_t-\beta\beta_x)$ and $q=\beta_y^2+\beta_z^2$, the scalar curvature is $R=-2Q+q/2$. In order $t,x,y,z$, \eqref{eq:twice} gives the two complete covectors
+\be\label{eq:divs}
+ [\nabla^\mu R_{\mu\nu}]=
+ \begin{pmatrix}
+ -Q_t+q_t/4\\-Q_x+q_x/4\\-Q_y+q_y/4\\-Q_z+q_z/4
+ \end{pmatrix},
+ \qquad
+ [\nabla_\mu G^\mu{}_\nu]=\begin{pmatrix}0\\0\\0\\0\end{pmatrix}.
+\ee
+Here subscripts denote differentiation. For example, the second entry of \eqref{eq:divs} expands to $\beta\beta_{xxx}-\beta_{txx}+3\beta_x\beta_{xx}+(\beta_y\beta_{xy}+\beta_z\beta_{xz})/2$.
+
 \verification
 Here $\det g=-1$, so $\Gamma^\mu{}_{\mu\lambda}=\partial_\lambda\log\sqrt{-g}=0$. The connection on the remaining lower slot still contributes,
 \be\label{eq:check}

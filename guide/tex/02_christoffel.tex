@@ -22,15 +22,63 @@ Set both lower indices in \eqref{eq:levi} equal to $x$. Since $g_{xx}=1$ and all
 \ee
 The inverse metric has $g^{tt}=-1$ and $g^{xt}=\beta$. Both enter even though the two directions being differentiated are tangent to the slice.
 
-\results
-For the $xx$ pair, \eqref{eq:spatial} reads
+For a pair of time indices we must differentiate $g_{tt}$ as well. In the $x$ component the two inverse metric entries have different roles,
+\begin{align}
+ \Gamma^x{}_{tt}
+   &=\tfrac12 g^{xt}\partial_t g_{tt}
+    +g^{xx}\bigl(\partial_t g_{tx}-\tfrac12\partial_x g_{tt}\bigr)\label{eq:tt1}\\
+   &=\beta^2\beta_t+(1-\beta^2)(\beta_t-\beta\beta_x)
+     =\beta_t+(\beta^3-\beta)\beta_x .\label{eq:tt2}
+\end{align}
+The two terms proportional to $\beta_t$ in \eqref{eq:tt1} add to a single time derivative in \eqref{eq:tt2}. This is the only coefficient that contains $\beta_t$.
+
+\matrixhead{What the spatial derivative measures}
+Substitute the inverse metric into \eqref{eq:spatial} and recombine the coordinate vectors,
 \be\label{eq:normal}
  \nabla_{\partial_x}\partial_x
    =-\beta_x\partial_t+\beta\beta_x\partial_x
    =-\beta_x n,\qquad n=\partial_t-\beta\partial_x .
 \ee
-The derivative points along the unit normal. Its projection into the slice vanishes, as expected for a Cartesian spatial basis. Its normal component measures the embedding of that slice.
+The derivative in \eqref{eq:normal} points along the unit normal. Its spatial projection is zero, as expected for a Cartesian spatial basis. Its normal component measures how the slice is embedded in spacetime.
+
+\nexttopic{The four connection matrices}{Fix the upper index. The row and column give the two lower indices.}
+\results
+Write $(\Gamma^\mu)_{\nu\lambda}=\Gamma^\mu{}_{\nu\lambda}$, with rows and columns in the order $t,x,y,z$. The four arrays below specify all 64 coefficients. They are symmetric in their lower pair. The connection coefficients themselves do not transform as a tensor.
+
+\matrixhead{Time and longitudinal directions}
+For compactness, the first two matrices display twice each coefficient. The $(x,y)$ entry of \eqref{eq:time} is $-\beta_y$, so $\Gamma^t{}_{xy}=-\beta_y/2$.
+\begingroup\matrixspace
+\be\label{eq:time}
+ 2\Gamma^t=
+ \begin{pmatrix}
+ -2\beta^2\beta_x&-2\beta\beta_x&-\beta\beta_y&-\beta\beta_z\\
+ -2\beta\beta_x&-2\beta_x&-\beta_y&-\beta_z\\
+ -\beta\beta_y&-\beta_y&0&0\\
+ -\beta\beta_z&-\beta_z&0&0
+ \end{pmatrix}.
+\ee
+Define $F=\beta_t+(\beta^3-\beta)\beta_x$ from \eqref{eq:tt2} and $s=1+\beta^2$. In \eqref{eq:longitudinal} the same pair of lower indices gives $\Gamma^x{}_{xy}=\beta\beta_y/2$.
+\be\label{eq:longitudinal}
+ 2\Gamma^x=
+ \begin{pmatrix}
+ 2F&2\beta^2\beta_x&s\beta_y&s\beta_z\\
+ 2\beta^2\beta_x&2\beta\beta_x&\beta\beta_y&\beta\beta_z\\
+ s\beta_y&\beta\beta_y&0&0\\
+ s\beta_z&\beta\beta_z&0&0
+ \end{pmatrix}.
+\ee
+\endgroup
+
+\matrixhead{Transverse directions}
+The two remaining matrices differ only in the direction of differentiation. Factoring out each transverse slope gives
+\be\label{eq:transverse}
+ \Gamma^y=-\frac{\beta_y}{2}
+ \begin{pmatrix}2\beta&1&0&0\\1&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},
+ \quad
+ \Gamma^z=-\frac{\beta_z}{2}
+ \begin{pmatrix}2\beta&1&0&0\\1&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\ee
 
 \verification
-Take $\beta=b(t)$. The only surviving coefficient is $\Gamma^x{}_{tt}=\dot b$. Defining $X=x+\int^t b(s)\,\dd s$ makes the interval Minkowskian. A connection coefficient alone cannot diagnose curvature.
+For $\beta=b(t)$ only $\Gamma^x{}_{tt}=\dot b$ survives in \eqref{eq:time}--\eqref{eq:transverse}. The change $X=x+\int^t b(s)\,\dd s$ makes the interval Minkowskian. For a general shift, summing $\Gamma^\mu{}_{\mu y}$ gives $-\beta\beta_y/2+\beta\beta_y/2=0$, consistent with $\det g=-1$.
 \end{document}

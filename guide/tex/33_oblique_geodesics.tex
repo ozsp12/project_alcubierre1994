@@ -14,11 +14,17 @@ Contract the inverse metric with the momenta and complete the square,
 \be\label{eq:hamiltonian}
  2\mathcal H=-(p_t-\beta p_x)^2+p_x^2+p_y^2+p_z^2=0.
 \ee
-Equation \eqref{eq:hamiltonian} gives $\dot x^\mu=\partial\mathcal H/\partial p_\mu$ and $\dot p_\mu=-(p_t-\beta p_x)p_x\partial_\mu\beta$, where dots denote affine derivatives. The profile depends on $t,x$ only through $\xi=x-v_s t$, so $\dot p_t+v_s\dot p_x=0$.
+Set $u=p_t-\beta p_x$. Differentiate \eqref{eq:hamiltonian} with respect to each momentum and coordinate. Dots denote derivatives with respect to $\lambda$,
+\be\label{eq:flow}
+ [\dot x^\mu]=\begin{pmatrix}-u\\p_x+\beta u\\p_y\\p_z\end{pmatrix},
+ \qquad
+ [\dot p_\mu]=-u p_x\begin{pmatrix}\beta_t\\\beta_x\\\beta_y\\\beta_z\end{pmatrix}.
+\ee
+Since $\beta$ depends on $t,x$ only through $\xi=x-v_s t$, the second column in \eqref{eq:flow} implies $\dot p_t+v_s\dot p_x=0$.
 
 \results
 The initial coordinate tangent is $(1,1.4,0.48,0.36)$ and $p_t=-1.48$, $p_x=0.8$. The conserved quantity is $p_t+v_s p_x=-1$. The plot uses transverse distance $\rho=\sqrt{y^2+z^2}$.
-\diagram{.75}{oblique}{Beyond the wall the transverse distance grows faster than the longitudinal comoving coordinate.}
+\diagram{.68}{oblique}{Beyond the wall the transverse distance grows faster than the longitudinal comoving coordinate.}
 
 \verification
 Integrate the connection equation and the Hamiltonian system separately over $0\le\lambda\le3$. At 151 sample points the maximum coordinate discrepancy is below $3\times10^{-14}$. The null residual stays below $1.1\times10^{-13}$. Agreement tests the two formulations at this launch direction and numerical resolution.

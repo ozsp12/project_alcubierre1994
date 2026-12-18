@@ -10,16 +10,41 @@ The instantaneous tidal matrix in a freely falling observer's rest frame is $\ma
 Use $\met$ with $c=1$, $\eh0=n=\partial_t-\beta\partial_x$ and $\eh i=\partial_i$ at the event. Take $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Write $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$.
 
 \calculation
-The longitudinal diagonal entry is $Q+q/4$. The transverse block is $-3\beta_A\beta_C/4$ for $A,C=y,z$. Its trace is $-3q/4$. As the matrix is symmetric, an orthogonal rotation diagonalizes it without changing this sum,
+The pair symmetry of the Riemann tensor makes $\mathcal R$ symmetric. For $A=y,z$ define $U_A=(\partial_t-\beta\partial_x)\beta_A-2\beta_x\beta_A$. Reversing both antisymmetric pairs shows that $R_{\hat i\hat0\hat j\hat0}=R_{\hat0\hat i\hat0\hat j}$. The three spatial directions in order $x,y,z$ give
+\begingroup\matrixspace
+\be\label{eq:tidal-matrix}
+ \mathcal R=\frac14
+ \begin{pmatrix}
+ 4Q+q&2U_y&2U_z\\
+ 2U_y&-3\beta_y^2&-3\beta_y\beta_z\\
+ 2U_z&-3\beta_y\beta_z&-3\beta_z^2
+ \end{pmatrix}.
+\ee
+\endgroup
+A separation initially along $y$ probes the second column of \eqref{eq:tidal-matrix}. If its length is $\ell$, the longitudinal component of its relative acceleration is $-\ell U_y/2$. This information is absent from the trace.
+
+\matrixhead{Principal directions}
+As $\mathcal R$ is real and symmetric, an orthogonal rotation gives three perpendicular eigenvectors. Along an eigenvector with eigenvalue $\lambda$, the instantaneous relative acceleration is $-\lambda\ell$. A positive value of $\lambda$ produces compression and a negative value produces stretching. The sum of the eigenvalues is independent of the chosen spatial axes,
 \be\label{eq:tides}
  \lambda_1+\lambda_2+\lambda_3=Q+\tfrac14q-\tfrac34 q
  =Q-\tfrac12 q=R(n,n).
 \ee
+For a uniform shift $\beta=\beta(t)$ every derivative in \eqref{eq:tidal-matrix} vanishes. Equation \eqref{eq:tides} then vanishes term by term. In a general geometry, a zero sum alone would be insufficient to conclude that all tidal accelerations vanish.
 
+\nexttopic{Interpreting the tidal spectrum}{At the equator of a steadily moving spherical bubble the coordinate directions are principal axes.}
 \results
-For $\beta=-v_s f(r_s)$ we evaluate the spectrum along the equator. Large gradients near the wall produce sharply varying relative accelerations. The trace in \eqref{eq:tides} alone cannot show the opposite signs of individual modes.
-\diagram{.76}{tides}{Dimensionless eigenvalues at $x=x_s$, $z=0$, $v_s=1$, $\sigma R=8$. The dotted line marks $y=R$.}
+Choose $\beta=-v_s f(r_s)$ with constant $v_s$ and $r_s^2=(x-v_st)^2+y^2+z^2$. On the line $x=v_st$, $z=0$, $y>0$, the radius is $r_s=y$. The radial chain rule gives $\beta_x=\beta_z=0$, $\beta_y=-v_s f'(y)$ and $\beta_{xx}=-v_s f'(y)/y$. Differentiate before restricting to this line.
+
+\matrixhead{Evaluation on the equator}
+Uniform translation gives $\partial_t\beta=-v_s\partial_x\beta$. Both $U_y$ and $U_z$ vanish on the chosen line, so \eqref{eq:tidal-matrix} becomes diagonal with
+\begin{align}
+ q&=v_s^2 f'(y)^2,\qquad Q=v_s^2[1-f(y)]\,f'(y)/y,\label{eq:equator}\\
+ (\lambda_x,\lambda_y,\lambda_z)&=(Q+q/4,-3q/4,0).\label{eq:axes}
+\end{align}
+The gradient in \eqref{eq:equator} produces stretching along $y$. The longitudinal entry in \eqref{eq:axes} contains two terms of opposite signs for a decreasing profile. The figure orders the eigenvalues by size at each radius, so the mode numbers can exchange spatial directions.
+
+\diagram{.92}{tides}{Dimensionless eigenvalues at $x=x_s$, $z=0$, $v_s=1$ and $\sigma R=8$. The dotted line marks $y=R$.}
 
 \verification
-At $y=R$, the three values of $R^2\lambda_i$ are approximately $-12$, $0$ and $2$. The sum is $-10$, consistent with the direct Ricci projection. The factor $R^2$ matters when comparing bubbles of different physical radii.
+At $y=R$ the normalized wall has $f(R)\simeq1/2$ and $Rf'(R)\simeq-4$. Thus $R^2q\simeq16$ and $R^2Q\simeq-2$. Equation \eqref{eq:axes} gives $R^2(\lambda_x,\lambda_y,\lambda_z)\simeq(2,-12,0)$. In the order plotted these are $-12,0,2$. Their sum $-10$ agrees with the independent Ricci projection in \eqref{eq:tides}.
 \end{document}

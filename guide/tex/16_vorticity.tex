@@ -15,21 +15,29 @@ An infinitesimal ring of neighboring observers uses this tensor to measure its l
 Use $\met$ with $c=1$. The normal vector is $n=\partial_t-\beta\partial_x$ and the spatial shift is $\bx=(\beta,0,0)$. Brackets include a factor of one half. Use right-handed Cartesian coordinates for the spatial curl.
 
 \calculation
-Lower the index of the normal before antisymmetrizing. Its coordinate components become
-\be\label{eq:cov}
- n_t=(\beta^2-1)-\beta^2=-1,\qquad n_x=\beta-\beta=0,
- \qquad n_y=n_z=0 .
+Lowering the index gives $n_t=(\beta^2-1)-\beta^2=-1$ and $n_x=\beta-\beta=0$. Thus $n^\flat=-\dd t$. The partial derivatives vanish, while the covariant derivative retains a connection term,
+\be\label{eq:grad}
+ \nabla_\mu n_\nu=-\Gamma^\lambda{}_{\mu\nu}n_\lambda
+                 =\Gamma^t{}_{\mu\nu}.
 \ee
-Thus $n^\flat=-\dd t$. Torsion vanishes, so the two connection terms cancel in $\nabla_\alpha n_\lambda-\nabla_\lambda n_\alpha$. The remaining partial derivatives of \eqref{eq:cov} vanish individually.
+With $\beta_i=\partial_i\beta$, the complete array from \eqref{eq:grad} in order $t,x,y,z$ is
+\be\label{eq:nabla}
+ [\nabla_\mu n_\nu]=\frac12\begin{pmatrix}
+ -2\beta^2\beta_x&-2\beta\beta_x&-\beta\beta_y&-\beta\beta_z\\
+ -2\beta\beta_x&-2\beta_x&-\beta_y&-\beta_z\\
+ -\beta\beta_y&-\beta_y&0&0\\
+ -\beta\beta_z&-\beta_z&0&0
+ \end{pmatrix}.
+\ee
 
 \results
-Projection in \eqref{eq:rotation} now yields
+Equation \eqref{eq:nabla} is symmetric. Its antisymmetric part is zero even before the projection in \eqref{eq:rotation}. In spatial order $x,y,z$ this gives
 \be\label{eq:curl}
- \omega_{\mu\nu}=0,\qquad
- \boldsymbol\nabla\times\bx=(0,\partial_z\beta,-\partial_y\beta).
+ [\omega_{ij}]=\begin{pmatrix}0&0&0\\0&0&0\\0&0&0\end{pmatrix},
+ \qquad \boldsymbol\nabla\times\bx=\begin{pmatrix}0\\\beta_z\\-\beta_y\end{pmatrix}.
 \ee
-The distinction follows from the objects being differentiated. The first calculation uses the spacetime velocity covector of the observers. The second uses the spatial shift on a chosen slice.
+The first array uses the spacetime normal covector. The second differentiates the spatial shift. The two operations in \eqref{eq:curl} answer different questions.
 
 \verification
-Let $\beta=ay$. The shift has constant curl $(0,0,-a)$ while the normal covector remains $-\dd t$. The projected symmetric gradient has $L_{xy}=L_{yx}=-a/2$, so this congruence exhibits shear with zero vorticity. Hypersurface orthogonality provides an independent explanation of the latter result.
+For $\beta=ay$ the shift has curl $(0,0,-a)$. The spatial entries in \eqref{eq:nabla} satisfy $\nabla_x n_y=\nabla_y n_x=-a/2$. Their difference vanishes and their average survives. The observers experience shear with zero vorticity.
 \end{document}

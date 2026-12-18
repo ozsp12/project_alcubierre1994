@@ -16,8 +16,7 @@ A time--space entry occurs twice and contributes $-2(R_{\hat0\hat i})^2$. This e
 \calculation
 Consider an open set with $\beta=\beta(t,x)$ and put $Q=\partial_x(\beta_t-\beta\beta_x)$. Only the $01$ plane carries curvature. Its representative $R_{\hat0\hat1\hat0\hat1}=Q$ occurs four times after the two pair antisymmetries. Each term has two time indices. The Ricci diagonal is $(Q,-Q,0,0)$.
 
-\results
-Counting these terms and applying \eqref{eq:signed} gives
+Counting these terms and applying \eqref{eq:signed} gives the planar values
 \be\label{eq:plane}
  I_K=4Q^2,\qquad I_R=2Q^2,\qquad R=-2Q .
 \ee
@@ -25,8 +24,34 @@ The four-dimensional decomposition of the Riemann tensor then yields
 \be\label{eq:decomp}
  I_C=I_K-2I_R+\tfrac13 R^2=\tfrac43 Q^2 .
 \ee
-The last equality uses the planar restriction in \eqref{eq:plane}. The decomposition itself holds for arbitrary smooth shifts in four dimensions.
+Only the last equality of \eqref{eq:decomp} uses \eqref{eq:plane}. The decomposition holds for arbitrary smooth shifts in four dimensions.
+
+\matrixhead{Counting an off-diagonal pair}
+For the general geometry, let $I,J$ each range over $01,02,03,12,13,23$ in the orthonormal frame. Put $\epsilon_{ab}=\epsilon_a\epsilon_b$ for the sign of a pair. Each pair may be reversed independently, so each ordered matrix entry contributes four terms, giving
+\be\label{eq:count}
+ I_K=4\sum_{I,J}\epsilon_I\epsilon_J (R_{IJ})^2 .
+\ee
+The entry $R_{02,13}=-\beta_{yz}/2$ and its transpose each enter \eqref{eq:count} with a negative sign. Together they contribute $-2\beta_{yz}^2$. The pair $03,12$ and its transpose contribute the same amount. This accounts for the complete term $-4\beta_{yz}^2$ in the Kretschmann scalar.
+
+\nexttopic{Invariants for a general shift}{The planar example is recovered by removing all transverse derivatives on an open set.}
+\results
+Let $D=\partial_t-\beta\partial_x$, $Q=\partial_x(D\beta)$ and $q=\beta_y^2+\beta_z^2$. For $A=y,z$ set $U_A=D\beta_A-2\beta_x\beta_A$. Define three combinations that group the derivatives by the directions involved,
+\begin{align}
+ M&=U_y^2+U_z^2-\beta_{xy}^2-\beta_{xz}^2,\label{eq:m}\\
+ L&=\beta_{yy}+\beta_{zz},\qquad
+ H=\beta_{yy}^2+2\beta_{yz}^2+\beta_{zz}^2 .\label{eq:lh}
+\end{align}
+In \eqref{eq:m} the negative terms come from time--space components. In \eqref{eq:lh}, $L$ is the trace of the transverse Hessian and $H$ its squared Euclidean norm. Thus $2H-L^2=(\beta_{yy}-\beta_{zz})^2+4\beta_{yz}^2$ isolates its anisotropic part.
+
+\matrixhead{The three contractions}
+The signed sums in \eqref{eq:signed} and \eqref{eq:count}, together with $R=-2Q+q/2$, give the following unrestricted expressions,
+\begin{align}
+ I_R&=2Q^2+\tfrac34q^2+\tfrac12(M-L^2),\label{eq:ir}\\
+ I_K&=4Q^2+2Qq+\tfrac{11}{4}q^2+2M-2H,\label{eq:ik}\\
+ I_C&=\tfrac43(Q^2+Qq+q^2)+M-2H+L^2 .\label{eq:ic}
+\end{align}
+The Ricci square in \eqref{eq:ir} sees only the transverse trace among the pure second transverse derivatives. The Kretschmann scalar in \eqref{eq:ik} retains the entire Hessian norm. After removing traces, \eqref{eq:ic} contains the combination $-(2H-L^2)$.
 
 \verification
-Choose $\beta=Hx$ with $H$ constant. Then $Q=-H^2$ and $I_K=4H^4$. Substituting into \eqref{eq:decomp} gives $I_C=4H^4/3$. The full calculation also contracts the unrestricted tensors in coordinates, checking the signs without using this reduction.
+Substitute \eqref{eq:ir} and \eqref{eq:ik} into $I_K-2I_R+R^2/3$. The coefficients of $Q^2$, $Qq$ and $q^2$ all reduce to $4/3$, recovering \eqref{eq:ic}. For $\beta=ay$ with constant $a$, one has $Q=L=M=H=0$, $q=a^2$. The three scalars become $3a^4/4$, $11a^4/4$ and $4a^4/3$, respectively.
 \end{document}

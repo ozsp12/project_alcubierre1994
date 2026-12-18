@@ -14,12 +14,21 @@ Substitute the tangent into the interval. The transverse terms vanish and $g(k,k
 \be\label{eq:speeds}
  u_\pm=-\beta\pm1,\qquad k_\pm=n\pm\partial_x .
 \ee
-The connection gives $\nabla_{k_\pm} k_\pm=-\beta_x k_\pm$ on the axis. Thus the curves are null geodesics, although $t$ need not be an affine parameter.
+Before imposing axial symmetry the tangent and its covariant derivative in order $t,x,y,z$ are
+\be\label{eq:direction}
+ [k_\pm^\mu]=\begin{pmatrix}1\\-\beta\pm1\\0\\0\end{pmatrix},
+ \qquad
+ [(\nabla_{k_\pm} k_\pm)^\mu]=
+ \begin{pmatrix}
+ -\beta_x\\(\beta\mp1)\beta_x\\\mp\beta_y\\\mp\beta_z
+ \end{pmatrix}.
+\ee
+On the axis the last two entries vanish, so \eqref{eq:direction} gives $\nabla_{k_\pm}k_\pm=-\beta_x k_\pm$. The curves are geodesics although $t$ need not be affine.
 
 \results
 The midpoint of the two speeds in \eqref{eq:speeds} is the coordinate velocity $-\beta$ of the normal. Subtracting that midpoint gives the two opposite local velocities.
-\diagram{.84}{local_cones}{The dashed line follows the normal. The two edges give the coordinate light speeds at one event.}
+\diagram{.73}{local_cones}{The dashed line follows the normal. The two edges give the coordinate light speeds at one event.}
 
 \verification
-For $\beta=-1.5$ the coordinate speeds are $0.5$ and $2.5$. The normal has coordinate speed $1.5$, so the measured speeds are $-1$ and $+1$. Away from the axis the missing transverse acceleration terms are $\mp(\beta_y,\beta_z)$, which explains why an oblique ray generally requires the full geodesic equation.
+For $\beta=-1.5$ the coordinate speeds are $0.5$ and $2.5$. The normal has coordinate speed $1.5$, so the measured speeds are $-1$ and $+1$. Off the axis a transverse gradient in \eqref{eq:direction} deflects the ray.
 \end{document}

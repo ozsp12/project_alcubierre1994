@@ -12,9 +12,12 @@ Take $\met$, $G_{\rm N}=c=1$, $\Lambda=0$ and $\eh0=n=\partial_t-\beta\partial_x
 \calculation
 For $U=n$, raising the first time index cancels the minus sign in the definition. Thus
 \be\label{eq:orientation}
- J^{\hat0}(n)=G_{\hat0\hat0}=-q/4.
+ J^{\hat0}(n)=G_{\hat0\hat0}=-q/4,\qquad
+ [J^{\hat a}(n)]=\frac14\begin{pmatrix}
+ -q\\2(\beta_{yy}+\beta_{zz})\\-2\beta_{xy}\\-2\beta_{xz}
+ \end{pmatrix}.
 \ee
-If $q>0$, the time orientation already fails. At $q=0$ a causal vector with zero time component must be zero. This forces every $G_{\hat0\hat i}$ to vanish. By symmetry the entire first row then vanishes, so $J^{\hat0}(U)=0$ for every timelike $U$.
+Subscripts on $\beta$ denote partial derivatives. If $q>0$, the time orientation in \eqref{eq:orientation} already fails. At $q=0$ a causal vector with zero time component must be zero. This forces every $G_{\hat0\hat i}$ to vanish. By symmetry the entire first row then vanishes, so $J^{\hat0}(U)=0$ for every timelike $U$.
 
 \results
 For each $i$, choose $U=n+s\eh i$ with $0<|s|<1$. The spatial part of its flux is
@@ -24,5 +27,5 @@ For each $i$, choose $U=n+s\eh i$ with $0<|s|<1$. The spatial part of its flux i
 It must vanish by the same causal argument. Testing the three columns in \eqref{eq:column} forces the full Einstein tensor to vanish at the event. Conversely, a vanishing tensor gives zero flux for every observer. This equivalence is specific to the geometry and sign in \eqref{eq:orientation}.
 
 \verification
-Take the reduced frame matrix $\diag(0,0,w,w)$ with $w>0$. All timelike quadratic contractions are nonnegative. Yet for $U=(2,0,1,0)$, $g(U,U)=-3$ and $J=(0,0,-w,0)$. Its squared norm is $w^2>0$. This example separates the weak condition from the dominant one.
+For the reduced frame matrix $\diag(0,0,w,w)$ with $w>0$, all timelike quadratic contractions are nonnegative. The flux is $J(U)=(0,0,-wU^{\hat2},-wU^{\hat3})$. For $U=(2,0,1,0)$, $g(U,U)=-3$ and $J=(0,0,-w,0)$. Its squared norm is $w^2>0$. This example separates the weak condition from the dominant one.
 \end{document}

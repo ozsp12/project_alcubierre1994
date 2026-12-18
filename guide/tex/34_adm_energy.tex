@@ -15,7 +15,14 @@ where $s^i$ is the outward unit normal to a large coordinate sphere. The repeate
 Use $G_{\rm N}=c=1$, $\Lambda=0$ and $\met$. The shift is $\beta=-v_s f(r_s)$ at a fixed time, with $r_s$ measured from the center. Assume the smooth localized profile of the original metric, with finite radius and positive inverse wall thickness.
 
 \calculation
-Restrict the interval to $\dd t=0$. The shift drops out and the induced metric is $\gamma_{ij}=\delta_{ij}$. In the Cartesian coordinates of \eqref{eq:adm} every derivative of this matrix vanishes. The shift and its spatial derivatives decay exponentially as $r_s$ tends to infinity, consistent with asymptotic flatness.
+Restrict the interval to $\dd t=0$. In the Cartesian coordinates of \eqref{eq:adm} the induced metric and the surface integrand are
+\be\label{eq:boundary}
+ [\gamma_{ij}]=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},
+ \qquad
+ [\partial_j\gamma_{ij}-\partial_i\gamma_{jj}]
+ =\begin{pmatrix}0\\0\\0\end{pmatrix}.
+\ee
+Every derivative in \eqref{eq:boundary} vanishes because the spatial entries are constant. The shift and its spatial derivatives decay exponentially as $r_s$ tends to infinity, consistent with asymptotic flatness.
 
 \results
 The integrand vanishes on every sphere, so $E_{\rm ADM}=0$. The volume integral of the Eulerian density on the same slice is instead

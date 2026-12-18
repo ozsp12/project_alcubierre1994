@@ -10,25 +10,33 @@ Eulerian observers move orthogonally to the spacelike slices $t=\mathrm{constant
 Use $\met$ with $c=1$ and $\beta=-v_s f(r_s)$, $v_s=\dot x_s$, $r_s^2=(x-x_s)^2+y^2+z^2$. Assume $f(0)=1$. A covector orthogonal to the slices is $-\dd t$ and its norm is already $-1$ because $g^{tt}=-1$.
 
 \calculation
-Raise the index of $n_\mu=-\partial_\mu t$. The inverse metric has $g^{xt}=\beta$, giving
+The one-forms $\theta^{\hat0}=\dd t$, $\theta^{\hat1}=\dd x+\beta\dd t$, $\theta^{\hat2}=\dd y$ and $\theta^{\hat3}=\dd z$ put the metric in orthonormal form. The rows of $C$ contain their coordinate components. The columns of its inverse $P$ are the dual vectors,
+\be\label{eq:coframe}
+ C=\begin{pmatrix}
+ 1&0&0&0\\ \beta&1&0&0\\0&0&1&0\\0&0&0&1
+ \end{pmatrix},\qquad
+ P=\begin{pmatrix}
+ 1&0&0&0\\ -\beta&1&0&0\\0&0&1&0\\0&0&0&1
+ \end{pmatrix}.
+\ee
+Read the first column of $P$ in \eqref{eq:coframe}. Lowering it with the metric gives
 \be\label{eq:normal}
- n^\mu=(1,-\beta,0,0),\qquad
+ (n^\mu)=(1,-\beta,0,0),\quad (n_\mu)=(-1,0,0,0),\quad
  n=\partial_t-\beta\partial_x .
 \ee
-Since $n_\mu$ is a gradient and the connection has no torsion, $\nabla_\nu n_\mu=\nabla_\mu n_\nu$. Metric compatibility then gives
+Because $n_\mu$ is a gradient and the connection has zero torsion, $\nabla_\nu n_\mu=\nabla_\mu n_\nu$. Metric compatibility gives
 \be\label{eq:free}
- a_\mu=n^\nu\nabla_\mu n_\nu
-       =\tfrac12\nabla_\mu(n^\nu n_\nu)=0 .
+ a_\mu=n^\nu\nabla_\mu n_\nu=\tfrac12\nabla_\mu(n^\nu n_\nu)=0,
+ \qquad(a^\mu)=(0,0,0,0).
 \ee
-This argument applies to the entire congruence, including points where the shift varies rapidly.
 
 \results
-At the center $\beta=-v_s$. The tangent $(1,v_s,0,0)$ coincides with \eqref{eq:normal}. Along the trajectory $x=x_s(t)$, $y=z=0$, the interval becomes
+At the center $\beta=-v_s$. The tangent $(1,v_s,0,0)$ coincides with \eqref{eq:normal}. On $x=x_s(t)$, $y=z=0$ the interval becomes
 \be\label{eq:clock}
  \dd s^2=-\dd t^2+(v_s-v_s)^2\dd t^2=-\dd t^2 .
 \ee
-The central clock records $\dd\tau=\dd t$. Its coordinate acceleration $\dot v_s$ can be nonzero while its proper acceleration vanishes by \eqref{eq:free}.
+By \eqref{eq:clock} the central clock records $\dd\tau=\dd t$. The coordinate acceleration $\dot v_s$ can be nonzero while the proper acceleration vanishes by \eqref{eq:free}.
 
 \verification
-For a spatially uniform shift $\beta=b(t)$, the normal has $\dd n^x/\dd t=-\dot b$ and the connection contributes $\Gamma^x{}_{tt}=\dot b$. They cancel. A clock kept at a fixed coordinate $x$ would generally follow a different worldline.
+Multiply $CP$ to obtain the identity. In particular $\theta^{\hat1}(n)=-\beta+\beta=0$. For a uniform shift $\beta=b(t)$ the normal has $\dd n^x/\dd t=-\dot b$ and $\Gamma^x{}_{tt}=\dot b$. Their cancellation checks the acceleration directly.
 \end{document}

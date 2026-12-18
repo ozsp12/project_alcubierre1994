@@ -21,15 +21,59 @@ Put the vectors in \eqref{eq:frame} in the columns of $P$. Both slots are covari
  G_{\hat0\hat i}&=G_{ti}-\beta G_{xi},\qquad
  G_{\hat i\hat j}=G_{ij}.\label{eq:mixed}
 \end{align}
-Equation \eqref{eq:mixed} explains the shared spatial block in the calculation record. The data fields \texttt{G\_dd} and \texttt{G\_frame} give the two representations of the same tensor.
+Equation \eqref{eq:nn} projects onto the normal twice. Equation \eqref{eq:mixed} explains the shared spatial block. The data fields \texttt{G\_dd} and \texttt{G\_frame} give the two representations of the same tensor.
+
+\matrixhead{What the trace term changes}
+Define $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$, with subscripts denoting partial derivatives. The Ricci tensor has $R_{\hat0\hat0}=Q-q/2$ and $R_{\hat1\hat1}=-Q-q/2$. Its scalar trace is $R=-2Q+q/2$. In the orthonormal frame the opposite metric signs give
+\begin{align}
+ G_{\hat0\hat0}&=Q-\tfrac12q+\tfrac12 R=-\tfrac14q,\label{eq:normal}\\
+ G_{\hat1\hat1}&=-Q-\tfrac12q-\tfrac12 R=-\tfrac34q.\label{eq:parallel}
+\end{align}
+In \eqref{eq:normal} and \eqref{eq:parallel} the longitudinal derivative $Q$ cancels. In the $yy$ and $zz$ entries it survives. Every off-diagonal component in this orthonormal frame is unchanged by trace reversal because the corresponding metric entry is zero. In the coordinate basis the $tx$ component does acquire a trace term since $g_{tx}=\beta$.
+
+\nexttopic{Einstein in two bases}{The first row changes when the coordinate time vector replaces the unit normal.}
 
 \results
-Write $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$, with subscripts denoting derivatives. Since $R_{\hat0\hat0}=Q-q/2$ and $R=-2Q+q/2$, the trace term cancels $Q$,
-\be\label{eq:density}
- G_{\hat0\hat0}=R_{\hat0\hat0}+\tfrac12 R=-\tfrac14 q=8\pi\rho .
+Use $q=\beta_y^2+\beta_z^2$, $Q=\partial_x(\beta_t-\beta\beta_x)$ and let $A=y,z$. To keep the gradient terms visible, set
+\be\label{eq:short}
+ L=\beta_{yy}+\beta_{zz},\quad
+ U_A=(\partial_t-\beta\partial_x)\beta_A-2\beta_x\beta_A,\quad
+ \delta=\beta_y^2-\beta_z^2.
 \ee
-The normal observer infers this density directly from the prescribed geometry.
+
+\matrixhead{Eulerian orthonormal frame}
+In order $n,\partial_x,\partial_y,\partial_z$, the quantities in \eqref{eq:short} give
+\begingroup\matrixspace
+\be\label{eq:einstein-frame}
+ [G_{\hat a\hat b}]=\frac14
+ \begin{pmatrix}
+ -q&-2L&2\beta_{xy}&2\beta_{xz}\\
+ -2L&-3q&-2U_y&-2U_z\\
+ 2\beta_{xy}&-2U_y&4Q+\delta&2\beta_y\beta_z\\
+ 2\beta_{xz}&-2U_z&2\beta_y\beta_z&4Q-\delta
+ \end{pmatrix}.
+\ee
+\endgroup
+The normal observer infers $8\pi\rho=G_{\hat0\hat0}=-q/4$. Call the lower right $3\times3$ block of \eqref{eq:einstein-frame}, including the factor $1/4$, $\mathsf S$. This block is common to both bases.
+
+\matrixhead{Coordinate basis}
+Insert $\partial_t=n+\beta\partial_x$ in the first row and column. In order $t,x,y,z$ the coordinate matrix is
+\be\label{eq:einstein-coord}
+ [G_{\mu\nu}]=\begin{pmatrix}G_{tt}&\mathbf p^{\mathsf T}\\ \mathbf p&\mathsf S\end{pmatrix},
+ \qquad
+ \mathbf p=\frac14\begin{pmatrix}
+ -2L-3\beta q\\
+ 2\beta_{xy}-2\beta U_y\\
+ 2\beta_{xz}-2\beta U_z
+ \end{pmatrix}.
+\ee
+The remaining corner follows by bilinearity,
+\be\label{eq:tt}
+ G_{tt}=G_{\hat0\hat0}+2\beta G_{\hat0\hat1}+\beta^2G_{\hat1\hat1}
+ =-\frac{1+3\beta^2}{4}\,q-\beta L .
+\ee
+For example, the second entry of $\mathbf p$ in \eqref{eq:einstein-coord} gives $G_{ty}$. Subtracting $\beta G_{xy}$ recovers $G_{\hat0\hat2}=\beta_{xy}/2$ as in \eqref{eq:mixed}.
 
 \verification
-Try the local field $\beta=ay$ with constant $a$. Here $G_{\hat0\hat1}=0$ and $G_{xx}=-3a^2/4$. Using $\partial_t=n+\beta\partial_x$ in \eqref{eq:nn} gives $G_{tt}=-a^2(1+3\beta^2)/4$, whereas \eqref{eq:density} gives $G(n,n)=-a^2/4$. The two agree at $y=0$.
+Take $\beta=ay$ with constant $a$. Then $L=Q=0$ and $q=a^2$. Equation \eqref{eq:tt} gives $G_{tt}=-(1+3\beta^2)a^2/4$, while $G(n,n)=-a^2/4$. The two agree at $y=0$. The signed trace of \eqref{eq:einstein-frame} gives $2Q-q/2=-R$ for any smooth shift.
 \end{document}

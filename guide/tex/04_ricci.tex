@@ -17,15 +17,62 @@ Tracing a covariant curvature tensor requires the inverse metric. In this frame 
 \ee
 For $a=b=0$ the first term vanishes by antisymmetry. The three remaining terms are $Q+q/4$, $-3\beta_y^2/4$ and $-3\beta_z^2/4$. For $a=b=1$ the temporal contribution has a minus sign and the spatial terms sum to $-q/4$.
 
-\results
-Equation \eqref{eq:trace} therefore gives
-\be\label{eq:normal}
- R_{\hat0\hat0}=Q-\tfrac12q,\qquad
- R_{\hat1\hat1}=-Q-\tfrac12 q,\qquad
- R_{\hat A\hat C}=\tfrac12\beta_A\beta_C ,
+\matrixhead{Two different kinds of off-diagonal entry}
+To see what the trace keeps, write $L=\beta_{yy}+\beta_{zz}$ and
+\be\label{eq:ua}
+ U_A=(\partial_t-\beta\partial_x)\beta_A-2\beta_x\beta_A,\qquad A=y,z .
 \ee
-where $A,C$ denote transverse directions. A coordinate calculation instead returns $R_{tt}$, $R_{tx}$ and $R_{xx}$. To recover the first expression in \eqref{eq:normal}, insert the normal in both slots.
+For the $01$ entry only the two transverse indices survive in \eqref{eq:trace}. For $12$ the temporal term carries a minus sign. Antisymmetry removes the repeated indices,
+\begin{align}
+ R_{\hat0\hat1}
+ &=R_{\hat2\hat0\hat2\hat1}+R_{\hat3\hat0\hat3\hat1}
+   =-\tfrac12\beta_{yy}-\tfrac12\beta_{zz}=-\tfrac12 L,\label{eq:01}\\
+ R_{\hat1\hat2}
+ &=-R_{\hat0\hat1\hat0\hat2}+R_{\hat3\hat1\hat3\hat2}
+   =-\tfrac12 U_y+0 .\label{eq:12}
+\end{align}
+The Laplacian in \eqref{eq:01} samples changes across the direction of motion. The derivative in \eqref{eq:ua} also measures how a transverse slope changes along a normal worldline. This is why \eqref{eq:12} can contain a mixed time derivative.
+
+\matrixhead{An example with zero transverse slope at one point}
+At $y=z=0$ the field $\beta=b(y^2+z^2)$ has $q=0$ and $L=4b$. Consequently $R_{\hat0\hat0}=0$ there but $R_{\hat0\hat1}=-2b$. Setting the whole shift to zero before differentiating would erase this information.
+
+\nexttopic{Ricci in two bases}{One spatial block suffices because the three spatial basis vectors coincide.}
+\results
+Use $q=\beta_y^2+\beta_z^2$, $Q=\partial_x(\beta_t-\beta\beta_x)$, $L=\beta_{yy}+\beta_{zz}$ and $U_A$ from \eqref{eq:ua}. Each subscript on $\beta$ denotes a partial derivative.
+
+\matrixhead{Eulerian orthonormal frame}
+With rows and columns ordered as $n,\partial_x,\partial_y,\partial_z$, all sixteen contractions of \eqref{eq:trace} give
+\begingroup\matrixspace
+\be\label{eq:ricci-frame}
+ [R_{\hat a\hat b}]=\frac12
+ \begin{pmatrix}
+ 2Q-q&-L&\beta_{xy}&\beta_{xz}\\
+ -L&-2Q-q&-U_y&-U_z\\
+ \beta_{xy}&-U_y&\beta_y^2&\beta_y\beta_z\\
+ \beta_{xz}&-U_z&\beta_y\beta_z&\beta_z^2
+ \end{pmatrix}.
+\ee
+\endgroup
+Denote the lower right $3\times3$ block of \eqref{eq:ricci-frame}, including the factor $1/2$, by $\mathsf S$. Its transverse $2\times2$ block is half the outer product of the transverse gradient with itself.
+
+\matrixhead{Coordinate basis}
+Replace $n$ by $\partial_t=n+\beta\partial_x$ in each temporal slot. In order $t,x,y,z$ this yields the complete matrix
+\be\label{eq:ricci-coord}
+ [R_{\mu\nu}]=
+ \begin{pmatrix}a&\mathbf r^{\mathsf T}\\ \mathbf r&\mathsf S\end{pmatrix},
+ \qquad
+ \mathbf r=\frac12\begin{pmatrix}
+ -L-\beta(2Q+q)\\
+ \beta_{xy}-\beta U_y\\
+ \beta_{xz}-\beta U_z
+ \end{pmatrix}.
+\ee
+The scalar $a=R_{tt}$ uses the replacement twice, once for each slot,
+\be\label{eq:ricci-tt}
+ a=(1-\beta^2)Q-\tfrac12(1+\beta^2)q-\beta L .
+\ee
+For instance, $R_{ty}$ is the second entry of $\mathbf r$ in \eqref{eq:ricci-coord}. Its correction $-\beta U_y/2$ is exactly $\beta R_{xy}$. Spatial entries require no correction.
 
 \verification
-For $\beta=ay$, the three tidal entries are $a^2/4,-3a^2/4,0$. Their sum is $-a^2/2$, consistent with $Q=0$ and $q=a^2$. The trace loses the information about which direction stretches or compresses.
+For $\beta=ky$ with constant $k$, the three tidal entries are $k^2/4,-3k^2/4,0$. Their sum gives $R(n,n)=-k^2/2$. Substituting \eqref{eq:ricci-tt} in $R_{tt}-2\beta R_{tx}+\beta^2R_{xx}$ returns this same value.
 \end{document}

@@ -11,7 +11,7 @@ Set $G_{\rm N}=c=1$, use signature $(-,+,+,+)$ and order the coordinates as $(t,
 \be\label{eq:metric}
  \met,\qquad \beta=-v_s(t)f(r_s).
 \ee
-Here $v_s=\dot x_s$ and $r_s^2=(x-x_s)^2+y^2+z^2$. Keep $\beta$ arbitrary during the calculation. The radial form is needed only to describe the bubble.
+Here $v_s=\dot x_s$ and $r_s^2=(x-x_s)^2+y^2+z^2$. Keep $\beta$ arbitrary during the calculation.
 
 \calculation
 The square in \eqref{eq:metric} contributes $\beta^2\dd t^2+2\beta\,\dd t\,\dd x+\dd x^2$. Read off the time and longitudinal block $M$. The remaining block is the two-dimensional identity,
@@ -22,14 +22,24 @@ The square in \eqref{eq:metric} contributes $\beta^2\dd t^2+2\beta\,\dd t\,\dd x
 Exchange the diagonal entries, reverse the off-diagonal signs and divide by the determinant. This last division restores the sign of the mixed entries.
 
 \results
-The inverse and the four-dimensional determinant follow directly from \eqref{eq:block},
+Restore the two transverse directions in \eqref{eq:block}. Reading rows and columns in the order $t,x,y,z$ gives the covariant metric on the left and its inverse on the right,
 \be\label{eq:inverse}
- (g^{\mu\nu})=
- \begin{pmatrix}-1&\beta&0&0\\ \beta&1-\beta^2&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},
- \qquad \det g=-1 .
+ [g_{\mu\nu}]=
+ \begin{pmatrix}\beta^2-1&\beta&0&0\\ \beta&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},
+ \qquad
+ [g^{\mu\nu}]=
+ \begin{pmatrix}-1&\beta&0&0\\ \beta&1-\beta^2&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
 \ee
-At $|\beta|=1$ the vector $\partial_t$ is null. The covector $\dd t$ still has squared norm $g^{tt}=-1$. Thus constant-time slices remain spacelike there.
+Since $\det g=-1$, the inverse exists even at $|\beta|=1$. There $\partial_t$ is null, while the covector $\dd t$ has squared norm $g^{tt}=-1$. The constant-time slices remain spacelike.
+
+The shift is spatial. Raising $n_\mu=-\partial_\mu t$ with \eqref{eq:inverse} gives the unit normal,
+\be\label{eq:shift}
+ (\beta^i)=(\beta,0,0),\qquad
+ (n_\mu)=(-1,0,0,0),\qquad
+ (n^\mu)=(1,-\beta,0,0).
+\ee
+Thus the longitudinal coordinate velocity of the normal observer in \eqref{eq:shift} is $-\beta$.
 
 \verification
-Multiply the first row of \eqref{eq:inverse} by the first two columns of $g$. The products are $-(\beta^2-1)+\beta^2=1$ and $-\beta+\beta=0$. A sign error in either mixed entry spoils this check. Setting $\beta=0$ recovers the Minkowski metric.
+Multiply the first row of the inverse by the first two columns of the metric in \eqref{eq:inverse}. The products are $-(\beta^2-1)+\beta^2=1$ and $-\beta+\beta=0$. Contracting the normal with its dual in \eqref{eq:shift} gives $n_\mu n^\mu=-1$.
 \end{document}

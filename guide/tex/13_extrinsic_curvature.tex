@@ -14,7 +14,13 @@ Write $K_{ij}=-\tfrac12(\mathcal L_n\gamma)_{ij}$ on tangent vectors. The coordi
 \be\label{eq:sym}
  2K_{ij}=(\Lieb\gamma)_{ij}=\partial_i\beta_j+\partial_j\beta_i .
 \ee
-The covariant spatial shift has components $(\beta,0,0)$. Only the first row and column of the symmetric gradient can contribute.
+For the shift $(\beta,0,0)$, form the matrix with the vector index on the rows and the differentiation index on the columns,
+\be\label{eq:gradient}
+ J=[\partial_j\beta^i]=
+ \begin{pmatrix}\partial_x\beta&\partial_y\beta&\partial_z\beta\\0&0&0\\0&0&0\end{pmatrix},
+ \qquad [K_{ij}]=\tfrac12(J+J^{\mathsf T}).
+\ee
+In \eqref{eq:gradient} symmetrization halves the transverse entries and leaves the $xx$ entry unchanged.
 
 \results
 Using \eqref{eq:sym} in spatial order $x,y,z$ gives
@@ -24,7 +30,7 @@ Using \eqref{eq:sym} in spatial order $x,y,z$ gives
  \tfrac12\partial_y\beta&0&0\\ \tfrac12\partial_z\beta&0&0
  \end{pmatrix},\qquad K=\partial_x\beta .
 \ee
-A transverse gradient changes the normal even where the trace vanishes. A trace alone therefore misses some of the deformation.
+Counting both copies of each off-diagonal entry gives $K_{ij}K^{ij}=(\partial_x\beta)^2+[(\partial_y\beta)^2+(\partial_z\beta)^2]/2$. A transverse gradient can bend a slice where $K=0$.
 
 \verification
 The spatial Gauss equation on a flat slice gives $R_{xyxy}=K_{xx}K_{yy}-K_{xy}K_{yx}$. Equation \eqref{eq:matrix} predicts $-(\partial_y\beta)^2/4$. This matches the spacetime calculation from the connection. Reversing the overall sign of $K_{ij}$ would leave this quadratic test unchanged, so its sign must also be checked against the normal.

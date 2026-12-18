@@ -16,18 +16,53 @@ For spatial Cartesian indices the two argument corrections are explicit,
 \ee
 Use $K_{xx}=\beta_x$, $K_{xA}=\beta_A/2$ and $K_{AC}=0$ with $A,C=y,z$. Even the last zero block has a nontrivial derivative under \eqref{eq:lie}. Its two corrections each give $-\beta_A\beta_C/2$.
 
-\results
-Evaluation of all three types of entries yields
-\begin{align}
- \mathcal D K_{xx}&=D\beta_x-2\beta_x^2,\label{eq:long}\\
- \mathcal D K_{xA}&=\tfrac12D\beta_A-\tfrac32\beta_x\beta_A,\qquad
- \mathcal D K_{AC}=-\beta_A\beta_C .\label{eq:trans}
-\end{align}
-The same evolution follows from the spatial projection of the Ricci equations for unit lapse and zero intrinsic spatial curvature,
-\be\label{eq:ric}
- \mathcal D K_{ij}=K K_{ij}-2K_{ik}K^k{}_j-R_{ij},\qquad K=\gamma^{ij}K_{ij}.
+\matrixhead{Separate the time derivative from the transport}
+The normal derivative in \eqref{eq:lie} involves two symmetric matrices. First differentiate at fixed spatial coordinates. In order $x,y,z$ this gives
+\be\label{eq:partial}
+ [\partial_t K_{ij}]=\frac12
+ \begin{pmatrix}
+ 2\beta_{tx}&\beta_{ty}&\beta_{tz}\\
+ \beta_{ty}&0&0\\ \beta_{tz}&0&0
+ \end{pmatrix}.
 \ee
+Next transport the tensor along $\bx$. For $A=y,z$ put $M_A=\beta\beta_{xA}+3\beta_x\beta_A$. The full Lie derivative is
+\be\label{eq:transport}
+ [(\Lieb K)_{ij}]=\frac12
+ \begin{pmatrix}
+ 2\beta\beta_{xx}+4\beta_x^2&M_y&M_z\\
+ M_y&2\beta_y^2&2\beta_y\beta_z\\
+ M_z&2\beta_y\beta_z&2\beta_z^2
+ \end{pmatrix}.
+\ee
+For instance, the $xy$ term in \eqref{eq:transport} receives $\beta\beta_{xy}/2$ from advection, $\beta_x\beta_y/2$ from the first slot and $\beta_x\beta_y$ from the second. Their sum is $M_y/2$. Equation \eqref{eq:partial} contains none of these corrections.
+
+\nexttopic{The complete evolution matrix}{Subtract the two matrices before interpreting the rate of change.}
+\results
+For $A=y,z$ put $N_A=D\beta_A-3\beta_x\beta_A=\beta_{tA}-M_A$. Subtract \eqref{eq:transport} from \eqref{eq:partial}. The derivative $D=\partial_t-\beta\partial_x$ here acts on scalar components in the chosen chart.
+\begingroup\matrixspace
+\be\label{eq:evolution}
+ [\mathcal D K_{ij}]=\frac12
+ \begin{pmatrix}
+ 2D\beta_x-4\beta_x^2&N_y&N_z\\
+ N_y&-2\beta_y^2&-2\beta_y\beta_z\\
+ N_z&-2\beta_y\beta_z&-2\beta_z^2
+ \end{pmatrix}.
+\ee
+\endgroup
+The $yz$ entry of \eqref{eq:evolution} can be nonzero while $\partial_tK_{yz}=0$ everywhere. Changing the two vectors supplied to $K$ affects the measured change of the tensor.
+
+\matrixhead{A second derivation from curvature}
+For a unit lapse and a flat spatial metric the spatial projection of the Ricci equations gives
+\be\label{eq:ric}
+ \mathcal D K_{ij}=K K_{ij}-2K_{ik}K^k{}_j-R_{ij},\qquad K=\gamma^{ij}K_{ij}=\beta_x .
+\ee
+Test \eqref{eq:ric} on the longitudinal entry. Set $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(D\beta)=D\beta_x-\beta_x^2$. The Ricci component is $R_{xx}=-Q-q/2$. Since $K_{xk}K^k{}_x=\beta_x^2+q/4$, we obtain
+\be\label{eq:long}
+ \mathcal D K_{xx}=\beta_x^2-2(\beta_x^2+q/4)+Q+q/2
+                  =D\beta_x-2\beta_x^2 .
+\ee
+The transverse terms cancel from \eqref{eq:long}, matching the top left entry of \eqref{eq:evolution}. For the transverse block $K_{AC}=0$, $K_{Ak}K^k{}_C=\beta_A\beta_C/4$ and $R_{AC}=\beta_A\beta_C/2$, giving $-\beta_A\beta_C$ as required.
 
 \verification
-For the $yy$ entry, $K K_{yy}=0$, $2K_{yk}K^k{}_y=\beta_y^2/2$ and $R_{yy}=\beta_y^2/2$. The sum in \eqref{eq:ric} is $-\beta_y^2$, agreeing with \eqref{eq:trans}. The independent trace reversal $R_{ij}=G_{ij}-\gamma_{ij}G^\mu{}_\mu/2$ checks the spatial curvature term.
+For the stationary test field $\beta=ay$ with constant $a$, the only nonzero entry of \eqref{eq:evolution} is $\mathcal D K_{yy}=-a^2$. Substitution into \eqref{eq:ric} gives $-2(a/2)^2-a^2/2=-a^2$. Dropping the transport of either argument would change this value.
 \end{document}

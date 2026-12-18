@@ -10,20 +10,59 @@ The null energy condition requires $G(k,k)\ge0$ for every null vector $k$ when $
 Use $\met$ and $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$ in order $x,y,z$. Write $q=\beta_y^2+\beta_z^2$, $L=\beta_{yy}+\beta_{zz}$ and $w=\partial_x(\beta_t-\beta\beta_x)$. Subscripts denote derivatives.
 
 \calculation
-For $k_\pm=\eh0\pm\eh1$ use the entries $G_{\hat0\hat0}=-q/4$, $G_{\hat1\hat1}=-3q/4$ and $G_{\hat0\hat1}=-L/2$. Bilinearity gives
+For $k_\pm=\eh0\pm\eh1$ use $G_{\hat0\hat0}=-q/4$, $G_{\hat1\hat1}=-3q/4$ and $G_{\hat0\hat1}=-L/2$. Bilinearity gives
 \be\label{eq:null}
  G(k_\pm,k_\pm)=-q\mp L,\qquad
  \frac{G(k_+,k_+)+G(k_-,k_-)}{2}=-q .
 \ee
-A negative mean forces at least one negative contraction. When $q=0$, both axial values must vanish for the condition to hold, so $L=0$. To test nearby directions put
-\be\label{eq:cap}
- k_\pm(l,m)=(1,\pm\sqrt{1-l^2-m^2},l,m).
+A negative mean forces at least one negative contraction. When $q=0$, both axial values in \eqref{eq:null} must vanish for the condition to hold, so $L=0$. The two axial tests leave the other directions undecided.
+
+\matrixhead{Which entries can survive at a single point?}
+Set $\beta_y=\beta_z=0$ only after differentiation. Put $D=\partial_t-\beta\partial_x$. The full frame matrix at such a point is
+\be\label{eq:exception}
+ [G_{\hat a\hat b}]_{q=0}=
+ \begin{pmatrix}
+ 0&a&p&r\\ a&0&u&v\\ p&u&w&0\\r&v&0&w
+ \end{pmatrix},
+ \quad
+ \begin{aligned}
+ a&=-L/2,\qquad w=\partial_x(D\beta),\\
+ (p,r)&=(\beta_{xy},\beta_{xz})/2,\\
+ (u,v)&=-(D\beta_y,D\beta_z)/2 .
+ \end{aligned}
 \ee
-A differentiable nonnegative function vanishing at a pole has zero first derivatives there. Differentiating $G(k_\pm,k_\pm)$ in $l,m$ at the origin of \eqref{eq:cap} gives $2(G_{\hat0\hat A}\pm G_{\hat1\hat A})=0$ for $A=2,3$.
+Only $a$ is constrained by the two axial values. For example, the field $\beta=bxy$ at the origin gives $p=b/2$ with all other entries in \eqref{eq:exception} zero. Both axial contractions vanish. The transverse null vectors $(1,0,\pm1,0)$ instead give $\pm b$, so one direction violates the condition whenever $b\ne0$.
+
+\nexttopic{Testing nearby null directions}{A nonnegative contraction that vanishes at a pole must have zero first derivatives there.}
+\matrixhead{Move away from either pole}
+Use the components of \eqref{eq:exception} and describe a small angular neighborhood by the pair $(l,m)$. Put $s=\sqrt{1-l^2-m^2}$ and take
+\be\label{eq:cap}
+ k_\pm(l,m)=(1,\pm s,l,m),\qquad l^2+m^2<1 .
+\ee
+These vectors are null because $s^2+l^2+m^2=1$. Multiplying the matrix in \eqref{eq:exception} by \eqref{eq:cap} twice gives
+\be\label{eq:quadratic}
+ F_\pm=G(k_\pm,k_\pm)
+ =\pm2as+2pl+2rm\pm2s(ul+vm)+w(l^2+m^2).
+\ee
+At $l=m=0$ both derivatives of $s$ vanish. The value and slopes of \eqref{eq:quadratic} at the two poles therefore form the array
+\be\label{eq:poles}
+ \begin{pmatrix}
+ F_+&\partial_l F_+&\partial_m F_+\\
+ F_-&\partial_l F_-&\partial_m F_-
+ \end{pmatrix}_{(0,0)}
+ =2\begin{pmatrix}
+ a&p+u&r+v\\-a&p-u&r-v
+ \end{pmatrix}.
+\ee
 
 \results
-Both signs force each mixed entry to vanish separately. For $q=0$ the transverse block is already $w$ times the identity, leaving $G(k,k)=w(l^2+m^2)$. Thus the condition holds precisely for the reduced frame matrix $\diag(0,0,w,w)$ with $w\ge0$.
+Since both pole values must be zero, both are minima if the condition holds. Setting the two rows of \eqref{eq:poles} to zero and adding and subtracting the equations gives $a=p=r=u=v=0$. For any null direction the reduced contraction is then
+\be\label{eq:reduction}
+ [G_{\hat a\hat b}]=\diag(0,0,w,w),\qquad
+ G(k,k)=w[(k^{\hat2})^2+(k^{\hat3})^2].
+\ee
+Thus the condition holds precisely for the form in \eqref{eq:reduction} with $w\ge0$. The contraction proves sufficiency for all directions, including the equator outside the two open charts.
 
 \verification
-With $\beta=ay$ one has $L=0$ and $q=a^2$. Both axial contractions in \eqref{eq:null} equal $-a^2$. For the reduced matrix, testing the transverse direction $(1,0,1,0)$ gives $w$ and checks the remaining sign bound.
+The transverse vector $(1,0,1,0)$ tests the sign of $w$ directly. For a different field $\beta=ky$ with constant $k\ne0$, the generic case applies. Both axial contractions in \eqref{eq:null} equal $-k^2$.
 \end{document}

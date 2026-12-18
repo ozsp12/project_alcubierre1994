@@ -2,7 +2,13 @@
 
 These [34 study notes](../) accompany [Alcubierre’s 1994 letter](../../README.md#reference). Each begins with a question. **Definition** identifies the object of interest. **Convention** fixes the signs, basis and assumptions. **Calculation** develops the argument, **Results** interprets it and **Verification** provides a check that can be worked by hand.
 
-The [Einstein tensor](../05_einstein.pdf) illustrates the division of work. The guide derives the change of basis and works through a transverse shift. The [Python report](../../assets/pdf/05_einstein.pdf) gives the components and measured residuals. In the [complete component data](../../assets/data/einstein.csv), `G_dd` denotes the coordinate basis and `G_frame` the Eulerian orthonormal frame. The spatial block is common to both. Energy and momentum densities follow directly from projections of the prescribed geometry.
+## Reading tensor components
+
+The [metric](../01_metric.pdf) fixes the sign of the shift. In the [connection matrices](../02_christoffel.pdf) the upper index selects the matrix and the lower indices select its row and column. For [Riemann](../03_riemann.pdf) and [Weyl](../07_weyl.pdf), each axis instead carries an antisymmetric index pair. Reversing one pair changes the sign, reversing both preserves it, and repeating either index within a pair gives zero. The Riemann note also shows how to raise the first index.
+
+The [Ricci](../04_ricci.pdf) and [Einstein](../05_einstein.pdf) notes give both bases. In [einstein.csv](../../assets/data/einstein.csv), `G_dd` denotes coordinate components and `G_frame` the Eulerian orthonormal components. The common spatial block is written once. The [coframe](../12_eulerian.pdf) relates these descriptions. Compare the [tidal matrix](../30_tidal_forces.pdf) with the upper left block of the Eulerian Riemann array, remembering the factor of four in that array.
+
+For the spatial tensors, follow the normal gradient through [extrinsic curvature](../13_extrinsic_curvature.pdf), [shear](../15_shear.pdf) and [vorticity](../16_vorticity.pdf). The [momentum constraint](../19_momentum.pdf) and [evolution equation](../20_evolution.pdf) give two applications. Each PDF contains the formulas used in its derivation. The linked calculation record supplies the symbolic and numerical checks.
 
 ## Revising a section
 

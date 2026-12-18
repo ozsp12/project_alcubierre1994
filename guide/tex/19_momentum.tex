@@ -25,10 +25,17 @@ For $i=x$ the derivative of the trace cancels the derivative of $K_{xx}$. For a 
 \results
 Using equality of mixed derivatives in \eqref{eq:a} gives the spatial components in order $x,y,z$,
 \be\label{eq:momenta}
- (j_x,j_y,j_z)=\frac1{16\pi}
-     (\beta_{yy}+\beta_{zz},-\beta_{xy},-\beta_{xz}).
+ [j_i]=\frac1{16\pi}
+ \begin{pmatrix}
+  \beta_{yy}+\beta_{zz}\\-\beta_{xy}\\-\beta_{xz}
+ \end{pmatrix},
+ \qquad
+ [G_{\hat0\hat i}]=\frac12
+ \begin{pmatrix}
+  -\beta_{yy}-\beta_{zz}\\\beta_{xy}\\\beta_{xz}
+ \end{pmatrix}.
 \ee
-Equations \eqref{eq:x} and \eqref{eq:a} involve second derivatives. The normal density, in comparison, depends on squares of first transverse derivatives.
+The second column in \eqref{eq:momenta} lists the three mixed projections $G(n,\partial_i)$. Multiplying the first column by $-8\pi$ reproduces them. Equations \eqref{eq:x} and \eqref{eq:a} involve second derivatives. The normal density, in comparison, depends on squares of first transverse derivatives.
 
 \verification
 Choose $\beta=b(y^2+z^2)$ with $b$ constant. On the axis $y=z=0$, $\beta_y=\beta_z=0$, yet $j_x=b/(4\pi)$ by \eqref{eq:momenta}. In frame components $G_{\hat0\hat1}=-2b$, giving the same value in \eqref{eq:codazzi}. This local example distinguishes a pointwise zero from transverse independence on a neighborhood.

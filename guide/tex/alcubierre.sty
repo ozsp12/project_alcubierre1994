@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{alcubierre}[2026/12/15 Independent reading notes]
+\ProvidesPackage{alcubierre}[2026/12/18 Independent reading notes]
 \RequirePackage[a4paper,left=25mm,right=25mm,top=28mm,bottom=28mm,headheight=23pt,headsep=17pt,footskip=27pt]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{amsmath,amssymb,mathpazo,graphicx,xcolor,fancyhdr}
@@ -59,3 +59,16 @@
 \newcommand{\diagram}[3]{\par\begingroup\centering
   \includegraphics[width=#1\linewidth]{../../assets/figures/#2.png}\par
   {\footnotesize\sffamily\color{slate}#3\par}\endgroup}
+
+% Additional pages keep the note number and the same equation sequence.
+\newcommand{\nexttopic}[2]{%
+  \newpage\noindent{\fontsize{18}{22}\selectfont\bfseries
+    \textcolor{teal}{\numlabel}\hspace{.55em}#1\par}%
+  {\itshape\color{slate}#2\par}\vspace{1pt}}
+\newcommand{\matrixhead}[1]{\parthead{#1}}
+\newcommand{\matrixspace}{\renewcommand{\arraystretch}{1.22}\setlength{\arraycolsep}{5pt}}
+\newcommand{\pairlabel}[1]{{\scriptstyle\color{teal}#1}}
+\newcommand{\hattedpairs}{%
+ &\pairlabel{01}&\pairlabel{02}&\pairlabel{03}&\pairlabel{12}&\pairlabel{13}&\pairlabel{23}\\\hline}
+\newcommand{\coordpairs}{%
+ &\pairlabel{tx}&\pairlabel{ty}&\pairlabel{tz}&\pairlabel{xy}&\pairlabel{xz}&\pairlabel{yz}\\\hline}
