@@ -3,51 +3,98 @@
 \begin{document}
 \lesson{03}{Curvature}{The Riemann tensor}{How can one detect spacetime curvature using only spatial directions?}
 
-\definition
-Parallel transport around a small loop compares the two orders of covariant differentiation. In a coordinate basis we define $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Expanding the commutator yields
+Parallel transport around a small loop compares the two orders of covariant differentiation. In a coordinate basis we fix the sign of the curvature by
+\be\label{eq:comm}
+ [\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b.
+\ee
+Expanding the commutator in \eqref{eq:comm} yields
 \be\label{eq:riemann}
  R^a{}_{bcd}=\partial_c\Gamma^a{}_{db}-\partial_d\Gamma^a{}_{cb}
  +\Gamma^a{}_{ce}\Gamma^e{}_{db}-\Gamma^a{}_{de}\Gamma^e{}_{cb}.
 \ee
-
-\convention
-Use $\met$ with $c=1$ and lower the first index with the full metric. The Eulerian basis is $\eh0=\partial_t-\beta\partial_x$ and $(\eh1,\eh2,\eh3)=(\partial_x,\partial_y,\partial_z)$. The spatial vectors agree in both bases.
-
-\calculation
-For four spatial slots, the second derivatives of $g_{ij}=\delta_{ij}$ vanish. Lowering the index in \eqref{eq:riemann} and applying the product rule leaves
+We lower the first index with the full spacetime metric. In units $c=1$ the line element and the associated Eulerian frame are
+\be\label{eq:geometry}
+ \met,\qquad n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
+The spatial basis vectors are common to both descriptions. For four spatial indices the second derivatives of the constant spatial metric vanish. Lowering the index in \eqref{eq:riemann} and applying the product rule leaves
 \be\label{eq:lower}
  R_{xyxy}=g(\Gamma_{xy},\Gamma_{xy})-g(\Gamma_{xx},\Gamma_{yy}),
  \qquad \Gamma_{ij}=\Gamma^\mu{}_{ij}\partial_\mu .
 \ee
-The connection gives $\Gamma_{yy}=0$ and $\Gamma_{xy}=-(\beta_y/2)\eh0$. The minus sign in the squared norm comes from the timelike normal.
+The derivative along $y$ of its own basis vector vanishes. The mixed derivative points along the timelike normal, with coefficient $-\beta_y/2$. Its squared norm therefore carries a minus sign.
 
 Evaluating \eqref{eq:lower} and repeating the calculation for the two transverse directions $A,C\in\{y,z\}$ gives
 \be\label{eq:gauss}
  R_{xyxy}=-\tfrac14\beta_y^2,\qquad R_{xA xC}=-\tfrac14\beta_A\beta_C .
 \ee
-The spatial slices are intrinsically flat. The spacetime connection also measures the variation of the normal, which is why the purely spatial slots in \eqref{eq:gauss} can carry curvature.
+Although the spatial metric is Euclidean, the normal varies across the slice. The products in \eqref{eq:gauss} measure this variation and explain how a purely spatial plane can detect spacetime curvature.
 
-\matrixhead{From four indices to a row and a column}
 For the covariant curvature tensor the Levi-Civita connection implies
 \be\label{eq:pairs}
  R_{abcd}=-R_{bacd}=-R_{abdc}=R_{cdab}.
 \ee
-By \eqref{eq:pairs} a repeated index within either pair gives zero. Reverse each unsorted pair, keeping one minus sign per reversal. Of the sixteen ordered choices for a pair, six remain after these operations. They label both axes of a symmetric matrix. Its $21$ upper-triangle entries obey one further relation, the first Bianchi identity, leaving at most $20$ independent components in four dimensions.
+By \eqref{eq:pairs} a repeated index within either pair gives zero. Each reversal needed to put a pair in ascending order contributes one minus sign. Of the sixteen ordered choices for a pair, six remain after these operations. They label both axes of a symmetric matrix. Its $21$ upper-triangle entries obey one further relation, the first Bianchi identity, leaving at most $20$ independent components in four dimensions.
 
 For example, $R_{yxxz}=-R_{xyxz}$ uses row $xy$ and column $xz$ with a minus sign. Equation \eqref{eq:gauss} gives $R_{yxxz}=\beta_y\beta_z/4$. This same rule recovers the signs of all 256 entries from either covariant matrix below.
 
-\nexttopic{Curvature in the Eulerian frame}{A pair such as $02$ stands for the plane spanned by the normal and the $y$ direction.}
-\results
-Let $0,1,2,3$ on this page stand for the orthonormal vectors $n,\partial_x,\partial_y,\partial_z$ respectively. Subscripts on $\beta$ denote coordinate derivatives. Define
+\parthead{Direct evaluation in the chart}
+A comma will denote partial differentiation. When we lower the first index in \eqref{eq:riemann}, the product rule separates second derivatives of the metric from products of connection coefficients. We denote these two contributions by $M$ and $B$, respectively, so that
+\be\label{eq:decomp}
+ R_{abcd}=M_{abcd}+B_{abcd}.
+\ee
+The two contributions are
+\begin{align}
+ M_{abcd}&=\tfrac12(g_{ad,bc}+g_{bc,ad}-g_{ac,bd}-g_{bd,ac}),\label{eq:metricpart}\\
+ B_{abcd}&=g_{\mu\nu}\big(\Gamma^\mu{}_{ad}\Gamma^\nu{}_{bc}
+                    -\Gamma^\mu{}_{ac}\Gamma^\nu{}_{bd}\big).\label{eq:productpart}
+\end{align}
+Only $g_{tt}=\beta^2-1$ and $g_{tx}=g_{xt}=\beta$ vary. In \eqref{eq:productpart} the two mixed metric terms must both be kept. The connection vectors for transverse $A,B$ are
+\be\label{eq:gamvectors}
+ \Gamma_{tA}=\tfrac12\beta_A(-\beta,1+\beta^2,0,0),\quad
+ \Gamma_{xA}=\tfrac12\beta_A(-1,\beta,0,0),\quad \Gamma_{AB}=0 .
+\ee
+For the component with alternating time and transverse indices, only the second transverse derivative of the time coefficient survives in \eqref{eq:metricpart}. To compute the products in \eqref{eq:productpart} we use the scalar product
+\be\label{eq:inner}
+ g(v,w)=-v^tw^t+(v^x+\beta v^t)(w^x+\beta w^t)+v^yw^y+v^zw^z.
+\ee
+The connection vectors in \eqref{eq:gamvectors} then give
+\begin{align}
+ M_{tAtB}&=-\beta_A\beta_B-\beta\beta_{AB},&
+ B_{tAtB}&=(1-\beta^2)\beta_A\beta_B/4,\label{eq:partsAB}\\
+ R_{tAtB}&=-\tfrac14(3+\beta^2)\beta_A\beta_B-\beta\beta_{AB} .&&\label{eq:directAB}
+\end{align}
+The second derivative in \eqref{eq:directAB} comes entirely from the metric term. The product in \eqref{eq:partsAB} changes the coefficient of the two first derivatives.
+
+The remaining products contain two recurring combinations. One measures the squared transverse slope and the other involves the change in the longitudinal gradient,
+\be\label{eq:gradients}
+ q=\beta_y^2+\beta_z^2,\qquad Q=\beta_{tx}-\beta\beta_{xx}-\beta_x^2.
+\ee
+Separating the two contributions for each pair of planes gives
+\begingroup\matrixspace
+\be\label{eq:parttable}
+ \begin{array}{c|cc}
+ ab,cd&M_{abcd}&B_{abcd}\\\hline
+ tx,tx&Q&q/4\\
+ tx,tA&\beta_{tA}/2-\beta_x\beta_A-\beta\beta_{xA}&0\\
+ tx,xA&-\beta_{xA}/2&0\\
+ tA,tB&-\beta_A\beta_B-\beta\beta_{AB}&(1-\beta^2)\beta_A\beta_B/4\\
+ tA,xB&-\beta_{AB}/2&-\beta\beta_A\beta_B/4\\
+ xA,xB&0&-\beta_A\beta_B/4
+ \end{array}.
+\ee
+\endgroup
+Every entry involving the pair $yz$ vanishes. For example, $B_{txyz}$ is the difference of two identical products proportional to $\beta_y\beta_z$. Adding the columns of \eqref{eq:parttable} reconstructs the entire coordinate array \eqref{eq:riemann-coord} independently of the frame.
+
+\parthead{Curvature in the Eulerian frame}
+To relate the coordinate calculation to a local measurement, let $0,1,2,3$ denote the orthonormal vectors $n,\partial_x,\partial_y,\partial_z$ respectively. Subscripts on $\beta$ denote coordinate derivatives. Define
 \begin{align}
  D&=\partial_t-\beta\partial_x,\qquad q=\beta_y^2+\beta_z^2,\qquad
  Q=\partial_x(D\beta),\label{eq:short}\\
  U_A&=D\beta_A-2\beta_x\beta_A,\qquad A=y,z.\label{eq:transverse}
 \end{align}
-In \eqref{eq:short}, $Q=\beta_{tx}-\beta\beta_{xx}-\beta_x^2$. In \eqref{eq:transverse}, $D$ acts on the already differentiated slope $\beta_A$. Exchanging these operations would change the answer.
+Expanding the derivative in \eqref{eq:short} recovers $Q$ in \eqref{eq:gradients}. In \eqref{eq:transverse} the normal derivative acts on the already differentiated slope. Interchanging the two derivatives would introduce an extra product of first derivatives.
 
-\matrixhead{The complete covariant array}
-Substitute the connection into \eqref{eq:riemann}, lower the first index, then project all four slots with the frame vectors. Each entry below is four times the corresponding component. The thin lines separate pairs containing the normal from purely spatial pairs.
+Projecting the four covariant indices of \eqref{eq:parttable} onto the tetrad gives the following array. Each entry below is four times the corresponding component. The thin lines separate pairs containing the normal from purely spatial pairs.
 \begingroup\matrixspace
 \be\label{eq:riemann-frame}
  4[R_{\hat a\hat b\hat c\hat d}]=
@@ -62,19 +109,25 @@ Substitute the connection into \eqref{eq:riemann}, lower the first index, then p
  \end{array}.
 \ee
 \endgroup
-The upper left block determines tidal acceleration. The lower right block recovers \eqref{eq:gauss}. The off-diagonal blocks contain spatial second derivatives and join the two types of planes. No factor of two arises from pairing indices. The overall factor four simply clears fractions.
+The upper left block determines tidal acceleration. The lower right block recovers \eqref{eq:gauss}. The off-diagonal blocks contain spatial second derivatives and join the two types of planes. The factor of four clears fractions and is independent of the convention for ordering index pairs.
 
-\matrixhead{Reading a component and a contraction}
-Row $02$, column $13$ in \eqref{eq:riemann-frame} gives $R_{\hat0\hat2\hat1\hat3}=-\beta_{yz}/2$. To read $R_{\hat2\hat0\hat1\hat3}$, reverse the first pair once, obtaining $+\beta_{yz}/2$. The top three diagonal entries give a different observable when added,
+The entry in row $02$ and column $13$ of \eqref{eq:riemann-frame} illustrates how orientation enters. Reversing the first pair gives
+\be\label{eq:orientation}
+ R_{\hat0\hat2\hat1\hat3}=-\tfrac12\beta_{yz},\qquad R_{\hat2\hat0\hat1\hat3}=+\tfrac12\beta_{yz}.
+\ee
+Adding the first three diagonal entries instead gives the tidal trace,
 \be\label{eq:trace}
  R_{\hat0\hat0}=\sum_{i=1}^3R_{\hat i\hat0\hat i\hat0}
   =Q+\tfrac14q-\tfrac34\beta_y^2-\tfrac34\beta_z^2=Q-\tfrac12q .
 \ee
 Equation \eqref{eq:trace} measures the trace of the tidal field. It does not specify the three principal tidal directions.
 
-\nexttopic{Coordinate and mixed components}{The basis change acts on all four slots. Raising the first index is a separate operation.}
-\matrixhead{Coordinate basis}
-Since $\partial_t=n+\beta\partial_x$, the pair $tx$ equals $01$ by antisymmetry. The pair $ty$ becomes $02+\beta\,12$ and $tz$ becomes $03+\beta\,13$. Apply these substitutions to both axes of \eqref{eq:riemann-frame}. For $A,C\in\{y,z\}$ write
+\parthead{Coordinate and mixed components}
+The coordinate time vector differs from the normal by a longitudinal vector. Antisymmetry removes that extra term from the longitudinal plane, while the two transverse planes acquire spatial contributions. In the pair notation of \eqref{eq:riemann-frame} the substitutions are
+\be\label{eq:planechange}
+ tx\mapsto 01,\qquad ty\mapsto 02+\beta\,12,\qquad tz\mapsto 03+\beta\,13.
+\ee
+We apply \eqref{eq:planechange} to both axes of the curvature matrix. For transverse indices $A,C$ we write
 \begin{align}
  V_A&=U_A-\beta\beta_{xA},\qquad
  J_{AC}=-2\beta_{AC}-\beta\beta_A\beta_C,\label{eq:short-coord}\\
@@ -95,9 +148,7 @@ The $\beta^2$ term in \eqref{eq:timeblock} occurs when both pairs contain $\part
  \end{array}.
 \ee
 \endgroup
-
-\matrixhead{One upper and three lower indices}
-Fix a column $I=\rho\sigma$ of \eqref{eq:riemann-coord} and divide it by four. Call the resulting six entries $(a,b,c,d,e,f)$ from top to bottom. Set $s=1-\beta^2$. Multiplying the antisymmetric array $R_{\lambda\nu I}$ by $g^{\mu\lambda}$ on the left gives, in order $t,x,y,z$,
+Fix a column $I=\rho\sigma$ of \eqref{eq:riemann-coord} and divide it by four. Call the resulting six entries $(a,b,c,d,e,f)$ from top to bottom. We set $s=1-\beta^2$. Multiplying the antisymmetric array $R_{\lambda\nu I}$ by $g^{\mu\lambda}$ on the left gives, in order $t,x,y,z$,
 \be\label{eq:riemann-mixed}
  [R^\mu{}_{\nu I}]=
  \begin{pmatrix}
@@ -110,5 +161,9 @@ Fix a column $I=\rho\sigma$ of \eqref{eq:riemann-coord} and divide it by four. C
 Each of the six columns gives a full matrix in \eqref{eq:riemann-mixed}. Reversing $I$ changes the sign, and a repeated final index gives zero. Antisymmetry of the first two slots applies only after lowering the upper index.
 
 \verification
-Take $I=ty$. Reading $b=F_{yy}/4$ and $d=J_{yy}/4$ gives $R^t{}_{yty}=-b+\beta d=3\beta_y^2/4+\beta\beta_{yy}/2$. Lowering the first index restores $R_{tyty}=F_{yy}/4$. For $\beta=\beta(t)$ all three arrays vanish.
+Consider the column labeled $ty$. Its second and fourth entries give the two terms needed to raise the time index,
+\be\label{eq:raisedtest}
+ R^t{}_{yty}=-b+\beta d=\tfrac14(-F_{yy}+\beta J_{yy})=\tfrac34\beta_y^2+\tfrac12\beta\beta_{yy}.
+\ee
+Lowering the index restores the original entry $F_{yy}/4$. All three arrays vanish for a purely time-dependent shift.
 \end{document}

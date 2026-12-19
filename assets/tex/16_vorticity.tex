@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Vorticity tensor) /Creator (Python / reports.py)}
@@ -31,12 +42,13 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Vorticity tensor\par}
 \parttitle{01}{Definition}
-Vorticity $\omega_{ij}=\nabla_{[i}n_{j]}$ is the antisymmetric part of the spatially projected normal gradient.
+Vorticity is the antisymmetric part of the spatially projected normal gradient, \rowmath{\omega_{ij}=\nabla_{[i}n_{j]}.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use $n^\flat=-dt$ and $\boldsymbol\beta=(\beta,0,0)$. Antisymmetrization includes a factor $1/2$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We use $n^\flat=-dt$ and $\boldsymbol\beta=(\beta,0,0)$. Antisymmetrization includes a factor $1/2$.
 \parttitle{03}{Calculation}
-Take the antisymmetric part of the covariant derivative and project onto the slice. Separately compute the ordinary three-dimensional curl of the shift.
+The symmetry of the connection cancels its contribution to the antisymmetric derivative. We compare the resulting vorticity with the three-dimensional curl of the shift.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{(\nabla_\mu n_\nu)=\left(\begin{matrix}- \beta^{2} \beta_{x} & - \beta \beta_{x} & - \frac{\beta \beta_{y}}{2} & - \frac{\beta \beta_{z}}{2}\\- \beta \beta_{x} & - \beta_{x} & - \frac{\beta_{y}}{2} & - \frac{\beta_{z}}{2}\\- \frac{\beta \beta_{y}}{2} & - \frac{\beta_{y}}{2} & 0 & 0\\- \frac{\beta \beta_{z}}{2} & - \frac{\beta_{z}}{2} & 0 & 0\end{matrix}\right)}
@@ -44,13 +56,13 @@ Take the antisymmetric part of the covariant derivative and project onto the sli
 \rowmath{\nabla\times\boldsymbol\beta=\left(\begin{matrix}0 & \beta_{z} & - \beta_{y}\end{matrix}\right)}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 16.01 & Exterior derivative of the normal & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
 16.02 & Projected vorticity & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

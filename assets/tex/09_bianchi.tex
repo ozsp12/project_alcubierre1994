@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Bianchi identities) /Creator (Python / reports.py)}
@@ -33,14 +44,15 @@
 \parttitle{01}{Definition}
 The two Bianchi identities test the cyclic sums $R_{a[bcd]}$ and $\nabla_{[e}R^a{}_{|b|cd]}$ for the Levi-Civita connection.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use the Eulerian orthonormal frame $e_{\hat0}=n=\partial_t-\beta\partial_x$, $e_{\hat i}=\partial_i$, $i=x,y,z$. Hats $0,1,2,3$ label $n,x,y,z$. The differential test uses coordinate indices $0,1,2,3$ for $t,x,y,z$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We use the Eulerian frame, \rowmath{e_{\hat0}=n=\partial_t-\beta\partial_x,\qquad e_{\hat i}=\partial_i,\quad i=1,2,3.} The differential test uses coordinate indices $0,1,2,3$ for $t,x,y,z$.
 \parttitle{03}{Calculation}
-Cycle the last three curvature slots for the first sum. In the second, add $\nabla_e R^a{}_{bcd}$, $\nabla_c R^a{}_{bde}$ and $\nabla_d R^a{}_{bec}$. Include the connection on all four slots. The example uses a nontrivial cycle.
+The first sum cycles the last three curvature indices. The second combines $\nabla_e R^a{}_{bcd}$, $\nabla_c R^a{}_{bde}$ and $\nabla_d R^a{}_{bec}$. Each derivative includes connection terms for all four tensor indices.
 \parttitle{04}{Results}
 \begingroup\small
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{R_{\hat0\hat1\hat2\hat3}=0}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{R_{\hat0\hat2\hat3\hat1}=\frac{\beta_{yz}}{2}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{R_{\hat0\hat3\hat1\hat2}=- \frac{\beta_{yz}}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\text{Cyclic sum}=0}\end{minipage}\par
+\rowmath{R_{\hat0\hat1\hat2\hat3}=0,\qquad R_{\hat0\hat2\hat3\hat1}=\frac{\beta_{yz}}{2}}
+\rowmath{R_{\hat0\hat3\hat1\hat2}=- \frac{\beta_{yz}}{2},\qquad \text{Cyclic sum}=0}
 \rowmath{(a,b,c,d,e)=\left(\begin{matrix}2 & 1 & 1 & 2 & 3\end{matrix}\right)}
 \rowmath{\nabla_e R^a{}_{bcd}=\frac{\beta_{y} \beta_{yz}}{2} + \frac{\beta_{yy} \beta_{z}}{2}}
 \rowmath{\nabla_c R^a{}_{bde}=\frac{\beta_{y} \beta_{yz}}{4} - \frac{\beta_{yy} \beta_{z}}{4}}
@@ -48,13 +60,13 @@ Cycle the last three curvature slots for the first sum. In the second, add $\nab
 \rowmath{\text{Differential sum}=0}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 09.01 & First Bianchi identity & 256 & 0 & exact & \textbf{\color{teal}PASS}\\
 09.02 & Second Bianchi identity & 64 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/riemann.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

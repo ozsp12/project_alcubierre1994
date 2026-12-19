@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Planar Burgers reduction) /Creator (Python / reports.py)}
@@ -33,10 +44,11 @@
 \parttitle{01}{Definition}
 Planar vacuum requires all components of the Einstein tensor to vanish on an open region with $\beta=\beta(t,x)$.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use the Eulerian orthonormal frame $e_{\hat0}=n=\partial_t-\beta\partial_x$, $e_{\hat i}=\partial_i$, $i=x,y,z$. Hats $0,1,2,3$ label $n,x,y,z$. Define $D=\partial_t-\beta\partial_x$ and $Q=\partial_x(D\beta)$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We use the Eulerian frame, \rowmath{e_{\hat0}=n=\partial_t-\beta\partial_x,\qquad e_{\hat i}=\partial_i,\quad i=1,2,3.} We differentiate along the normal and then along the axis, \rowmath{D=\partial_t-\beta\partial_x,\qquad Q=\partial_x(D\beta).}
 \parttitle{03}{Calculation}
-Suppress transverse dependence before evaluating derivatives. Compare the transverse diagonal with $Q$ and test $\beta=H(t)x$. Integrating $Q=0$ leaves a function of time fixed by boundary data.
+With transverse derivatives absent, we compare both transverse diagonal entries with $Q$ and test $\beta=H(t)x$. Integrating $Q=0$ leaves a function of time fixed by boundary data.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{D\beta=- \beta \beta_{x} + \beta_{t}}
@@ -45,10 +57,10 @@ Suppress transverse dependence before evaluating derivatives. Compare the transv
 \rowmath{Q\vert_{\beta=H(t)x}=- H^{2}{\left(t \right)} + \frac{d}{d t} H{\left(t \right)}}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 31.01 & All planar Einstein equations & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
 31.02 & Planar Riemann bivector & 256 & 0 & exact & \textbf{\color{teal}PASS}\\
@@ -56,4 +68,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 31.04 & Burgers flux derivative & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/einstein.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

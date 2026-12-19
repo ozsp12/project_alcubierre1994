@@ -1,24 +1,45 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage{alcubierre}
+\usepackage[compact]{alcubierre}
 \begin{document}
 \lesson{22}{Energy projections}{Integrated Eulerian energy}{How does a thinner wall change the volume integral?}
 
-\definition
-The proper volume integral $E=\int\rho\,\dd^3x$ adds the normal densities on a Euclidean slice. This quantity depends on the slicing. A distant observer's asymptotic energy is defined by a different construction.
+The proper volume integral $E=\int\rho\,\dd^3x$ adds the normal densities on a Euclidean slice. Because the density is measured by observers normal to the slice, this integral depends on the foliation. The asymptotic energy considered in Note 34 depends on the geometry at spatial infinity.
 
-\convention
-Set $G_{\rm N}=c=1$ and $\Lambda=0$. For $\beta=-v_s f(r)$ in $\met$, take $r$ from the center, $\theta$ from the direction of motion and $v_s$ fixed on the slice. Write $u=r/R$ and $\kappa=\sigma R$. The profile is $f=(1+\cosh(2\kappa))/(\cosh(2\kappa)+\cosh(2\kappa u))$.
+We work in geometrized units with zero cosmological constant. At fixed time we measure the radius from the bubble center and the polar angle from the direction of motion. The speed is constant across the slice,
+\be\label{eq:metric}
+ \met,\qquad \beta=-v_s f(r).
+\ee
+The radius $R$ sets the length scale. In terms of the dimensionless radius and inverse thickness the normalized profile is
+\be\label{eq:profile}
+ u=r/R,\qquad \kappa=\sigma R,\qquad f(u)=\frac{1+\cosh(2\kappa)}{\cosh(2\kappa)+\cosh(2\kappa u)}.
+\ee
 
-\calculation
-Insert $\rho=-v_s^2 f'(r)^2\sin^2\theta/(32\pi)$. The angular factor is $2\pi\int_0^\pi\sin^3\theta\,\dd\theta=8\pi/3$. The derivative contributes $R^{-2}$ and the volume contributes $R^3$, so
+Only the transverse part of the gradient enters the density. The resulting angular factor can be integrated independently of the profile,
+\be\label{eq:angular}
+ \rho=-\frac{v_s^2}{32\pi}\left(\frac{\dd f}{\dd r}\right)^2\sin^2\theta,\qquad 2\pi\int_0^\pi\sin^3\theta\,\dd\theta=\frac{8\pi}{3}.
+\ee
+The squared derivative contributes two inverse powers of the radius, while the volume element supplies three powers. One power of $R$ therefore remains in the integral,
 \be\label{eq:energy}
  E=-\frac{Rv_s^2}{12} I(\kappa),\qquad
  I(\kappa)=\int_0^\infty u^2 f_u^2\,\dd u .
 \ee
-For $\kappa\gg1$ the gradient is localized near $u=1$. Put $w=\kappa(u-1)$, replace $u^2$ by one at leading order and use $f_u\simeq-(\kappa/2)\operatorname{sech}^2 w$.
+For $\kappa\gg1$ the gradient is localized near $u=1$. The variable $w=\kappa(u-1)$ resolves the transition on a fixed scale. Differentiation of the equivalent hyperbolic tangent profile gives
+\be\label{eq:gradient}
+ f_u=\frac{\kappa}{2\tanh\kappa}
+ \left[\operatorname{sech}^2(w+2\kappa)-\operatorname{sech}^2 w\right].
+\ee
+The physical range $u\ge0$ corresponds to $w\ge-\kappa$. Throughout this interval the first term in \eqref{eq:gradient} lies in the exponentially decaying tail of the displaced profile. Keeping the second term and using $\dd u=\dd w/\kappa$ gives the wall contribution
+\be\label{eq:wall}
+ I(\kappa)\simeq\frac{\kappa}{4}\int_{-\infty}^{\infty}
+ \left(1+\frac{w}{\kappa}\right)^2\operatorname{sech}^4 w\,\dd w .
+\ee
+Extending the lower limit in \eqref{eq:wall} introduces only an exponentially small tail. The term linear in $w$ integrates to zero by parity. The quadratic term contributes a positive correction of order $1/\kappa$ to $I$, so the leading result underestimates the magnitude of the energy for a sufficiently thin wall.
 
-\results
-With $s=\tanh w$, the wall integral becomes $\int_{-1}^1(1-s^2)\,\dd s=4/3$. The leading approximation to \eqref{eq:energy} is therefore
+The leading term can be evaluated with the substitution $s=\tanh w$,
+\be\label{eq:wallint}
+ \int_{-\infty}^{\infty}\operatorname{sech}^4 w\,\dd w=\int_{-1}^{1}(1-s^2)\,\dd s=\frac43.
+\ee
+The leading approximation to \eqref{eq:energy} is therefore
 \be\label{eq:thin}
  I\simeq\frac{\kappa}{4}\frac43=\frac{\kappa}{3},\qquad
  E\simeq-\frac{Rv_s^2\kappa}{36}.
@@ -26,5 +47,5 @@ With $s=\tanh w$, the wall integral becomes $\int_{-1}^1(1-s^2)\,\dd s=4/3$. The
 At fixed radius the squared gradient grows faster than the volume of the wall shrinks.
 
 \verification
-At $\kappa=8$, direct radial quadrature and integration in $w$ both give $I=2.680104$ to six decimals. Equation \eqref{eq:thin} gives $2.666667$, an error of about $0.50\%$. At $\kappa=2$ that error rises to $13.69\%$. A thin-wall estimate needs a scale check.
+At $\kappa=8$, direct radial quadrature and integration in $w$ both give $I=2.680104$ to six decimals. Equation \eqref{eq:thin} gives $2.666667$, an error of about $0.50\%$. At $\kappa=2$ that error rises to $13.69\%$. The size of this correction quantifies the loss of accuracy when the wall thickness becomes comparable to the radius.
 \end{document}

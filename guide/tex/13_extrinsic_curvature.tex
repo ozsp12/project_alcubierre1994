@@ -3,35 +3,76 @@
 \begin{document}
 \lesson{13}{Eulerian observers}{Extrinsic curvature}{Can Euclidean slices bend inside a curved spacetime?}
 
-\definition
-Extrinsic curvature measures how the unit normal changes from one point of a slice to another. With the sign used here $K_{ij}=-g(\nabla_{\partial_i}n,\partial_j)$. Intrinsic curvature instead compares spatial directions using only the metric of that slice.
-
-\convention
-In $\met$ with $c=1$ the lapse is one, the spatial metric is $\gamma_{ij}=\delta_{ij}$ and $\bx=\beta\partial_x$. The normal is $n=\partial_t-\bx$. Lower spatial indices with $\gamma$ and use $K=\gamma^{ij}K_{ij}$ for the trace.
-
-\calculation
-Write $K_{ij}=-\tfrac12(\mathcal L_n\gamma)_{ij}$ on tangent vectors. The coordinate time derivative of $\gamma$ vanishes. The spatial Lie derivative acts on both slots, giving
+Extrinsic curvature measures how the unit normal changes as we move along a spatial slice. In the Alcubierre geometry the spatial metric stays Euclidean even when this normal varies from point to point. In units $c=1$ the relevant fields are
+\be\label{eq:metric}
+ \met,\qquad \bx=\beta\partial_x,\qquad n=\partial_t-\bx.
+\ee
+We choose the sign of the extrinsic curvature by
+\be\label{eq:definition}
+ K_{ij}=-g(\nabla_{\partial_i}n,\partial_j)=-\tfrac12(\mathcal L_n\gamma)_{ij},\qquad K=\gamma^{ij}K_{ij}.
+\ee
+The coordinate time derivative of the spatial metric vanishes. Its Lie derivative along the normal still includes the action of the shift on both spatial arguments,
 \be\label{eq:sym}
  2K_{ij}=(\Lieb\gamma)_{ij}=\partial_i\beta_j+\partial_j\beta_i .
 \ee
-For the shift $(\beta,0,0)$, form the matrix with the vector index on the rows and the differentiation index on the columns,
+Writing the derivative index as the column index makes the symmetrization in \eqref{eq:sym} explicit,
 \be\label{eq:gradient}
  J=[\partial_j\beta^i]=
  \begin{pmatrix}\partial_x\beta&\partial_y\beta&\partial_z\beta\\0&0&0\\0&0&0\end{pmatrix},
  \qquad [K_{ij}]=\tfrac12(J+J^{\mathsf T}).
 \ee
-In \eqref{eq:gradient} symmetrization halves the transverse entries and leaves the $xx$ entry unchanged.
-
-\results
-Using \eqref{eq:sym} in spatial order $x,y,z$ gives
+In spatial order $x,y,z$, \eqref{eq:gradient} halves the transverse entries while preserving the $xx$ entry,
 \be\label{eq:matrix}
  (K_{ij})=\begin{pmatrix}
  \partial_x\beta&\tfrac12\partial_y\beta&\tfrac12\partial_z\beta\\
  \tfrac12\partial_y\beta&0&0\\ \tfrac12\partial_z\beta&0&0
  \end{pmatrix},\qquad K=\partial_x\beta .
 \ee
-Counting both copies of each off-diagonal entry gives $K_{ij}K^{ij}=(\partial_x\beta)^2+[(\partial_y\beta)^2+(\partial_z\beta)^2]/2$. A transverse gradient can bend a slice where $K=0$.
+The trace samples only the longitudinal derivative. By contrast, the squared norm counts both copies of every off-diagonal entry,
+\be\label{eq:square}
+ K_{ij}K^{ij}=(\partial_x\beta)^2+\tfrac12\left[(\partial_y\beta)^2+(\partial_z\beta)^2\right].
+\ee
+Even where the trace vanishes, a transverse gradient can bend the slice.
+
+\parthead{Extrinsic curvature in spacetime}
+To evaluate the tensor on arbitrary spacetime vectors, we first project each argument onto the slice. This gives
+\be\label{eq:projector}
+ h_{\mu\nu}=g_{\mu\nu}+n_\mu n_\nu,\qquad K_{\mu\nu}=-h_\mu{}^\alpha h_\nu{}^\lambda\nabla_\alpha n_\lambda.
+\ee
+Unit norm and zero acceleration make the derivative spatial in both slots. The normal covector has constant components, leaving only the connection term,
+\be\label{eq:gamma}
+ K_{\mu\nu}=-\nabla_\mu n_\nu=-\Gamma^t{}_{\mu\nu}.
+\ee
+We denote the longitudinal derivative by $a$ and the two transverse derivatives by $b$ and $d$, respectively. In coordinate order $t,x,y,z$, equation \eqref{eq:gamma} gives
+\begingroup\matrixspace
+\be\label{eq:fourK}
+ [K_{\mu\nu}]=\tfrac12\begin{pmatrix}
+ 2\beta^2 a&2\beta a&\beta b&\beta d\\
+ 2\beta a&2a&b&d\\
+ \beta b&b&0&0\\
+ \beta d&d&0&0
+ \end{pmatrix}.
+\ee
+\endgroup
+The time row of \eqref{eq:fourK} is the longitudinal row multiplied by the shift. This is exactly the condition for contraction with the normal to give zero,
+\be\label{eq:orthogonal}
+ n^\mu K_{\mu\nu}=K_{t\nu}-\beta K_{x\nu}=0.
+\ee
+In the normal frame the time row and column vanish and the spatial block is \eqref{eq:matrix}.
+
+The inverse metric sends the $t$ row to zero. Applying it to the second index removes the time column as well,
+\be\label{eq:Kup}
+ [K^{\mu\nu}]=\tfrac12\begin{pmatrix}
+ 0&0&0&0\\0&2a&b&d\\0&b&0&0\\0&d&0&0
+ \end{pmatrix},\qquad
+ g^{\mu\nu}K_{\mu\nu}=-\beta^2a+2\beta^2a+(1-\beta^2)a=a .
+\ee
+The contraction of \eqref{eq:fourK} with \eqref{eq:Kup} is $a^2+(b^2+d^2)/2$. Extending the slice tensor by inserting a zero time row directly into its covariant coordinate array would in general spoil orthogonality.
 
 \verification
-The spatial Gauss equation on a flat slice gives $R_{xyxy}=K_{xx}K_{yy}-K_{xy}K_{yx}$. Equation \eqref{eq:matrix} predicts $-(\partial_y\beta)^2/4$. This matches the spacetime calculation from the connection. Reversing the overall sign of $K_{ij}$ would leave this quadratic test unchanged, so its sign must also be checked against the normal.
+Applying the Gauss equation to the longitudinal and first transverse directions in \eqref{eq:matrix} gives
+\be\label{eq:gauss}
+ R_{xyxy}=K_{xx}K_{yy}-K_{xy}K_{yx}=-\tfrac14(\partial_y\beta)^2.
+\ee
+The result agrees with the connection calculation. Since both factors change sign together, this test cannot distinguish the two conventions for extrinsic curvature.
 \end{document}

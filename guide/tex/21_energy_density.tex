@@ -3,22 +3,65 @@
 \begin{document}
 \lesson{21}{Energy projections}{Eulerian energy density}{Why is the energy density most negative away from the direction of motion?}
 
-\definition
-The local density inferred by an observer of four-velocity $n$ is $\rho=G(n,n)/(8\pi)$ when $G_{\rm N}=c=1$ and $\Lambda=0$. We use the observer normal to the spatial slices.
-
-\convention
-Take $\met$ with $n=\partial_t-\beta\partial_x$, $\beta=-v_s f(r_s)$, $\xi=x-x_s(t)$ and $r_s^2=\xi^2+y^2+z^2$. The polar angle $\theta$ is measured from the positive $x$ axis.
-
-\calculation
-The projection gives $G(n,n)=-(\beta_y^2+\beta_z^2)/4$. At fixed $t$, differentiating the profile gives $\beta_y=-v_s f'(r_s)y/r_s$ and the analogous expression for $z$. Since $y^2+z^2=r_s^2\sin^2\theta$,
-\be\label{eq:energy}
- \rho=-\frac{v_s^2}{32\pi}\bigl[f'(r_s)\bigr]^2\sin^2\theta .
+The density in Eq.~(19) of Alcubierre's letter is the energy per unit proper volume measured by observers normal to the spatial slices. In geometrized units with zero cosmological constant their four-velocity and its dual follow from
+\be\label{eq:metric}
+ \met,\qquad n^\mu=(1,-\beta,0,0),\qquad n_\mu=(-1,0,0,0).
 \ee
+The normal vector has two nonzero components in general, while the covector has only one. This explains the two equivalent contractions
+\be\label{eq:two}
+ 8\pi\rho=G_{\mu\nu}n^\mu n^\nu
+ =G_{tt}-2\beta G_{tx}+\beta^2G_{xx}
+ =G^{\mu\nu}n_\mu n_\nu=G^{tt}.
+\ee
+The last equality in \eqref{eq:two} uses unit lapse. To isolate the contribution of transverse derivatives we define
+\be\label{eq:rates}
+ q=\beta_y^2+\beta_z^2,\qquad L=\beta_{yy}+\beta_{zz}.
+\ee
+Trace reversal in coordinates, as in Note 05, gives
+\begin{align}
+ G_{tt}&=-(1+3\beta^2)q/4-\beta L,\label{eq:covtt}\\
+ -2\beta G_{tx}&=\beta L+3\beta^2q/2,\qquad
+ \beta^2G_{xx}=-3\beta^2q/4 .\label{eq:covtx}
+\end{align}
+The longitudinal second derivative has already canceled in the trace reversal. The transverse Laplacian cancels only after the mixed term is included. In particular, raising one index and raising both indices give different expressions,
+\be\label{eq:raised}
+ G^t{}_t=\tfrac14q+\tfrac12\beta L,\qquad G^{tt}=-\tfrac14q.
+\ee
+Only the second expression in \eqref{eq:raised} is the double normal projection.
 
-\results
+Wherever the magnitude of the shift is less than unity, an observer can remain at fixed spatial coordinates. Normalizing the coordinate time vector gives
+\be\label{eq:fixedvelocity}
+ u^\mu=\frac{(1,0,0,0)}{\sqrt{1-\beta^2}}.
+\ee
+The energy density measured along this worldline is
+\be\label{eq:fixed}
+ 8\pi T(u,u)=\frac{G_{tt}}{1-\beta^2}
+ =-\frac{(1+3\beta^2)q+4\beta L}{4(1-\beta^2)} .
+\ee
+The normalization in \eqref{eq:fixed} ceases to exist when $\partial_t$ becomes null. The normal in \eqref{eq:two} remains timelike there. At $\beta=0$ the two observers coincide even when the derivatives of $\beta$ are nonzero.
+
+\parthead{Energy across the wall}
+For the spherical profile let $\theta$ be the angle from the direction of motion. At fixed time the distance from the center and the shift are related by
+\be\label{eq:profile}
+ \beta=-v_s f(r_s),\qquad r_s^2=(x-x_s(t))^2+y^2+z^2.
+\ee
+Differentiating away from the center gives
+\be\label{eq:radialgrad}
+ \beta_y=-v_s f'(r_s)\frac{y}{r_s},\qquad \beta_z=-v_s f'(r_s)\frac{z}{r_s}.
+\ee
+The sum of the squared transverse coordinates is the squared distance to the axis. Expressing that distance as $r_s\sin\theta$ in \eqref{eq:two} gives
+\be\label{eq:energy}
+ \rho=-\frac{v_s^2}{32\pi}\bigl[f'(r_s)\bigr]^2
+ \frac{y^2+z^2}{r_s^2}
+ =-\frac{v_s^2}{32\pi}\bigl[f'(r_s)\bigr]^2\sin^2\theta .
+\ee
 At fixed radius the entire angular dependence in \eqref{eq:energy} is $\sin^2\theta$. On the axis the density is zero. At the equator it takes its most negative value on the same sphere if $v_s f'\ne0$. Expansion instead varies as $\cos\theta$.
-\diagram{.81}{wall_maps}{Cross section at $z=0$, $v_s=1$, $\sigma R=8$. The density is labeled $\mathcal E=\rho$.}
+\diagram{.75}{wall_maps}{Cross section at $z=0$, $v_s=1$, $\sigma R=8$. The density is labeled $\mathcal E=\rho$.}
 
 \verification
-Compare P and Q at $r_s=R$. P has $\theta=0$ and Q has $\theta=\pi/2$. The radial profile gives approximately $Rf'(R)=-4$, predicting $32\pi R^2\rho\simeq-16$ at Q. Smoothness gives $f'(0)=0$ and removes the apparent ambiguity of the angle at the center.
+The two marked points have the same radius. Point P lies on the axis, where the transverse slope vanishes. Point Q lies on the equator, where the transverse slope equals the full radial slope in magnitude. For the parameters shown,
+\be\label{eq:equator}
+ Rf'(R)\simeq-4,\qquad 32\pi R^2\rho_{\mathrm Q}\simeq-16.
+\ee
+At the center smoothness forces the radial derivative to vanish, so the density has a unique limit independent of direction.
 \end{document}

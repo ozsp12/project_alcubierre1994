@@ -3,29 +3,66 @@
 \begin{document}
 \lesson{24}{Energy conditions}{The dominant energy condition}{When is a measured flux compatible with the causal cone?}
 
-\definition
-The dominant energy condition requires the flux $J^a(U)=-G^a{}_bU^b$ to be future causal or zero for every future timelike $U$. The positive factor $1/(8\pi)$ has no effect on this test. It constrains both time orientation and the norm of the flux.
-
-\convention
-Take $\met$, $G_{\rm N}=c=1$, $\Lambda=0$ and $\eh0=n=\partial_t-\beta\partial_x$, $\eh i=\partial_i$. In this orthonormal frame the metric is $\eta=\diag(-1,1,1,1)$. Let $q=(\partial_y\beta)^2+(\partial_z\beta)^2$.
-
-\calculation
-For $U=n$, raising the first time index cancels the minus sign in the definition. Thus
+The dominant energy condition constrains the direction of energy transport as well as the sign of the density. For every future timelike tangent the associated current must be future causal or zero. In geometrized units with vanishing cosmological constant we omit the positive factor $1/(8\pi)$ and define
+\be\label{eq:current}
+ J^a(U)=-G^a{}_b U^b.
+\ee
+We first examine the current in the local frame of the normal observer,
+\be\label{eq:metric}
+ \met,\qquad n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
+The frame metric changes the sign of a time index when we raise it. Writing $q$ for the squared transverse gradient,
+\be\label{eq:gradient}
+ q=\beta_y^2+\beta_z^2,
+\ee
+we obtain
 \be\label{eq:orientation}
  J^{\hat0}(n)=G_{\hat0\hat0}=-q/4,\qquad
  [J^{\hat a}(n)]=\frac14\begin{pmatrix}
  -q\\2(\beta_{yy}+\beta_{zz})\\-2\beta_{xy}\\-2\beta_{xz}
  \end{pmatrix}.
 \ee
-Subscripts on $\beta$ denote partial derivatives. If $q>0$, the time orientation in \eqref{eq:orientation} already fails. At $q=0$ a causal vector with zero time component must be zero. This forces every $G_{\hat0\hat i}$ to vanish. By symmetry the entire first row then vanishes, so $J^{\hat0}(U)=0$ for every timelike $U$.
-
-\results
-For each $i$, choose $U=n+s\eh i$ with $0<|s|<1$. The spatial part of its flux is
+Subscripts denote partial derivatives. For $q>0$, \eqref{eq:orientation} fails the orientation test. When $q=0$, causality forces $J(n)=0$, so the entire first row of the symmetric Einstein tensor vanishes. Consequently $J^{\hat0}(U)=0$ for all observers. Choosing $U=n+s\eh i$ with $0<|s|<1$ gives
 \be\label{eq:column}
  J^{\hat j}(U)=-sG_{\hat j\hat i}.
 \ee
-It must vanish by the same causal argument. Testing the three columns in \eqref{eq:column} forces the full Einstein tensor to vanish at the event. Conversely, a vanishing tensor gives zero flux for every observer. This equivalence is specific to the geometry and sign in \eqref{eq:orientation}.
+Causality again forces this flux to vanish. Testing all three columns in \eqref{eq:column} shows that the condition holds in this geometry precisely when the Einstein tensor vanishes at the event.
+\parthead{The energy current in coordinates}
+For the future normal $n_\mu=(-1,0,0,0)$, the time orientation is fixed by $-n_\mu J^\mu=J^t$. In the chart a future causal or zero vector obeys
+\be\label{eq:cone}
+ J^t\ge0,\qquad (J^x+\beta J^t)^2+(J^y)^2+(J^z)^2\le(J^t)^2 .
+\ee
+The shift in \eqref{eq:cone} is essential for a spatially moving current. For the normal observer, contraction with the normal covector selects the first column of the contravariant Einstein tensor. Denoting the transverse Laplacian by $L$, we have
+\be\label{eq:normalcurrent}
+ J^\mu(n)=-G^{\mu\nu}n_\nu=G^{\mu t},\qquad L=\beta_{yy}+\beta_{zz}.
+\ee
+Raising both indices of the coordinate tensor gives
+\be\label{eq:flux}
+ [J^\mu(n)]=\frac14
+ \begin{pmatrix}
+ -q\\2L+\beta q\\-2\beta_{xy}\\-2\beta_{xz}
+ \end{pmatrix}.
+\ee
+The extra shift term in \eqref{eq:flux} combines with $\beta J^t$ in \eqref{eq:cone}. Thus the invariant norm is
+\be\label{eq:norm}
+ g(J,J)=-q^2/16+(L^2+\beta_{xy}^2+\beta_{xz}^2)/4 .
+\ee
+A negative norm in \eqref{eq:norm} alone is insufficient. For $\beta=ay$ with $a\ne0$ this current is timelike and past directed.
+
+If $q=0$, equation \eqref{eq:cone} forces the entire column $G^{\mu t}$ to vanish. By symmetry $G^{t\mu}=0$, hence $G^t{}_\nu=0$. Every observer then has $J^t(U)=0$, forcing all four components of every allowed current to vanish. In particular take the coordinate vectors
+\be\label{eq:boosted}
+ U^\mu_i=(1,-\beta,0,0)^\mu+s\,\delta^\mu_i,\qquad 0<|s|<1 .
+\ee
+Subtracting the normal current from the current for \eqref{eq:boosted} gives $-sG^\mu{}_i=0$ for all three spatial columns. Since $G^\mu{}_\nu n^\nu=0$, the time column also vanishes.
 
 \verification
-For the reduced frame matrix $\diag(0,0,w,w)$ with $w>0$, all timelike quadratic contractions are nonnegative. The flux is $J(U)=(0,0,-wU^{\hat2},-wU^{\hat3})$. For $U=(2,0,1,0)$, $g(U,U)=-3$ and $J=(0,0,-w,0)$. Its squared norm is $w^2>0$. This example separates the weak condition from the dominant one.
+A positive transverse stress can satisfy the weak condition while violating the dominant one. Consider the reduced frame matrix with diagonal entries $(0,0,w,w)$ and positive $w$. Its quadratic form is nonnegative, but the current is purely spatial,
+\be\label{eq:test}
+ J(U)=(0,0,-wU^{\hat2},-wU^{\hat3}).
+\ee
+A transverse timelike tangent gives a direct counterexample,
+\be\label{eq:testflux}
+ U=(2,0,1,0),\qquad g(U,U)=-3,\qquad J=(0,0,-w,0),\qquad g(J,J)=w^2>0.
+\ee
+The positive norm of the current places it outside the causal cone.
 \end{document}

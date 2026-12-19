@@ -3,27 +3,71 @@
 \begin{document}
 \lesson{09}{Curvature}{The Bianchi identities}{How can nonzero curvature components cancel in a cyclic sum?}
 
-\definition
 For a torsion-free metric connection the first Bianchi identity is an algebraic relation between curvature components. The second constrains their covariant derivatives. In expanded form they read
 \begin{align}
  R_{abcd}+R_{acdb}+R_{adbc}&=0,\label{eq:first}\\
  \nabla_e R^a{}_{bcd}+\nabla_c R^a{}_{bde}+\nabla_d R^a{}_{bec}&=0.\label{eq:second}
 \end{align}
+Throughout this calculation we use the convention
+\be\label{eq:metric}
+ \met,\qquad [\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b.
+\ee
+Numerical coordinate indices follow the order $t,x,y,z$. Hatted indices instead refer to the Eulerian frame,
+\be\label{eq:basis}
+ n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
 
-\convention
-Use $\met$ with $c=1$ and $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Hatted indices refer to the frame $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$. Numerical coordinate indices run from $0$ to $3$ in the order $t,x,y,z$.
+In \eqref{eq:first} we keep the normal in the first slot and cycle the spatial directions. To test \eqref{eq:second} we use a coordinate example in which all three derivatives can contribute. Our choice of indices and two recurring products are
+\be\label{eq:example}
+ (a,b,c,d,e)=(2,1,1,2,3),\qquad A=\beta_y\beta_{yz},\qquad F=\beta_{yy}\beta_z.
+\ee
+Each derivative acts on four tensor indices. The upper index supplies a positive connection term and each lower index supplies a negative one.
 
-\calculation
-For \eqref{eq:first}, hold the first frame slot fixed at $\hat0$ and cycle the three spatial slots. For \eqref{eq:second}, use the coordinate tuple $(a,b,c,d,e)=(2,1,1,2,3)$. Each derivative acts on four tensor slots. The upper slot supplies a positive connection term and the three lower slots supply negative terms. Define $A=\beta_y\beta_{yz}$ and $F=\beta_{yy}\beta_z$.
-
-\results
-The two cycles reduce respectively to
+After the connection terms are collected, the two cycles reduce to
 \begin{align}
  0+\tfrac12\beta_{yz}-\tfrac12\beta_{yz}&=0,\label{eq:alg}\\
  \tfrac12(A+F)+\tfrac14(A-F)-\tfrac14(3A+F)&=0.\label{eq:diff}
 \end{align}
 Equation \eqref{eq:alg} eliminates one apparent independent entry. Equation \eqref{eq:diff} cancels the coefficients of $A$ and $F$ separately, so the result requires no profile equation.
 
+\parthead{Evaluating both cycles in coordinates}
+For the coordinate calculation it is useful to collect the two terms
+\be\label{eq:coef}
+ B=\tfrac12\beta_{yz}+\tfrac14\beta\beta_y\beta_z.
+\ee
+With time fixed in the first slot, the three entries in \eqref{eq:first} are
+\be\label{eq:cyclet}
+ R_{txyz}=0,\qquad R_{tyzx}=B,\qquad R_{tzxy}=-B .
+\ee
+For instance $R_{tyzx}=-R_{tyxz}$. Both the second derivative and the product of first derivatives in \eqref{eq:cyclet} cancel separately. Replacing the first slot by $n$ removes $\beta R_{xyzx}$ from the middle entry and yields \eqref{eq:alg}.
+
+For the tuple in \eqref{eq:example} the first two indices are fixed at $y$ and $x$. The last two cycle with the differentiation index. We separate the ordinary derivative from the correction $K$ due to the connection,
+\be\label{eq:split}
+ \nabla_e R^a{}_{bcd}=\partial_e R^a{}_{bcd}+K_e{}^a{}_{bcd},
+\ee
+where
+\be\label{eq:connections}
+ K_e{}^a{}_{bcd}=
+ \Gamma^a{}_{ef}R^f{}_{bcd}-\Gamma^f{}_{eb}R^a{}_{fcd}
+ -\Gamma^f{}_{ec}R^a{}_{bfd}-\Gamma^f{}_{ed}R^a{}_{bcf}.
+\ee
+Since the inverse $y$ row selects only $y$, the components to differentiate are $\beta_y^2/4$, $0$ and $-\beta_y\beta_z/4$, respectively. With $A,F$ as defined above, substituting the coordinate connection in \eqref{eq:connections} gives
+\begingroup\matrixspace
+\be\label{eq:cyclesplit}
+ \begin{array}{c|ccc}
+ (e,c,d)&\partial_e R^y{}_{xcd}&K_e{}^y{}_{xcd}&\nabla_e R^y{}_{xcd}\\\hline
+ (z,x,y)& A/2&F/2&(A+F)/2\\
+ (x,y,z)& 0&(A-F)/4&(A-F)/4\\
+ (y,z,x)&-(A+F)/4&-A/2&-(3A+F)/4
+ \end{array}.
+\ee
+\endgroup
+The partial derivatives alone in \eqref{eq:cyclesplit} sum to $(A-F)/4$. The four connection corrections summed over the cycle supply $(F-A)/4$. In particular $R^y{}_{xyz}=0$ throughout the chart, yet its covariant derivative in the $x$ direction can be nonzero.
+
 \verification
-Take $\beta=yz+y^2$ at $y=z=1$. Then $A=3$ and $F=2$. The derivative terms in \eqref{eq:diff} are $5/2$, $1/4$ and $-11/4$. Their sum vanishes even though all three are nonzero. The full differential check covers $4^2\binom43=64$ choices.
+For the shift $\beta=yz+y^2$, evaluation at $y=z=1$ gives $A=3$ and $F=2$. All three terms in \eqref{eq:diff} are nonzero, yet their sum is
+\be\label{eq:sumtest}
+ \tfrac52+\tfrac14-\tfrac{11}4=0.
+\ee
+The full differential check covers 64 choices of the free indices and the three distinct cyclic directions.
 \end{document}

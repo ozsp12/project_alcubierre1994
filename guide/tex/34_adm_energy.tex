@@ -3,36 +3,30 @@
 \begin{document}
 \lesson{34}{Asymptotic geometry}{Energy at spatial infinity}{How can the asymptotic energy vanish while the wall density is negative?}
 
-\definition
 The Arnowitt--Deser--Misner (ADM) energy measures the asymptotic behavior of the spatial metric. In an asymptotically Cartesian chart on a spacelike slice it is
 \be\label{eq:adm}
  E_{\rm ADM}=\frac{1}{16\pi}\lim_{r\to\infty}\int_{S_r}
  (\partial_j\gamma_{ij}-\partial_i\gamma_{jj})s^i\,\dd A ,
 \ee
-where $s^i$ is the outward unit normal to a large coordinate sphere. The repeated spatial indices are summed.
-
-\convention
-Use $G_{\rm N}=c=1$, $\Lambda=0$ and $\met$. The shift is $\beta=-v_s f(r_s)$ at a fixed time, with $r_s$ measured from the center. Assume the smooth localized profile of the original metric, with finite radius and positive inverse wall thickness.
-
-\calculation
-Restrict the interval to $\dd t=0$. In the Cartesian coordinates of \eqref{eq:adm} the induced metric and the surface integrand are
+where $s^i$ is the outward unit normal to the sphere and repeated spatial indices are summed. We work in geometrized units with vanishing cosmological constant. For Alcubierre's smooth localized profile the metric is
+\be\label{eq:metric}
+ \met,\qquad\beta=-v_s f(r_s).
+\ee
+Restricting \eqref{eq:metric} to a constant-time slice removes every term containing the shift. The induced metric and the integrand in \eqref{eq:adm} reduce to
 \be\label{eq:boundary}
  [\gamma_{ij}]=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},
  \qquad
  [\partial_j\gamma_{ij}-\partial_i\gamma_{jj}]
  =\begin{pmatrix}0\\0\\0\end{pmatrix}.
 \ee
-Every derivative in \eqref{eq:boundary} vanishes because the spatial entries are constant. The shift and its spatial derivatives decay exponentially as $r_s$ tends to infinity, consistent with asymptotic flatness.
-
-\results
-The integrand vanishes on every sphere, so $E_{\rm ADM}=0$. The volume integral of the Eulerian density on the same slice is instead
+The exponential decay of the shift and its spatial derivatives is consistent with asymptotic flatness. In fact \eqref{eq:boundary} gives $E_{\rm ADM}=0$ because the integrand vanishes on every sphere. The shift still enters the extrinsic curvature and hence the volume integral of the normal density,
 \be\label{eq:volume}
  E_{\rm vol}=\int\frac{G(n,n)}{8\pi}\,\dd^3x
  =-\frac{v_s^2}{12}\int_0^\infty r_s^2[f'(r_s)]^2\,\dd r_s,
  \qquad n=\partial_t-\beta\partial_x .
 \ee
-For a moving bubble with a nonconstant profile this integral is negative. It measures the local normal projection throughout the slice. Equation \eqref{eq:adm} samples the asymptotic spatial geometry.
+For $v_s\ne0$ and a nonconstant profile, \eqref{eq:volume} is negative. This dependence on the gradient throughout the slice explains why the two measures of energy differ.
 
 \verification
-Set $v_s=0$. Both energies vanish. Now keep $v_s\ne0$ and increase the wall slope at fixed radius. The squared gradient changes \eqref{eq:volume} while the induced Cartesian metric remains identical. The negative local density also violates the dominant energy hypothesis used in the \href{https://arxiv.org/abs/gr-qc/0703035}{positive energy theorem}.
+Both energies vanish at rest. At fixed nonzero speed and radius, changing the wall thickness alters \eqref{eq:volume} while leaving \eqref{eq:adm} unchanged. The negative density violates the dominant energy hypothesis of the \href{https://arxiv.org/abs/gr-qc/0703035}{positive energy theorem}.
 \end{document}

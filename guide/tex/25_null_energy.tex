@@ -3,22 +3,33 @@
 \begin{document}
 \lesson{25}{Energy conditions}{The null energy condition}{Why do the two axial light directions suffice to detect a generic violation?}
 
-\definition
 The null energy condition requires $G(k,k)\ge0$ for every null vector $k$ when $G_{\rm N}=c=1$ and $\Lambda=0$. Homogeneity allows a future null vector to be rescaled to unit time component in an orthonormal frame.
 
-\convention
-Use $\met$ and $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$ in order $x,y,z$. Write $q=\beta_y^2+\beta_z^2$, $L=\beta_{yy}+\beta_{zz}$ and $w=\partial_x(\beta_t-\beta\beta_x)$. Subscripts denote derivatives.
+In the Alcubierre geometry we use the normal observer's frame,
+\be\label{eq:metric}
+ \met,\qquad n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
+Three combinations of derivatives distinguish the transverse gradient, the transverse Laplacian and the longitudinal variation of the shift,
+\be\label{eq:rates}
+ q=\beta_y^2+\beta_z^2,\qquad L=\beta_{yy}+\beta_{zz},\qquad w=\partial_x(\beta_t-\beta\beta_x).
+\ee
 
-\calculation
-For $k_\pm=\eh0\pm\eh1$ use $G_{\hat0\hat0}=-q/4$, $G_{\hat1\hat1}=-3q/4$ and $G_{\hat0\hat1}=-L/2$. Bilinearity gives
+The two axial null vectors differ only in the sign of their longitudinal component. The entries needed to evaluate both contractions are
+\be\label{eq:axial}
+ k_\pm=\eh0\pm\eh1,\qquad G_{\hat0\hat0}=-q/4,\quad G_{\hat1\hat1}=-3q/4,\quad G_{\hat0\hat1}=-L/2.
+\ee
+The mixed term changes sign under reversal, so bilinearity gives
 \be\label{eq:null}
  G(k_\pm,k_\pm)=-q\mp L,\qquad
  \frac{G(k_+,k_+)+G(k_-,k_-)}{2}=-q .
 \ee
-A negative mean forces at least one negative contraction. When $q=0$, both axial values in \eqref{eq:null} must vanish for the condition to hold, so $L=0$. The two axial tests leave the other directions undecided.
+The mean in \eqref{eq:null} is strictly negative wherever the shift has a nonzero transverse gradient. At least one of the axial directions must then violate the condition. When $q=0$, both axial values in \eqref{eq:null} must vanish for the condition to hold, so $L=0$. The two axial tests leave the other directions undecided.
 
-\matrixhead{Which entries can survive at a single point?}
-Set $\beta_y=\beta_z=0$ only after differentiation. Put $D=\partial_t-\beta\partial_x$. The full frame matrix at such a point is
+The exceptional case requires a pointwise calculation. Even when both transverse slopes vanish, their derivatives can survive. The operator $D$ differentiates a scalar along the normal,
+\be\label{eq:normalderiv}
+ D=\partial_t-\beta\partial_x.
+\ee
+Retaining all derivatives that survive at this event gives
 \be\label{eq:exception}
  [G_{\hat a\hat b}]_{q=0}=
  \begin{pmatrix}
@@ -33,9 +44,44 @@ Set $\beta_y=\beta_z=0$ only after differentiation. Put $D=\partial_t-\beta\part
 \ee
 Only $a$ is constrained by the two axial values. For example, the field $\beta=bxy$ at the origin gives $p=b/2$ with all other entries in \eqref{eq:exception} zero. Both axial contractions vanish. The transverse null vectors $(1,0,\pm1,0)$ instead give $\pm b$, so one direction violates the condition whenever $b\ne0$.
 
-\nexttopic{Testing nearby null directions}{A nonnegative contraction that vanishes at a pole must have zero first derivatives there.}
-\matrixhead{Move away from either pole}
-Use the components of \eqref{eq:exception} and describe a small angular neighborhood by the pair $(l,m)$. Put $s=\sqrt{1-l^2-m^2}$ and take
+\parthead{The null cone in the coordinate chart}
+We now perform the same test in coordinates. Once we scale the time component to unity, the null directions form a sphere displaced by the shift,
+\be\label{eq:sphere}
+ k^\mu=(1,V,l,m),\qquad (V+\beta)^2+l^2+m^2=1.
+\ee
+At the poles both transverse velocities vanish. The two longitudinal speeds are $-\beta\pm1$. The three coordinate entries needed at these poles give
+\begin{align}
+ G(k_\pm,k_\pm)&=G_{tt}+2V_\pm G_{tx}+V_\pm^2G_{xx}\notag\\
+ &=-\tfrac14(1+3\beta^2)q-\beta L
+    -V_\pm(L+3\beta q/2)-3V_\pm^2 q/4\notag\\
+ &=-\tfrac14[1+3(\beta+V_\pm)^2]q-(\beta+V_\pm)L=-q\mp L .
+ \label{eq:axis}
+\end{align}
+The cancellation in \eqref{eq:axis} uses the null constraint at the event. No geodesic equation or assumption of axial symmetry of the shift is needed.
+
+For $q=0$ use the five coefficients and $w$ of \eqref{eq:exception}. The corresponding coordinate matrix is
+\begingroup\matrixspace
+\be\label{eq:coordzero}
+ [G_{\mu\nu}]=\begin{pmatrix}
+ 2\beta a&a&p+\beta u&r+\beta v\\
+ a&0&u&v\\
+ p+\beta u&u&w&0\\
+ r+\beta v&v&0&w
+ \end{pmatrix}.
+\ee
+\endgroup
+The lowercase $v$ in \eqref{eq:coordzero} denotes the mixed spatial entry $G_{xz}$. To describe the two hemispheres of \eqref{eq:sphere}, we introduce
+\be\label{eq:branches}
+ s=\sqrt{1-l^2-m^2},\qquad V=-\beta\pm s.
+\ee
+Substituting these velocities in \eqref{eq:coordzero} gives
+\be\label{eq:coordcap}
+ 2a(\beta+V)+2pl+2rm+2(\beta+V)(ul+vm)+w(l^2+m^2) .
+\ee
+Only the sum $\beta+V$ survives in \eqref{eq:coordcap}. At $s=0$ the two coordinate charts meet on a circle of directions with $V=-\beta$. At $s=1$ they reproduce the two axial values in \eqref{eq:axis} for $q=0$. The next calculation tests the first angular derivatives at those poles.
+
+\parthead{The angular derivatives at the poles}
+If the null energy condition holds, the two zero values at the poles must be minima on the sphere of directions. To evaluate the slopes of \eqref{eq:coordcap} in the tetrad of \eqref{eq:exception}, we use the same transverse parameters $(l,m)$ and $s=\sqrt{1-l^2-m^2}$. The two families are
 \be\label{eq:cap}
  k_\pm(l,m)=(1,\pm s,l,m),\qquad l^2+m^2<1 .
 \ee
@@ -54,9 +100,7 @@ At $l=m=0$ both derivatives of $s$ vanish. The value and slopes of \eqref{eq:qua
  a&p+u&r+v\\-a&p-u&r-v
  \end{pmatrix}.
 \ee
-
-\results
-Since both pole values must be zero, both are minima if the condition holds. Setting the two rows of \eqref{eq:poles} to zero and adding and subtracting the equations gives $a=p=r=u=v=0$. For any null direction the reduced contraction is then
+At the two minima the first derivatives vanish. Setting the two rows of \eqref{eq:poles} to zero and adding and subtracting the equations gives $a=p=r=u=v=0$. For any null direction the reduced contraction is then
 \be\label{eq:reduction}
  [G_{\hat a\hat b}]=\diag(0,0,w,w),\qquad
  G(k,k)=w[(k^{\hat2})^2+(k^{\hat3})^2].

@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Integrated Eulerian energy) /Creator (Python / reports.py)}
@@ -31,12 +42,13 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Integrated Eulerian energy\par}
 \parttitle{01}{Definition}
-Integrate the Eulerian density over a Euclidean slice, $E=\int\rho\,d^3x$, where $\rho=-(\beta_y^2+\beta_z^2)/(32\pi)$.
+Integrating the normal density over a Euclidean slice gives \rowmath{E=\int\rho\,d^3x,\qquad \rho=-\frac{\beta_y^2+\beta_z^2}{32\pi}.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Set $\beta=-v_s f(u)$ with $v_s$ fixed. With $u=r_s/R$ and $\kappa=\sigma R$, use $f(u)=[\tanh(\kappa(u+1))-\tanh(\kappa(u-1))]/(2\tanh\kappa)$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. The center speed is fixed across the slice and $\beta=-v_s f$. The normalized profile is \rowmath{u=r_s/R,\qquad\kappa=\sigma R,\qquad f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}.}
 \parttitle{03}{Calculation}
-Integrate $\sin^2\theta$ over solid angle about the $x$ axis. Compute $I=\int_0^\infty u^2 f_u^2\,du$ both radially and with $w=\kappa(u-1)$. For $\kappa\gg1$ use $\int_{-\infty}^\infty\mathrm{sech}^4 w\,dw$ in the wall.
+The angular integral contributes $8\pi/3$. We evaluate the radial integral directly and with a change of variable that resolves the wall, \rowmath{I=\int_0^\infty u^2 f_u^2\,du,\qquad w=\kappa(u-1).}
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{\int\sin^2\theta\,d\Omega=\frac{8 \pi}{3}}
@@ -52,14 +64,14 @@ $\kappa$ & $I$ (wall) & $I$ (radius) & $|E|/(Rv_s^2)$ & Thin limit & Error (\%)\
 16 & 5.340051 & 5.340051 & 0.445004 & 0.444444 & 0.125805\\
 32 & 10.670026 & 10.670026 & 0.889169 & 0.888889 & 0.031481\\
 \bottomrule\end{tabular*}\par}
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 22.01 & Solid angle and boundary layer coefficient & 3 & 0 & exact & \textbf{\color{teal}PASS}\\
 22.02 & Radial integrals in two variables & 5 & 1.776e-15 & 1.0e-10 & \textbf{\color{teal}PASS}\\
 22.03 & Reference at kappa = 8 & 1 & 4.441e-16 & 1.0e-11 & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/integrals.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

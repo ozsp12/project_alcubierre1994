@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Oblique null geodesic) /Creator (Python / reports.py)}
@@ -31,12 +42,13 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Oblique null geodesic\par}
 \parttitle{01}{Definition}
-An affinely parameterized light ray satisfies $\nabla_k k=0$ and has null Hamiltonian $\mathcal H=g^{\mu\nu}p_\mu p_\nu/2$.
+An affinely parameterized light ray satisfies $\nabla_k k=0$ and has vanishing Hamiltonian, \rowmath{\mathcal H=\tfrac12 g^{\mu\nu}p_\mu p_\nu=0.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use the Eulerian orthonormal frame $e_{\hat0}=n=\partial_t-\beta\partial_x$, $e_{\hat i}=\partial_i$, $i=x,y,z$. Hats $0,1,2,3$ label $n,x,y,z$. Use $p_\mu=g_{\mu\nu}k^\nu$, $R=1$, $\sigma R=4$ and $v_s=0.6$. Launch at the origin with Eulerian components $(1,0.8,0.48,0.36)$. With $u=r_s/R$ and $\kappa=\sigma R$, use $f(u)=[\tanh(\kappa(u+1))-\tanh(\kappa(u-1))]/(2\tanh\kappa)$. Here $\beta=-v_s f$ and $r_s^2=(x-v_s t)^2+y^2+z^2$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We use the Eulerian frame, \rowmath{e_{\hat0}=n=\partial_t-\beta\partial_x,\qquad e_{\hat i}=\partial_i,\quad i=1,2,3.} We use $p_\mu=g_{\mu\nu}k^\nu$, $R=1$, $\sigma R=4$ and $v_s=0.6$. The ray leaves the origin with Eulerian components $(1,0.8,0.48,0.36)$. The normalized profile is \rowmath{u=r_s/R,\qquad\kappa=\sigma R,\qquad f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}.} For uniform motion we use \rowmath{\beta=-v_s f,\qquad r_s^2=(x-v_s t)^2+y^2+z^2.}
 \parttitle{03}{Calculation}
-Integrate the connection equation and Hamilton's equations separately to $\lambda=3$. Compare positions at 151 points and monitor $p_t+v_s p_x$. The graph uses $\xi=x-v_st$, $\rho^2=y^2+z^2$.
+We integrate the geodesic equation and Hamilton's equations separately to $\lambda=3$. At 151 points we compare positions and monitor $p_t+v_s p_x$. The graph uses $\xi=x-v_st$, $\rho^2=y^2+z^2$.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{\mathcal H=- \frac{\beta^{2} p_{x}^{2}}{2} + \beta p_{t} p_{x} - \frac{p_{t}^{2}}{2} + \frac{p_{x}^{2}}{2} + \frac{p_{y}^{2}}{2} + \frac{p_{z}^{2}}{2}}
@@ -50,10 +62,10 @@ $\lambda$ & $t$ & $x$ & $y$ & $z$ & $g(k,k)$ & $p_t+v_s p_x$\\\midrule
 3.000 & 4.703 & 4.344 & 2.324 & 1.743 & 3.1e-15 & -1.00000\\
 \bottomrule\end{tabular*}\par}
 \par\vspace{4pt}\centerline{\includegraphics[width=.68\linewidth]{../figures/oblique.png}}
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 33.01 & Null norm & 151 & 1.052e-13 & 2.0e-09 & \textbf{\color{teal}PASS}\\
 33.02 & Killing charge plus unity & 151 & 5.751e-14 & 2.0e-09 & \textbf{\color{teal}PASS}\\
@@ -61,4 +73,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 33.04 & Hamiltonian from inverse metric & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/oblique.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

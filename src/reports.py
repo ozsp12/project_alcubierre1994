@@ -26,18 +26,29 @@ STYLE = r"""\documentclass[11pt,a4paper]{article}
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 """
 
@@ -116,8 +127,9 @@ def formula(label, value):
     if isinstance(value, s.Expr) and value.is_Add and len(value.args)>6:
         terms = value.as_ordered_terms()
         parts = []
-        for j in range(0,len(terms),4):
-            group = latex_value(s.Add(*terms[j:j+4], evaluate=False))
+        width = 7 if len(terms) == 7 else 6
+        for j in range(0, len(terms), width):
+            group = latex_value(s.Add(*terms[j:j+width], evaluate=False))
             if j and not group.startswith("-"):
                 group = "+"+group
             parts.append(group)
@@ -163,9 +175,7 @@ def formula_grid(lines, limit=66):
                 out.append(r"\rowmath{"+pending.pop()+"}")
             out.append(r"\rowmath{"+item+"}")
         elif pending:
-            out.append(r"\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{"+pending.pop()+
-                       r"}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{"+item+
-                       r"}\end{minipage}\par")
+            out.append(r"\rowmath{"+pending.pop()+r",\qquad "+item+"}")
         else:
             pending.append(item)
     if pending:
@@ -182,7 +192,8 @@ def expression_grid(number, h, rows):
             parts.append(formula_grid([formula(k,v) for k,v in items if v!=0], limit=150))
     else:
         values = dict(rows)
-        parts.append(formula_grid([formula(label,values[key]) for key,label in FIELDS[number]]))
+        parts.append(formula_grid([formula(label,values[key]) for key,label in FIELDS[number]],
+                                  limit=130 if number == 21 else 66))
     parts.append(r"\endgroup")
     return "\n".join(parts)
 
@@ -218,7 +229,7 @@ def checks(rows):
     if not rows:
         raise ValueError("Missing verification")
     lines = [r"{\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}",
-             r"\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule",
+             r"\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule",
              r"ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule"]
     for _, name, method, size, maximum, tolerance, status, group in rows:
         observed = str(maximum) if method=="symbolic" else f"{maximum:.3e}"
@@ -237,23 +248,24 @@ def probe_note(number, probes):
     x = s.Matrix(s.symbols("t x y z"))
     expr = s.latex(s.expand(32*polynomial(x)))
     coordinates = ", ".join(s.latex(p) for p in points)
-    method = ("Compare the metric and its inverse directly." if number == 1 else
-              r"Use five-point centered differences on $g$." if number == 2 else
-              r"Use five-point differences on $g$ and nine-point differences on $\Gamma$.")
-    return (r"{\footnotesize Exact coordinate samples at $"+coordinates+r"$. "+method+
-            r"\par\rowmath{32\beta_{\rm test}="+expr+r"}}")
+    method = ("We compare the metric and its inverse directly." if number == 1 else
+              r"We use five-point centered differences on $g$." if number == 2 else
+              r"We use five-point differences on $g$ and nine-point differences on $\Gamma$.")
+    return (r"{\footnotesize We test the polynomial shift at $"+coordinates+r"$. "+method+
+            r"\par\rowmath{32\beta_{\rm test}="+expr+r".}}")
 
 def render(number, h, rows, audit, probes, samples):
     _,title,source = CATALOG[number]
     definition, convention, calculation = SECTIONS[number]
     tests = [r for r in audit.rows if r[0]==number]
-    metric = r"$ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}="+latex_value(h.g[0,1])+r"$."
+    metric = (r"\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}="
+              + latex_value(h.g[0,1]) + r".}")
     if number in (14, 21, 30, 33):
         convention += " " + PROFILE
         if number in (14, 21):
             convention += r" Plots use $v_s=1$, $\kappa=8$, $z=0$."
         else:
-            convention += r" Here $\beta=-v_s f$ and $r_s^2=(x-v_s t)^2+y^2+z^2$."
+            convention += r" For uniform motion we use \rowmath{\beta=-v_s f,\qquad r_s^2=(x-v_s t)^2+y^2+z^2.}"
     parts = [
         "% Generated by python src/run.py from evaluated SymPy and SciPy results.",
         STYLE,r"\pdfinfo{/Title ("+title+r") /Creator (Python / reports.py)}",
@@ -263,24 +275,25 @@ def render(number, h, rows, audit, probes, samples):
         r"{\fontsize{21}{24}\selectfont\bfseries "+title+r"\par}",
         r"\parttitle{01}{Definition}",definition,
         r"\parttitle{02}{Convention}",
-        r"$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. "+metric,
+        r"In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,",
+        metric,
         r"Subscripts on $\beta$ denote partial derivatives. "+convention,
         r"\parttitle{03}{Calculation}",calculation,
         r"\parttitle{04}{Results}",expression_grid(number,h,rows),sample_table(number,samples)]
     if number in FIGURES:
         image = Path(os.path.relpath(FIGURE_DIR/(FIGURES[number]+".png"),TEX))
-        width = {14:".68",21:".74",28:".64",30:".72",33:".68"}.get(number,".78")
+        width = {14:".68",21:".74",28:".64",30:".59",33:".68"}.get(number,".78")
         parts.append(r"\par\vspace{4pt}\centerline{\includegraphics[width="+width+
                      r"\linewidth]{"+image.as_posix()+r"}}")
     if number in (14, 21):
         caption = {14: r"Expansion (teal) lies behind the center. Contraction (red) lies ahead along $+x$.",
-                   21: r"At P the density vanishes. At Q the expansion vanishes. The plot uses $\mathcal E=\rho$."}
+                   21: r"The density $\mathcal E=\rho$ vanishes at P, while the expansion vanishes at Q."}
         parts.append(r"\centerline{\footnotesize\sffamily "+caption[number]+"}")
-    parts.extend([r"\vfil\parttitle{05}{Verification}",probe_note(number,probes), checks(tests),
+    parts.extend([r"\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}",probe_note(number,probes), checks(tests),
                   r"\vspace{6pt}{\footnotesize\sffamily\color{muted}"+
                   r"\texttt{"+DATA.as_posix()+"/"+escape(source)+r".csv}\hfill "
                   r"Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}",
-                  r"\end{document}",""])
+                  r"\end{minipage}\end{document}",""])
     return "\n".join(parts)
 
 

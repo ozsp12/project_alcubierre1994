@@ -3,30 +3,74 @@
 \begin{document}
 \lesson{23}{Energy conditions}{The weak energy condition}{What can a single observer establish about a condition on all observers?}
 
-\definition
-The weak energy condition requires every timelike observer to measure a nonnegative local density. With $G_{\rm N}=c=1$ and $\Lambda=0$ this means $G(U,U)\ge0$ for every timelike $U$. The inequality is homogeneous, so a test vector need not have unit norm.
+The weak energy condition requires every timelike observer to measure a nonnegative local energy density. In geometrized units with zero cosmological constant, this amounts to
+\be\label{eq:wec}
+ G(U,U)\ge0\qquad\text{for every timelike }U.
+\ee
+Rescaling a tangent multiplies the contraction by a positive square, so one representative of each timelike direction suffices.
 
-\convention
-Use $\met$ and the orthonormal frame $\eh0=n=\partial_t-\beta\partial_x$, $\eh i=\partial_i$. Write $q=\beta_y^2+\beta_z^2$, $w=\partial_x(\beta_t-\beta\beta_x)$, with subscripts denoting derivatives. The matrix entries below are frame components.
+The line element and the orthonormal frame of the normal observers are
+\be\label{eq:metric}
+ \met,\qquad n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
+For the frame calculation we distinguish the squared transverse gradient from the derivative along the direction of motion,
+\be\label{eq:rates}
+ q=\beta_y^2+\beta_z^2,\qquad w=\partial_x(\beta_t-\beta\beta_x).
+\ee
+Subscripts denote partial derivatives.
 
-\calculation
-Start with $U=n$. The normal projection gives
+The normal is a natural first choice because its contraction depends only on the transverse gradient,
 \be\label{eq:weak}
  G(n,n)=-q/4,\qquad \rho=-q/(32\pi).
 \ee
-Whenever $q>0$, this observer alone disproves the condition. At $q=0$ the test is inconclusive. Try $U=n+s\eh i$ for $|s|<1$. For each spatial direction the contraction becomes
+Wherever $q>0$, the negative density in \eqref{eq:weak} establishes a violation. At $q=0$ the normal measures zero density, and an arbitrarily small change in velocity may change its sign. For $U=n+s\eh i$ with $|s|<1$ the contraction in each spatial direction becomes
 \be\label{eq:boost}
  G(U,U)=2sG_{\hat0\hat i}+s^2G_{\hat i\hat i}.
 \ee
 The two signs of small $s$ force every linear coefficient to vanish. The remaining spatial quadratic form must be positive semidefinite. Its $xx$ entry is $-3q/4=0$, so its $xy$ and $xz$ entries must also vanish by the two-by-two principal minors.
 
-\results
 The transverse block at $q=0$ is $w$ times the identity. Thus the weak condition holds exactly when the frame matrix reduces to
 \be\label{eq:reduced}
  [G_{\hat a\hat b}]=\diag(0,0,w,w),\qquad w\ge0 .
 \ee
 Sufficiency follows by contracting \eqref{eq:reduced} with any vector. The necessary vanishing of the mixed entries is additional information beyond \eqref{eq:weak}.
 
+\parthead{The timelike cone in coordinates}
+We can also test all timelike directions directly in the chart. By homogeneity we choose
+\be\label{eq:tangent}
+ U^\mu=(1,v,l,m),\qquad r=v+\beta.
+\ee
+The shift changes the longitudinal velocity relative to the normal. In these variables the timelike inequality becomes
+\be\label{eq:cone}
+ g(U,U)=-1+r^2+l^2+m^2<0 .
+\ee
+At a point with zero transverse gradient the second derivatives of the shift can still be nonzero. We collect their contributions in the coefficients
+\be\label{eq:terms}
+ L=\beta_{yy}+\beta_{zz},\qquad a=-\tfrac12L,\qquad p_A=\tfrac12\beta_{xA},\qquad u_A=-\tfrac12(\beta_{tA}-\beta\beta_{xA}).
+\ee
+Here $A$ labels either transverse direction. The coordinate Einstein tensor at the event is
+\begingroup\matrixspace
+\be\label{eq:zero}
+ [G_{\mu\nu}]=\begin{pmatrix}
+ 2\beta a&a&p_y+\beta u_y&p_z+\beta u_z\\
+ a&0&u_y&u_z\\
+ p_y+\beta u_y&u_y&w&0\\
+ p_z+\beta u_z&u_z&0&w
+ \end{pmatrix}.
+\ee
+\endgroup
+Contracting \eqref{eq:zero} with $(1,v,l,m)$ twice and collecting $v+\beta$ gives
+\be\label{eq:poly}
+ G(U,U)=2ar+2(p_y l+p_z m)+2r(u_y l+u_z m)+w(l^2+m^2) .
+\ee
+In \eqref{eq:cone} the normal lies at $r=l=m=0$. It has zero density here. If the polynomial in \eqref{eq:poly} is nonnegative throughout the open ball, its first derivatives there vanish. Hence $a=p_y=p_z=0$.
+
+Fix $0<|r|<1$ and vary $l$ through zero with $m=0$. Both signs of $l$ are allowed, so $2ru_y$ must vanish. Varying $m$ in the same way gives $u_z=0$. A purely transverse velocity now forces $w\ge0$. Conversely these conditions reduce \eqref{eq:poly} to a nonnegative square sum. In this special case the coordinate matrix and the frame matrix in \eqref{eq:reduced} coincide, even at nonzero $\beta$.
+
 \verification
-For $\beta=b(y^2+z^2)$ on the axis, $q=0$ but $G_{\hat0\hat1}=-2b$. Equation \eqref{eq:boost} becomes $-4bs$. For $b\ne0$ choose $s$ of the same sign. The boosted observer detects a violation missed by the normal observer.
+A quadratic transverse shift shows why testing the normal alone is inconclusive. On the axis the normal density vanishes, yet \eqref{eq:boost} gives
+\be\label{eq:boosttest}
+ \beta=b(y^2+z^2),\qquad G_{\hat0\hat1}=-2b,\qquad G(n+s\eh1,n+s\eh1)=-4bs.
+\ee
+For nonzero $b$ an observer moving with a small velocity of the same sign measures a negative density.
 \end{document}

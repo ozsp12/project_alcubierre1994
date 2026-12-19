@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Eulerian normal) /Creator (Python / reports.py)}
@@ -31,12 +42,13 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Eulerian normal\par}
 \parttitle{01}{Definition}
-Eulerian observers follow the future unit normal to $t=\mathrm{const}$. Their acceleration is $a^\mu=n^\nu\nabla_\nu n^\mu$.
+Eulerian observers follow the future unit normal to $t=\mathrm{const}$. Their acceleration is \rowmath{a^\mu=n^\nu\nabla_\nu n^\mu.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Set $\xi=x-x_s(t)$, $r_s^2=\xi^2+y^2+z^2$, $v_s=\dot x_s$ and $\beta=-v_s f(r_s)$. Use $f(0)=1$. The coframe is ordered as $(dt,dx+\beta\,dt,dy,dz)$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We measure distance from the moving center and prescribe \rowmath{\xi=x-x_s(t),\qquad r_s^2=\xi^2+y^2+z^2,\qquad v_s=\dot x_s,\qquad\beta=-v_s f(r_s).} The profile satisfies $f(0)=1$. The coframe is ordered as $(dt,dx+\beta\,dt,dy,dz)$.
 \parttitle{03}{Calculation}
-Raise $n_\mu=-\partial_\mu t$ and add the connection term to $n^\nu\partial_\nu n^\mu$. On the central trajectory substitute $dx=v_s\,dt$ in the interval.
+Raising $n_\mu=-\partial_\mu t$ gives the tangent whose acceleration includes both $n^\nu\partial_\nu n^\mu$ and the connection term. On the central trajectory $dx=v_s\,dt$ cancels the shift in the interval.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{C=\left(\begin{matrix}1 & 0 & 0 & 0\\\beta & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right)}
@@ -44,17 +56,17 @@ Raise $n_\mu=-\partial_\mu t$ and add the connection term to $n^\nu\partial_\nu 
 \rowmath{n_\mu=\left(\begin{matrix}-1 & 0 & 0 & 0\end{matrix}\right)}
 \rowmath{g(n,n)=-1}
 \rowmath{a^\mu=\left(\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right)}
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\beta(0)=- v_{s}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{(d\tau/dt)_{\rm center}=1}\end{minipage}\par
+\rowmath{\beta(0)=- v_{s},\qquad (d\tau/dt)_{\rm center}=1}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 12.01 & Normal covector and norm & 5 & 0 & exact & \textbf{\color{teal}PASS}\\
 12.02 & Four acceleration & 4 & 0 & exact & \textbf{\color{teal}PASS}\\
 12.03 & Central proper time & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

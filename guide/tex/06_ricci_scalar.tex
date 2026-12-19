@@ -3,26 +3,54 @@
 \begin{document}
 \lesson{06}{Curvature}{The Ricci scalar}{Why can the sign of a trace change when a time index is raised?}
 
-\definition
-The Ricci scalar $R=g^{\mu\nu}R_{\mu\nu}$ contracts both slots of the Ricci tensor with the inverse metric. Its value at an event is independent of the coordinate chart and of the orthonormal frame used to evaluate it.
+The Ricci scalar is the trace of the Ricci tensor. The inverse metric supplies the weights in this trace. In an orthonormal frame the temporal weight is negative, whereas in coordinates the mixed entries can also contribute. Both calculations must yield the same number at each event.
 
-\convention
-Use $\met$ with $c=1$ and $R_{\mu\nu}=R^\alpha{}_{\mu\alpha\nu}$ from the commutator $[\nabla_\alpha,\nabla_\nu]$. Let $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$, and abbreviate
+With $c=1$ we adopt the following metric and curvature convention,
+\be\label{eq:metric}
+ \met,\qquad [\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b.
+\ee
+Contracting the first and third curvature indices fixes the Ricci tensor and its scalar trace,
+\be\label{eq:traceR}
+ R_{\mu\nu}=R^\alpha{}_{\mu\alpha\nu},\qquad R=g^{\mu\nu}R_{\mu\nu}.
+\ee
+In the Eulerian frame the time direction is the unit normal and the spatial vectors are Cartesian. We denote differentiation along the normal by $D$ and introduce the combinations
 \be\label{eq:derivatives}
  D=\partial_t-\beta\partial_x,\qquad Q=\partial_x(D\beta),\qquad
  q=(\partial_y\beta)^2+(\partial_z\beta)^2 .
 \ee
-The order of differentiation matters because the coefficient of $\partial_x$ in $D$ depends on position.
+In particular, $Q=D\beta_x-\beta_x^2$ because the longitudinal derivative also acts on the coefficient of $\partial_x$ in $D$.
 
-\calculation
-The Ricci tensor in the normal frame has diagonal entries $Q-q/2$, $-Q-q/2$, $\beta_y^2/2$ and $\beta_z^2/2$. Weight these with the diagonal of the inverse frame metric,
+In the normal frame the trace is the signed sum of the diagonal entries. The inverse frame metric reverses the sign of the time component and leaves the other three signs unchanged, giving
 \be\label{eq:sum}
  R=-\bigl(Q-\tfrac12q\bigr)+\bigl(-Q-\tfrac12q\bigr)
       +\tfrac12(\beta_y^2+\beta_z^2)=-2Q+\tfrac12 q .
 \ee
-The first two $q$ contributions cancel. In coordinates the comparable calculation includes the off-diagonal term $2\beta R_{tx}$.
+The first two contributions proportional to $q$ cancel in \eqref{eq:sum}. In coordinates this cancellation also involves the off-diagonal term $2\beta R_{tx}$.
 
-\results
+In coordinates the two mixed entries of the inverse metric coincide. We write
+\be\label{eq:params}
+ s=1-\beta^2,\qquad L=\beta_{yy}+\beta_{zz}.
+\ee
+Since the transverse block is the identity, the contraction in \eqref{eq:traceR} becomes
+\be\label{eq:coord}
+ R=-R_{tt}+2\beta R_{tx}+sR_{xx}+R_{yy}+R_{zz}.
+\ee
+Substituting the coordinate Ricci components into \eqref{eq:coord} gives the following contributions before collection,
+\begin{align}
+ -R_{tt}&=-sQ+\tfrac12(1+\beta^2)q+\beta L,\label{eq:tt}\\
+ 2\beta R_{tx}&=-2\beta^2Q-\beta^2q-\beta L,\label{eq:tx}\\
+ sR_{xx}&=-sQ-\tfrac12 s q,\qquad
+ R_{yy}+R_{zz}=\tfrac12q .\label{eq:xx}
+\end{align}
+The Laplacian cancels between \eqref{eq:tt} and \eqref{eq:tx}. The combined coefficient of the squared transverse gradient in the longitudinal block is
+\be\label{eq:cancellation}
+ \tfrac12(1+\beta^2)-\beta^2-\tfrac12s=0.
+\ee
+Thus only the transverse diagonal contributes to that part of the trace. Collecting the remaining terms reproduces \eqref{eq:sum}.
+
+\parthead{The trace at $|\beta|=1$}
+At an event where the shift equals unity, the longitudinal diagonal drops out of \eqref{eq:coord}. The entire dependence on $Q$ then comes from the mixed entry. A trace that used only diagonal terms would lose that contribution.
+
 Expanding the derivative in \eqref{eq:derivatives} makes the product rule explicit,
 \be\label{eq:scalar}
  R=-2\beta_{tx}+2\beta_x^2+2\beta\beta_{xx}
@@ -30,6 +58,20 @@ Expanding the derivative in \eqref{eq:derivatives} makes the product rule explic
 \ee
 The terms in \eqref{eq:scalar} all have units of inverse length squared. A purely time-dependent shift gives zero, as expected from a translation of the spatial coordinate.
 
+Consider a shift that equals unity at the origin but has a nonzero transverse slope there,
+\be\label{eq:test}
+ \beta=1+ay+\tfrac14a^2tx,\qquad (q,L,Q)_{0}=(a^2,0,a^2/4).
+\ee
+At that event the three surviving contributions cancel,
+\be\label{eq:example}
+ R=a^2-\tfrac32a^2+\tfrac12a^2=0,\qquad R_{xyxy}=-\tfrac14a^2.
+\ee
+Thus a plane can have nonzero curvature even when the scalar trace vanishes. The Einstein and Ricci tensors agree at this event because the trace correction is zero.
+
 \verification
-In four dimensions $G^\mu{}_\mu=R-\tfrac12(4)R=-R$. Contracting the Einstein tensor therefore supplies a second route to \eqref{eq:sum}. Vanishing scalar curvature alone imposes only one relation on the full curvature tensor.
+Contracting the Einstein tensor provides an independent check. In four dimensions the trace of the identity is four, so
+\be\label{eq:einstein}
+ G^\mu{}_\mu=R-\tfrac12(4)R=-R.
+\ee
+This gives a second route to \eqref{eq:sum} and constrains only one combination of curvature components.
 \end{document}

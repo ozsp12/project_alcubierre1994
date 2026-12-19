@@ -3,26 +3,72 @@
 \begin{document}
 \lesson{26}{Energy conditions}{The strong energy condition}{How does a null direction diagnose timelike defocusing?}
 
-\definition
-The strong energy condition in geometric form requires $R(U,U)=R_{\mu\nu}U^\mu U^\nu\ge0$ for every timelike $U$. The contraction enters Raychaudhuri's equation with a minus sign. A positive value contributes to focusing of freely falling observers.
+The strong energy condition is the sign requirement that makes the Ricci term in Raychaudhuri's equation favor focusing. For every timelike tangent we require
+\be\label{eq:sec}
+ R(U,U)=R_{\mu\nu}U^\mu U^\nu\ge0.
+\ee
+We take geometrized units and a vanishing cosmological constant. The metric and Eulerian frame are
+\be\label{eq:metric}
+ \met,\qquad n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
+The relevant transverse and longitudinal derivatives are
+\be\label{eq:rates}
+ q=\beta_y^2+\beta_z^2,\qquad w=\partial_x(\beta_t-\beta\beta_x).
+\ee
 
-\convention
-Take $\met$, $G_{\rm N}=c=1$ and $\Lambda=0$. Use $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$, $q=\beta_y^2+\beta_z^2$ and $w=\partial_x(\beta_t-\beta\beta_x)$. Subscripts on $\beta$ denote partial derivatives. Here $R(U,U)$ denotes the Ricci bilinear form.
-
-\calculation
-Approach the two axial light directions through timelike vectors $U_\pm=(1,\pm(1-\epsilon),0,0)$ with $0<\epsilon<1$. Their norm is $\epsilon(\epsilon-2)<0$. The trace term in $G(U,U)$ tends to zero, so
+Consider two families of timelike tangents approaching the axial null directions from inside the light cone. In the tetrad of \eqref{eq:metric} they satisfy
+\be\label{eq:families}
+ U_\pm=(1,\pm(1-\epsilon),0,0),\qquad g(U_\pm,U_\pm)=\epsilon(\epsilon-2)<0,\qquad 0<\epsilon<1.
+\ee
+The trace term is proportional to this squared norm. It disappears in the null limit, leaving
 \be\label{eq:limit}
  \lim_{\epsilon\to0^+}R(U_\pm,U_\pm)=-q\mp(\beta_{yy}+\beta_{zz}).
 \ee
-If $q>0$ at least one limit is negative. Continuity then supplies a timelike violation for sufficiently small positive $\epsilon$. For $q=0$ both limits must vanish. Varying the two null directions transversely forces $G_{\hat0\hat A}\pm G_{\hat1\hat A}=0$ for each transverse $A$ and both signs, since the axial values must be minima.
+If the transverse gradient is nonzero, at least one limit is negative. By continuity, nearby timelike observers also violate \eqref{eq:sec}. If the gradient vanishes and the condition holds, both limits must be zero. The two axial values must then be minima. Varying each direction transversely gives the slope conditions
+\be\label{eq:slopes}
+ G_{\hat0\hat A}+G_{\hat1\hat A}=0,\qquad G_{\hat0\hat A}-G_{\hat1\hat A}=0,\qquad A=y,z.
+\ee
 
-\results
-The remaining Einstein matrix is $\diag(0,0,w,w)$. Its trace is $2w$. Trace reversal yields
+Adding and subtracting the two slope conditions eliminates both sets of mixed entries. The remaining Einstein matrix is $\diag(0,0,w,w)$. Its trace is $2w$. Trace reversal yields
 \be\label{eq:reverse}
  [R_{\hat a\hat b}]=\diag(w,-w,0,0),\qquad
  R(U,U)=w\big[(U^{\hat0})^2-(U^{\hat1})^2\big].
 \ee
 The bracket is positive for every timelike vector. Thus the reduced case in \eqref{eq:reverse} satisfies the condition exactly when $w\ge0$.
+
+\parthead{Timelike limits in coordinates}
+An axial tangent with unit coordinate time component has physical longitudinal velocity $\lambda$ relative to the normal. Its squared norm is
+\be\label{eq:norm}
+ U^\mu=(1,V,0,0),\qquad\lambda=V+\beta,\qquad g(U,U)=\lambda^2-1.
+\ee
+We write $L$ for the transverse Laplacian of the shift. Contracting the coordinate Ricci components with \eqref{eq:norm} gives
+\begin{align}
+ R(U,U)&=R_{tt}+2V R_{tx}+V^2R_{xx}\notag\\
+ &=(1-\beta^2)w-(1+\beta^2)q/2-\beta L
+       -V(2\beta w+L+\beta q)-V^2(w+q/2)\notag\\
+ &=(1-\lambda^2)w-\tfrac12(1+\lambda^2)q-\lambda L .
+ \label{eq:poly}
+\end{align}
+Letting the relative speed in \eqref{eq:norm} approach unity reproduces \eqref{eq:limit}. For the normal observer, \eqref{eq:poly} gives $w-q/2$. Normalization preserves both signs. When the transverse gradient and Laplacian vanish, we perturb either axial null direction by a transverse velocity $l$. The null constraint gives
+\be\label{eq:perturb}
+ V=-\beta\pm\sqrt{1-l^2},\qquad \left.\frac{\dd V}{\dd l}\right|_{l=0}=0.
+\ee
+Stationarity of the contraction at each pole therefore requires
+\be\label{eq:slope}
+ R_{tA}+(-\beta\pm1)R_{xA}=0 .
+\ee
+Subtract the two signs in \eqref{eq:slope} and then substitute back. Both $R_{xA}$ and $R_{tA}$ vanish. The transverse Ricci block already vanishes at $q=0$. Thus
+\be\label{eq:coord}
+ [R_{\mu\nu}]=w\begin{pmatrix}
+ 1-\beta^2&-\beta&0&0\\
+ -\beta&-1&0&0\\0&0&0&0\\0&0&0&0
+ \end{pmatrix}.
+\ee
+For any timelike tangent, \eqref{eq:coord} reduces to
+\be\label{eq:sufficient}
+ R(U,U)=w\left[(U^t)^2-(U^x+\beta U^t)^2\right].
+\ee
+The bracket exceeds the sum of the squared transverse components, so it is strictly positive. Nonnegative $w$ is sufficient. The normal observer shows that it is also necessary.
 
 \verification
 For a planar shift $\beta=Hx$ with constant $H\ne0$, one has $w=-H^2$. Both axial limits in \eqref{eq:limit} vanish, yet $R(n,n)=-H^2$ for $n=\eh0$. This shows why vanishing axial tests require a separate timelike calculation.

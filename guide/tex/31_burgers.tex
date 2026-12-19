@@ -3,13 +3,13 @@
 \begin{document}
 \lesson{31}{Planar geometry}{The Burgers reduction}{Why does the sign of the nonlinear term depend on the shift convention?}
 
-\definition
-The planar reduction assumes $\beta=\beta(t,x)$ throughout an open region. In vacuum with $\Lambda=0$, every component of $G$ vanishes there. This is stronger than requiring the two transverse first derivatives to vanish at one point.
+The planar reduction assumes $\beta=\beta(t,x)$ throughout an open region. In vacuum with $\Lambda=0$, every component of $G$ vanishes there. The restriction to an open region is essential because the vanishing of the first transverse derivatives at a single event leaves the transverse Hessian unconstrained.
 
-\convention
-Take $\met$ with $c=1$ and the normal $n=\partial_t-\beta\partial_x$. The scalar derivative along the normal is $D=\partial_t-\beta\partial_x$. Write $Q=\partial_x(D\beta)$ and use $\partial_x,\partial_y,\partial_z$ as the spatial frame.
+The spatial frame consists of the Cartesian coordinate vectors. We denote differentiation of a scalar along the normal by $D$ and its longitudinal variation, when applied to the shift, by $Q$. With our choice of metric these quantities are
+\be\label{eq:metric}
+ \met,\qquad D=\partial_t-\beta\partial_x,\qquad Q=\partial_x(D\beta).
+\ee
 
-\calculation
 With all transverse derivatives zero, the normal-frame Ricci tensor has diagonal $(Q,-Q,0,0)$ and trace $-2Q$. Subtracting half this trace times the frame metric leaves
 \be\label{eq:planar}
  [G_{\hat a\hat b}]=\diag(0,0,Q,Q),\qquad
@@ -21,9 +21,54 @@ Thus the transverse equations enforce $\partial_x(D\beta)=0$. Integrating on a c
 \ee
 The integration function is fixed by boundary data. For example, decay of $\beta$, $\beta_t$ and $\beta\beta_x$ at spatial infinity gives $F=0$.
 
-\results
-For $F=0$, the characteristics satisfy $\dd x/\dd t=-\beta$ and $\dd\beta/\dd t=0$. The speed has the same sign as the normal's coordinate velocity. In this planar family $Q$ also supplies the only independent curvature component. Smooth vacuum regions satisfying \eqref{eq:planar} are locally flat.
+\parthead{The vacuum equations in coordinates}
+For a smooth planar shift every nonzero covariant curvature entry follows by antisymmetry from the time--longitudinal plane. The inverse metric entries needed for the Ricci contraction are
+\be\label{eq:planeentries}
+ R_{txtx}=Q,\qquad g^{tt}=-1,\qquad g^{tx}=\beta,\qquad g^{xx}=1-\beta^2.
+\ee
+Contracting the first and third indices gives
+\begin{align}
+ R_{tt}&=g^{xx}R_{xtxt}=(1-\beta^2)Q,\label{eq:tt}\\
+ R_{tx}&=g^{xt}R_{xttx}=-\beta Q,\qquad
+ R_{xx}=g^{tt}R_{txtx}=-Q .\label{eq:xt}
+\end{align}
+The longitudinal block in \eqref{eq:tt}--\eqref{eq:xt} equals $-Q$ times that metric block. Tracing it gives $-2Q$. In the coordinate order $t,x,y,z$ one therefore obtains
+\be\label{eq:coord}
+ [R_{\mu\nu}]=Q\begin{pmatrix}
+ 1-\beta^2&-\beta&0&0\\-\beta&-1&0&0\\0&0&0&0\\0&0&0&0
+ \end{pmatrix},\qquad
+ [G_{\mu\nu}]=\diag(0,0,Q,Q) .
+\ee
+The $tx$ entry in \eqref{eq:coord} illustrates the role of trace reversal. The term $-\beta Q$ cancels against $+Qg_{tx}$. The transverse components receive only the trace term. Consequently $G_{tt}=G_{tx}=G_{xx}=0$ alone supplies no equation for $\beta$.
+
+The two transverse equations impose the same restriction on the shift,
+\be\label{eq:conservation}
+ \partial_x\!\left[\beta_t-\partial_x\!\left(\frac{\beta^2}{2}\right)\right]=0.
+\ee
+Integrating \eqref{eq:conservation} gives \eqref{eq:burgers}. Writing the coordinate velocity of the normal as $u=-\beta$ gives
+\be\label{eq:u}
+ u_t+u u_x=-F(t).
+\ee
+Equation \eqref{eq:u} fixes the sign of the characteristic velocity independently of the notation for the shift.
+
+\parthead{Following a characteristic}
+In the absence of forcing, a characteristic moves with the coordinate velocity of a normal observer. Along it the total derivative of the shift is zero by \eqref{eq:burgers}. If the initial position is $X$ and the initial shift is $b(X)$, the characteristic equations integrate to
+\be\label{eq:characteristics}
+ \frac{\dd x}{\dd t}=-\beta,\qquad
+ \frac{\dd\beta}{\dd t}=0,\qquad
+ x(t,X)=X-tb(X),\qquad\beta(t,x(t,X))=b(X).
+\ee
+The sign of the transport term has a geometric consequence. Two nearby characteristics move closer together where the initial shift increases with position. Their separation is controlled by the derivative of the map from initial labels to current positions,
+\be\label{eq:map}
+ \frac{\partial x}{\partial X}=1-tb'(X),\qquad
+ \beta_x(t,x(t,X))=\frac{b'(X)}{1-tb'(X)}.
+\ee
+The second equality follows by differentiating the last relation in \eqref{eq:characteristics} with respect to the initial label. It applies while the map is locally invertible. A vanishing denominator signals failure of this smooth description. Within the smooth planar vacuum region, the sole independent curvature component in \eqref{eq:planeentries} vanishes by \eqref{eq:planar}.
 
 \verification
-Insert $\beta=H(t)x$ in \eqref{eq:burgers}. Then $Q=\dot H-H^2$. Choosing $H=-1/(1+t)$ for $t>-1$ makes both sides of the homogeneous equation vanish. The characteristics are $x=x_0(1+t)$ and preserve $\beta=-x_0$. The opposite nonlinear sign would fail this check.
+For a shift linear in position the homogeneous equation reduces to an ordinary differential equation,
+\be\label{eq:linear}
+ \beta=H(t)x,\qquad \dot H-H^2=0,\qquad H(t)=-\frac{1}{1+t}\quad(t>-1).
+\ee
+Here the initial shift is $b(X)=-X$. Equation \eqref{eq:characteristics} gives $x=X(1+t)$, so the shift along each trajectory remains equal to its initial value. The denominator in \eqref{eq:map} grows with time, in agreement with the decreasing magnitude of the slope in \eqref{eq:linear}.
 \end{document}

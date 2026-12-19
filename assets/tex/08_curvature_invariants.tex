@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Quadratic curvature invariants) /Creator (Python / reports.py)}
@@ -31,24 +42,25 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Quadratic curvature invariants\par}
 \parttitle{01}{Definition}
-Form $I_R=R_{ab}R^{ab}$, $I_K=R_{abcd}R^{abcd}$ and $I_C=C_{abcd}C^{abcd}$, where $C$ denotes the Weyl tensor.
+The Ricci, Riemann and Weyl tensors give three quadratic contractions, \rowmath{I_R=R_{ab}R^{ab},\qquad I_K=R_{abcd}R^{abcd},\qquad I_C=C_{abcd}C^{abcd}.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use $D=\partial_t-\beta\partial_x$, $Q=\partial_x(D\beta)$ and $U_A=D\beta_A-2\beta_x\beta_A$ for $A=y,z$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. The normal derivative acts on the transverse slopes in \rowmath{D=\partial_t-\beta\partial_x,\quad Q=\partial_x(D\beta),\quad U_A=D\beta_A-2\beta_x\beta_A,\qquad A=y,z.}
 \parttitle{03}{Calculation}
-In an orthonormal frame multiply each squared component by one minus sign per time index. Repeat in coordinates and re-expand the three abbreviations. The independent identity is $I_K-I_C-2I_R+R^2/3=0$.
+Each time index in the frame contraction contributes a minus sign. We compare the coordinate and frame results and test the four-dimensional identity \rowmath{I_K-I_C-2I_R+R^2/3=0.}
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{R=- 2 Q + \frac{\beta_{y}^{2}}{2} + \frac{\beta_{z}^{2}}{2}}
-\rowmath{I_R=\begin{aligned}[t]&2 Q^{2} + \frac{U_{y}^{2}}{2} + \frac{U_{z}^{2}}{2} + \frac{3 \beta_{y}^{4}}{4}\\&+\frac{3 \beta_{y}^{2} \beta_{z}^{2}}{2} - \frac{\beta_{yy}^{2}}{2} - \beta_{yy} \beta_{zz} + \frac{3 \beta_{z}^{4}}{4}\\&- \frac{\beta_{xy}^{2}}{2} - \frac{\beta_{xz}^{2}}{2} - \frac{\beta_{zz}^{2}}{2}\end{aligned}}
-\rowmath{I_K=\begin{aligned}[t]&4 Q^{2} + 2 Q \beta_{y}^{2} + 2 Q \beta_{z}^{2} + 2 U_{y}^{2}\\&+2 U_{z}^{2} + \frac{11 \beta_{y}^{4}}{4} + \frac{11 \beta_{y}^{2} \beta_{z}^{2}}{2} - 2 \beta_{yy}^{2}\\&- 2 \beta_{xy}^{2} - 2 \beta_{xz}^{2} + \frac{11 \beta_{z}^{4}}{4} - 2 \beta_{zz}^{2}\\&- 4 \beta_{yz}^{2}\end{aligned}}
-\rowmath{I_C=\begin{aligned}[t]&\frac{4 Q^{2}}{3} + \frac{4 Q \beta_{y}^{2}}{3} + \frac{4 Q \beta_{z}^{2}}{3} + U_{y}^{2}\\&+U_{z}^{2} + \frac{4 \beta_{y}^{4}}{3} + \frac{8 \beta_{y}^{2} \beta_{z}^{2}}{3} - \beta_{yy}^{2}\\&- \beta_{xy}^{2} + 2 \beta_{yy} \beta_{zz} + \frac{4 \beta_{z}^{4}}{3} - \beta_{zz}^{2}\\&- \beta_{xz}^{2} - 4 \beta_{yz}^{2}\end{aligned}}
+\rowmath{I_R=\begin{aligned}[t]&2 Q^{2} + \frac{U_{y}^{2}}{2} + \frac{U_{z}^{2}}{2} + \frac{3 \beta_{y}^{4}}{4} + \frac{3 \beta_{y}^{2} \beta_{z}^{2}}{2} - \frac{\beta_{yy}^{2}}{2}\\&- \frac{\beta_{xy}^{2}}{2} - \frac{\beta_{xz}^{2}}{2} - \beta_{yy} \beta_{zz} + \frac{3 \beta_{z}^{4}}{4} - \frac{\beta_{zz}^{2}}{2}\end{aligned}}
+\rowmath{I_K=\begin{aligned}[t]&4 Q^{2} + 2 Q \beta_{y}^{2} + 2 Q \beta_{z}^{2} + 2 U_{y}^{2} + 2 U_{z}^{2} + \frac{11 \beta_{y}^{4}}{4}\\&- 2 \beta_{xy}^{2} - 2 \beta_{xz}^{2} + \frac{11 \beta_{y}^{2} \beta_{z}^{2}}{2} - 2 \beta_{yy}^{2} + \frac{11 \beta_{z}^{4}}{4} - 2 \beta_{zz}^{2}\\&- 4 \beta_{yz}^{2}\end{aligned}}
+\rowmath{I_C=\begin{aligned}[t]&\frac{4 Q^{2}}{3} + \frac{4 Q \beta_{y}^{2}}{3} + \frac{4 Q \beta_{z}^{2}}{3} + U_{y}^{2} + U_{z}^{2} + \frac{4 \beta_{y}^{4}}{3}\\&- \beta_{xy}^{2} + \frac{8 \beta_{y}^{2} \beta_{z}^{2}}{3} - \beta_{yy}^{2} + 2 \beta_{yy} \beta_{zz} + \frac{4 \beta_{z}^{4}}{3} - \beta_{zz}^{2}\\&- \beta_{xz}^{2} - 4 \beta_{yz}^{2}\end{aligned}}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 08.01 & Four dimensional scalar decomposition & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 08.02 & Kretschmann in coordinates & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
@@ -61,4 +73,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 08.09 & Re-expand Weyl squared & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/scalars.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

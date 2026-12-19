@@ -3,24 +3,55 @@
 \begin{document}
 \lesson{32}{Travel times}{Two clocks on one journey}{Which part of the journey accounts for the difference between the clocks?}
 
-\definition
-Coordinate duration $\Delta t$ can be read by synchronized clocks in the flat exterior. Proper duration $\Delta\tau$ is recorded by the traveler. The model prescribes a trajectory and neglects the time spent switching between its segments.
+The journey in Alcubierre’s construction combines inertial motion in the flat exterior with a segment along the center of the bubble. Synchronized exterior clocks record the coordinate duration $\Delta t$, while the traveler records the proper duration $\Delta\tau$. We neglect the time required to switch between segments.
 
-\convention
-Use $c=1$ and $\met$ with $\beta=-v_s f$, $f(0)=1$. Two exterior coasts each cover distance $d$ at speed $v_0<1$. The central leg covers distance $L$. The center starts at rest, accelerates at coordinate rate $a$ for time $h$ and then at $-a$ for another $h$.
+The shift follows the prescribed speed of the center. In units $c=1$ the line element and central normalization are
+\be\label{eq:metric}
+ \met,\qquad\beta=-v_s f,\qquad f(0)=1.
+\ee
+Two exterior coasts each cover a distance $d$ at a subluminal speed $v_0$. On the central segment the center starts from rest, accelerates at coordinate rate $a$ for a time $h$ and then decelerates at the same rate until it comes to rest.
 
-\calculation
-The area under the velocity curve is $2\int_0^h at\,\dd t=ah^2=L$. Thus $h=\sqrt{L/a}$ and the peak speed is $\sqrt{aL}$. On the center line $\dd x+\beta\dd t=0$ and $\dd\tau=\dd t$. On each coast $\dd\tau=\sqrt{1-v_0^2}\,\dd t$.
+The two halves of the central leg cover equal distances. The area under the velocity curve fixes the duration and the peak coordinate speed,
+\be\label{eq:triangle}
+ L=2\int_0^h at\,\dd t=ah^2,\qquad h=\sqrt{L/a},\qquad v_{\rm peak}=\sqrt{aL}.
+\ee
+At the center the longitudinal displacement cancels the shift term in \eqref{eq:metric}. Along each exterior coast the shift vanishes. The proper times on the two types of segment therefore obey
+\be\label{eq:clocks}
+ \dd\tau_{\rm center}=\dd t,\qquad \dd\tau_{\rm coast}=\sqrt{1-v_0^2}\,\dd t.
+\ee
 
-\results
 Adding the three segments yields
 \be\label{eq:times}
  \Delta t=\frac{2d}{v_0}+2\sqrt{L/a},\qquad
  \Delta\tau=\frac{2d\sqrt{1-v_0^2}}{v_0}+2\sqrt{L/a}.
 \ee
 Only the exterior coasts contribute to the difference in \eqref{eq:times}. Increasing $a$ shortens the central contribution to both clocks equally.
-\diagram{.72}{travel_time}{The integral of the coordinate speed gives the prescribed distance on the middle leg.}
+\diagram{.67}{travel_time}{The integral of the coordinate speed gives the prescribed distance on the middle leg.}
+
+\parthead{Differential aging and arrival time}
+There are two distinct time comparisons in this construction. Subtracting the two readings in \eqref{eq:times} gives the differential aging, whereas comparing the exterior reading with the light travel time $L+2d$ in flat spacetime tests whether the journey arrives earlier than the reference signal. Explicitly,
+\begin{align}
+ \Delta t-\Delta\tau&=\frac{2d}{v_0}\left(1-\sqrt{1-v_0^2}\right),\label{eq:aging}\\
+ L+2d-\Delta t&=L-2\sqrt{L/a}-2d\left(\frac{1}{v_0}-1\right).\label{eq:gain}
+\end{align}
+The last term in \eqref{eq:gain} is the time lost to the two coasting segments. A positive gain requires the central leg to compensate for that loss. In the limit $d\to0$, the clocks in \eqref{eq:aging} agree and the gain is positive whenever $aL>4$. The reference signal here travels in the flat comparison geometry.
+
+For a finite coasting distance we can solve \eqref{eq:gain} for the acceleration needed to arrive earlier. Let $T$ be the time left for the central segment after the two exterior coasts have been subtracted from the reference travel time,
+\be\label{eq:budget}
+ T=L+2d-\frac{2d}{v_0}.
+\ee
+If the coasts alone take at least as long as the reference journey, even an arbitrarily short central segment cannot produce a positive gain. Otherwise the condition on the central duration becomes
+\be\label{eq:threshold}
+ T>0,\qquad 2\sqrt{L/a}<T
+ \quad\Longleftrightarrow\quad
+ T>0,\qquad a>\frac{4L}{T^2}.
+\ee
+This bound concerns the prescribed coordinate acceleration of the center. An accelerometer on the central geodesic reads zero throughout that segment.
 
 \verification
-In light-years and years take $L=100$, $d=1$, $v_0=0.8$ and $a=4$. Then $h=5$ and $v_{\rm peak}=20$. The triangle has area $10(20)/2=100$. Equation \eqref{eq:times} gives $12.5$ years on the exterior clocks and $11.5$ years on the traveler's clock.
+For distances in light-years and times in years, consider the following example,
+\be\label{eq:example}
+ L=100,\qquad d=1,\qquad v_0=0.8,\qquad a=4.
+\ee
+Each half of the central segment lasts five years and the peak coordinate speed is twenty. The area of the triangle is therefore one hundred light-years. Equation \eqref{eq:times} gives 12.5 years for the exterior clocks and 11.5 years for the traveler. The flat reference signal takes 102 years. The arrival gain is 89.5 years, whereas the two clocks differ by one year.
 \end{document}

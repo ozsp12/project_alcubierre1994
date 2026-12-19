@@ -3,46 +3,155 @@
 \begin{document}
 \lesson{05}{Curvature}{The Einstein tensor}{Which component describes what an Eulerian observer measures?}
 
-\definition
-The Einstein tensor is the bilinear form $G= \mathrm{Ric}-\tfrac12 Rg$, where $R$ is the metric trace of the Ricci tensor. We use $R_{\mu\nu}=R^\alpha{}_{\mu\alpha\nu}$ from $[\nabla_\alpha,\nabla_\nu]$. A component is the value of this form on a specified pair of basis vectors. The choice of the first vector is crucial here.
-
-\convention
-Use $\met$ with $G_{\rm N}=c=1$ and $\Lambda=0$. In the coordinate basis $G_{tt}=G(\partial_t,\partial_t)$. In the Eulerian orthonormal frame take
+To measure the energy density at an event, an observer contracts the stress tensor twice with the unit tangent to the observer's worldline. Alcubierre uses the normal to a spatial slice in Eq.~(19) of his letter. Why does the time component of the stress tensor generally give a different answer? The distinction follows from the mixed term in the line element,
+\be\label{eq:interval}
+ \met.
+\ee
+In \eqref{eq:interval} the coordinate time vector has a longitudinal component relative to the normal observer. Subtracting that component leaves a unit timelike vector. Together with the three spatial coordinate vectors it defines the Eulerian tetrad
 \be\label{eq:frame}
  \eh0=n=\partial_t-\beta\partial_x,\qquad
  (\eh1,\eh2,\eh3)=(\partial_x,\partial_y,\partial_z).
 \ee
-Substitution in the metric gives $g(n,n)=-1$ and $g(n,\eh i)=0$. The coordinate time vector satisfies $g(\partial_t,\partial_x)=\beta$. The coordinate time direction need not even be timelike.
-
-\calculation
-Put the vectors in \eqref{eq:frame} in the columns of $P$. Both slots are covariant, so the matrix in the new frame is $P^{\mathsf T}[G_{\mu\nu}]P$. Expanding one slot at a time gives
+The vector $n$ in \eqref{eq:frame} has squared norm $-1$ and is orthogonal to each spatial vector. We set the gravitational constant and the speed of light to unity and take the cosmological constant to vanish. Our curvature convention and field equation are
+\be\label{eq:field}
+ \begin{aligned}[\nabla_\alpha,\nabla_\nu]V^\lambda&=R^\lambda{}_{\rho\alpha\nu}V^\rho,\qquad R_{\mu\nu}=R^\alpha{}_{\mu\alpha\nu},\\ 8\pi T_{\mu\nu}&=G_{\mu\nu}=R_{\mu\nu}-\tfrac12 Rg_{\mu\nu}.\end{aligned}
+\ee
+We first keep both indices down. Each column of the matrix $P$ contains the coordinate components of one tetrad vector. A bilinear form takes one vector in each argument, so its matrix transforms according to
+\be\label{eq:bilinear}
+ [G_{\hat a\hat b}]=P^{\mathsf T}[G_{\mu\nu}]P.
+\ee
+Expanding the two arguments of \eqref{eq:bilinear} gives
 \begin{align}
  G_{\hat0\hat0}&=G_{tt}-2\beta G_{tx}+\beta^2G_{xx},\label{eq:nn}\\
  G_{\hat0\hat i}&=G_{ti}-\beta G_{xi},\qquad
  G_{\hat i\hat j}=G_{ij}.\label{eq:mixed}
 \end{align}
-Equation \eqref{eq:nn} projects onto the normal twice. Equation \eqref{eq:mixed} explains the shared spatial block. The data fields \texttt{G\_dd} and \texttt{G\_frame} give the two representations of the same tensor.
-
-\matrixhead{What the trace term changes}
-Define $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$, with subscripts denoting partial derivatives. The Ricci tensor has $R_{\hat0\hat0}=Q-q/2$ and $R_{\hat1\hat1}=-Q-q/2$. Its scalar trace is $R=-2Q+q/2$. In the orthonormal frame the opposite metric signs give
+The spatial basis vectors are common to both descriptions, so only the first row and column change. Dividing \eqref{eq:nn} by $8\pi$ gives the energy density measured by the normal observer. To identify the derivatives that contribute to it, we separate the squared transverse gradient from the longitudinal derivative of the rate of change along the normal,
+\be\label{eq:gradients}
+ q=\beta_y^2+\beta_z^2,\qquad Q=\partial_x(\beta_t-\beta\beta_x).
+\ee
+Subscripts on the shift denote partial derivatives. In this notation the Ricci components derived in Note 04 and their trace are
+\be\label{eq:frameRicci}
+ R_{\hat0\hat0}=Q-\tfrac12q,\qquad R_{\hat1\hat1}=-Q-\tfrac12q,\qquad R=-2Q+\tfrac12q.
+\ee
+The time and longitudinal entries of the frame metric have opposite signs. The trace correction in \eqref{eq:field} therefore enters the two components with opposite signs,
 \begin{align}
  G_{\hat0\hat0}&=Q-\tfrac12q+\tfrac12 R=-\tfrac14q,\label{eq:normal}\\
  G_{\hat1\hat1}&=-Q-\tfrac12q-\tfrac12 R=-\tfrac34q.\label{eq:parallel}
 \end{align}
-In \eqref{eq:normal} and \eqref{eq:parallel} the longitudinal derivative $Q$ cancels. In the $yy$ and $zz$ entries it survives. Every off-diagonal component in this orthonormal frame is unchanged by trace reversal because the corresponding metric entry is zero. In the coordinate basis the $tx$ component does acquire a trace term since $g_{tx}=\beta$.
+The cancellation of $Q$ in \eqref{eq:normal} and \eqref{eq:parallel} explains why the normal density and the longitudinal stress depend only on the transverse gradient. The transverse stresses retain $Q$. To recover the same cancellation directly in coordinates, one must also include the trace term in $G_{tx}$, since $g_{tx}=\beta$.
 
-\nexttopic{Einstein in two bases}{The first row changes when the coordinate time vector replaces the unit normal.}
-
-\results
-Use $q=\beta_y^2+\beta_z^2$, $Q=\partial_x(\beta_t-\beta\beta_x)$ and let $A=y,z$. To keep the gradient terms visible, set
-\be\label{eq:short}
- L=\beta_{yy}+\beta_{zz},\quad
- U_A=(\partial_t-\beta\partial_x)\beta_A-2\beta_x\beta_A,\quad
+\parthead{Trace reversal in coordinates}
+Let $A,B$ label the transverse directions and write $s=1-\beta^2$. In addition to the quantities in \eqref{eq:gradients}, the coordinate Ricci tensor contains the transverse Laplacian and the rates of change of the transverse slopes. We use the abbreviations
+\be\label{eq:slopes}
+ L=\beta_{yy}+\beta_{zz},\qquad U_A=\beta_{tA}-\beta\beta_{xA}-2\beta_x\beta_A.
+\ee
+With this notation the components of Note 04 are
+\begin{align}
+ R_{tt}&=sQ-\tfrac12(1+\beta^2)q-\beta L,
+ &R_{tx}&=-\beta Q-\tfrac12(L+\beta q),\label{eq:r1}\\
+ R_{xx}&=-Q-\tfrac12 q,
+ &R_{tA}&=\tfrac12(\beta_{xA}-\beta U_A),\label{eq:r2}\\
+ R_{xA}&=-\tfrac12 U_A,
+ &R_{AB}&=\tfrac12\beta_A\beta_B .\label{eq:r3}
+\end{align}
+To take the trace we need the inverse metric on the time and longitudinal directions. Its two mixed entries are equal,
+\be\label{eq:inverseblock}
+ [g^{ab}]_{a,b=t,x}=\begin{pmatrix}-1&\beta\\ \beta&s\end{pmatrix}.
+\ee
+Contracting \eqref{eq:r1}--\eqref{eq:r3} with \eqref{eq:inverseblock} and adding the two transverse entries gives
+\be\label{eq:trcoord}
+ R=-R_{tt}+2\beta R_{tx}+sR_{xx}+R_{yy}+R_{zz}=-2Q+q/2 .
+\ee
+Both mixed entries enter \eqref{eq:trcoord}. Together they supply the term $-\beta L$ that cancels the Laplacian in the contribution from the time component. We denote half the scalar curvature by $H$. The quantities needed to subtract the trace are
+\be\label{eq:tracefactor}
+ H=\tfrac12R=-Q+\tfrac14 q,\qquad g_{tt}=-s,\qquad g_{tx}=\beta,\qquad g_{xx}=1.
+\ee
+Applying \eqref{eq:field} to the longitudinal block now gives
+\begin{align}
+ G_{tt}&=sQ-\tfrac12(1+\beta^2)q-\beta L+sH
+       =-\tfrac14(1+3\beta^2)q-\beta L,\label{eq:gtt}\\
+ G_{tx}&=-\beta Q-\tfrac12(L+\beta q)-\beta H
+       =-\tfrac12 L-\tfrac34\beta q,\label{eq:gtx}\\
+ G_{xx}&=-Q-\tfrac12q-H=-\tfrac34q .\label{eq:gxx}
+\end{align}
+In \eqref{eq:gtx} the trace correction removes the mixed time derivative contained in $Q$. Of the seven remaining independent entries, only the two transverse diagonal components receive a trace correction. The corresponding difference of squared slopes will be denoted by
+\be\label{eq:difference}
  \delta=\beta_y^2-\beta_z^2.
 \ee
+With this choice the two transverse stresses have equal and opposite corrections to their mean,
+\begin{align}
+ G_{tA}&=\tfrac12[(1+\beta^2)\beta_{xA}-\beta\beta_{tA}
+                       +2\beta\beta_x\beta_A], &G_{xA}&=-U_A/2,\label{eq:gta}\\
+ G_{yy}&=\beta_y^2/2-H=Q+\delta/4, &G_{yz}&=\beta_y\beta_z/2,\label{eq:gyy}\\
+ G_{zz}&=\beta_z^2/2-H=Q-\delta/4 .&&\label{eq:gzz}
+\end{align}
+The mixed derivatives $\beta_{tA}$ enter both $G_{tA}$ and $G_{xA}$ through $U_A$. Their coefficients in \eqref{eq:gta} differ by a factor of $\beta$, precisely the factor needed for their cancellation in the projection $G_{tA}-\beta G_{xA}$.
 
-\matrixhead{Eulerian orthonormal frame}
-In order $n,\partial_x,\partial_y,\partial_z$, the quantities in \eqref{eq:short} give
+\parthead{Covariant, mixed and contravariant components}
+For an arbitrary smooth shift, Eqs.~\eqref{eq:gtt}--\eqref{eq:gzz} determine all ten independent components. To display the effect of raising each index, we collect the numerators of the first row in the quantities
+\begin{align}
+ a&=-(1+3\beta^2)q-4\beta L,\qquad b=-2L-3\beta q,\label{eq:ab}\\
+ c_A&=2\beta_{xA}-2\beta U_A,\qquad A=y,z .\label{eq:ca}
+\end{align}
+In coordinate order $t,x,y,z$, equations \eqref{eq:ab} and \eqref{eq:ca} give
+\begingroup\matrixspace
+\be\label{eq:fullcoord}
+ [G_{\mu\nu}]=\frac14
+ \begin{pmatrix}
+ a&b&c_y&c_z\\
+ b&-3q&-2U_y&-2U_z\\
+ c_y&-2U_y&4Q+\delta&2\beta_y\beta_z\\
+ c_z&-2U_z&2\beta_y\beta_z&4Q-\delta
+ \end{pmatrix}.
+\ee
+\endgroup
+Dividing \eqref{eq:fullcoord} by $8\pi$ gives the covariant stress tensor. To raise the first index, we multiply on the left by the inverse metric. If $r_t$ and $r_x$ denote the first two rows, \eqref{eq:inverseblock} replaces them by
+\be\label{eq:rows}
+ r^t=-r_t+\beta r_x,\qquad r^x=\beta r_t+s r_x.
+\ee
+The transverse rows stay fixed. The new longitudinal row contains a useful combination that will recur when we raise the second index,
+\be\label{eq:dcoeff}
+ d_A=2(\beta\beta_{xA}-U_A).
+\ee
+Using \eqref{eq:rows} and \eqref{eq:dcoeff} gives the mixed tensor
+\begingroup\matrixspace
+\be\label{eq:mixedcoord}
+ 4[G^\mu{}_\nu]=
+ \begin{pmatrix}
+ q+2\beta L&2L&-2\beta_{xy}&-2\beta_{xz}\\
+ \beta a+s b&-3q-2\beta L&d_y&d_z\\
+ c_y&-2U_y&4Q+\delta&2\beta_y\beta_z\\
+ c_z&-2U_z&2\beta_y\beta_z&4Q-\delta
+ \end{pmatrix}.
+\ee
+\endgroup
+The diagonal entries of \eqref{eq:mixedcoord} give $G^\mu{}_\mu=2Q-q/2=-R$, as required in four dimensions. The off-diagonal entries illustrate the loss of matrix symmetry when only one index is raised. In particular $G^t{}_x=L/2$ generally differs from both $G_{tx}$ and $G^x{}_t$. Acting on the columns with the inverse metric restores symmetry and yields
+\begingroup\matrixspace
+\be\label{eq:uppercoord}
+ 4[G^{\mu\nu}]=
+ \begin{pmatrix}
+ -q&2L+\beta q&-2\beta_{xy}&-2\beta_{xz}\\
+ 2L+\beta q&-(3+\beta^2)q-4\beta L&d_y&d_z\\
+ -2\beta_{xy}&d_y&4Q+\delta&2\beta_y\beta_z\\
+ -2\beta_{xz}&d_z&2\beta_y\beta_z&4Q-\delta
+ \end{pmatrix}.
+\ee
+\endgroup
+The first entry of \eqref{eq:uppercoord} has a direct physical interpretation. The covector normal to the slice has just one nonzero component, so
+\be\label{eq:projection}
+ n_\mu=(-1,0,0,0),\qquad G^{\mu\nu}n_\mu n_\nu=G^{tt}=G_{\hat0\hat0}.
+\ee
+This equality follows from unit lapse and holds even where the coordinate time vector is spacelike. It applies only to the double normal projection.
+
+\parthead{Projection onto the Eulerian tetrad}
+The same conclusion follows by applying \eqref{eq:nn} and \eqref{eq:mixed} to the covariant matrix. In particular the two transverse projections reduce to
+\be\label{eq:short}
+ G_{tA}-\beta G_{xA}
+ =\tfrac12(\beta_{xA}-\beta U_A)+\tfrac12\beta U_A
+ =\tfrac12\beta_{xA},\qquad A=y,z .
+\ee
+Combining \eqref{eq:short} with the longitudinal projections gives the following matrix in the order $n,\partial_x,\partial_y,\partial_z$,
 \begingroup\matrixspace
 \be\label{eq:einstein-frame}
  [G_{\hat a\hat b}]=\frac14
@@ -54,10 +163,7 @@ In order $n,\partial_x,\partial_y,\partial_z$, the quantities in \eqref{eq:short
  \end{pmatrix}.
 \ee
 \endgroup
-The normal observer infers $8\pi\rho=G_{\hat0\hat0}=-q/4$. Call the lower right $3\times3$ block of \eqref{eq:einstein-frame}, including the factor $1/4$, $\mathsf S$. This block is common to both bases.
-
-\matrixhead{Coordinate basis}
-Insert $\partial_t=n+\beta\partial_x$ in the first row and column. In order $t,x,y,z$ the coordinate matrix is
+To check \eqref{eq:normal} and the shift terms, let $\mathsf S$ denote the lower right $3\times3$ block of \eqref{eq:einstein-frame}, including the factor $1/4$. Substituting $\partial_t=n+\beta\partial_x$ in each temporal argument restores the first row and column of the coordinate tensor,
 \be\label{eq:einstein-coord}
  [G_{\mu\nu}]=\begin{pmatrix}G_{tt}&\mathbf p^{\mathsf T}\\ \mathbf p&\mathsf S\end{pmatrix},
  \qquad
@@ -72,8 +178,89 @@ The remaining corner follows by bilinearity,
  G_{tt}=G_{\hat0\hat0}+2\beta G_{\hat0\hat1}+\beta^2G_{\hat1\hat1}
  =-\frac{1+3\beta^2}{4}\,q-\beta L .
 \ee
-For example, the second entry of $\mathbf p$ in \eqref{eq:einstein-coord} gives $G_{ty}$. Subtracting $\beta G_{xy}$ recovers $G_{\hat0\hat2}=\beta_{xy}/2$ as in \eqref{eq:mixed}.
+Thus \eqref{eq:einstein-coord} and \eqref{eq:tt} recover \eqref{eq:fullcoord} by a second route. In the accompanying data table the fields \texttt{G\_dd} and \texttt{G\_frame} correspond to \eqref{eq:fullcoord} and \eqref{eq:einstein-frame}, respectively.
+
+\parthead{The moving spherical profile}
+We now prescribe a spherical bubble whose center moves along the longitudinal axis. The trajectory determines the speed and the distance to the center,
+\be\label{eq:bubble}
+ \xi=x-x_s(t),\qquad v_s=\dot x_s,\qquad r_s^2=\xi^2+y^2+z^2,\qquad\beta=-v_s f(r_s).
+\ee
+At a fixed position, the shift changes both because the speed can vary and because the center moves. Away from the center we introduce the radial unit vector
+\be\label{eq:direction}
+ (N_x,N_y,N_z)=\frac{1}{r_s}(\xi,y,z).
+\ee
+Differentiating the radial profile once gives its gradient. Differentiating again also changes the direction in \eqref{eq:direction}, which produces the second term in the Hessian,
+\be\label{eq:radial}
+ f_i=f'N_i,\qquad f_{ij}=f''N_iN_j+\frac{f'}{r_s}(\delta_{ij}-N_iN_j).
+\ee
+Primes in \eqref{eq:radial} denote radial derivatives. At fixed $(x,y,z)$, $\partial_t f=-v_s f_x$. The product rule therefore gives
+\be\label{eq:timeprofile}
+ \beta_i=-v_s f_i,\qquad \beta_{ij}=-v_s f_{ij},\qquad
+ \beta_{ti}=-\dot v_s f_i+v_s^2 f_{xi}.
+\ee
+The translation term $v_s^2 f_{xi}$ in \eqref{eq:timeprofile} survives even at constant speed. Substitution into the combinations that determine \eqref{eq:fullcoord} gives
+\begin{align}
+ q&=v_s^2(f_y^2+f_z^2),\qquad L=-v_s(f_{yy}+f_{zz}),\label{eq:radq}\\
+ Q&=-\dot v_s f_x+v_s^2\big[(1-f)f_{xx}-f_x^2\big],\label{eq:radQ}\\
+ U_A&=-\dot v_s f_A+v_s^2\big[(1-f)f_{xA}-2f_xf_A\big].\label{eq:radU}
+\end{align}
+In \eqref{eq:radq}--\eqref{eq:radU}, the acceleration enters the two transverse diagonal stresses equally. It also enters the components that couple a transverse direction to time or to the longitudinal direction. Keeping only terms proportional to the acceleration gives
+\be\label{eq:accel}
+ G_{yy}^{(\mathrm{acc})}=G_{zz}^{(\mathrm{acc})}=-\dot v_s f_x,\qquad G_{xA}^{(\mathrm{acc})}=\tfrac12\dot v_s f_A,\qquad G_{tA}^{(\mathrm{acc})}=\tfrac12\beta\dot v_s f_A.
+\ee
+All other entries are independent of the instantaneous acceleration at fixed speed and position. In particular the projection used in Eq.~(19) of the letter is
+\be\label{eq:density}
+ G^{tt}=-\frac{v_s^2}{4}(f_y^2+f_z^2).
+\ee
+
+At the center a smooth radial profile has zero gradient and an isotropic Hessian. With the profile normalized to unity there,
+\be\label{eq:smooth}
+ f(0)=1,\qquad f_i(0)=0,\qquad f_{ij}(0)=f''(0)\delta_{ij}.
+\ee
+The gradient terms in \eqref{eq:density} disappear. The transverse Laplacian can survive, however, since it contains the radial second derivative. Inserting \eqref{eq:smooth} into the coordinate tensor leaves only
+\be\label{eq:centre}
+ G_{tt}=-2v_s^2 f''(0),\qquad G_{tx}=G_{xt}=v_s f''(0).
+\ee
+The tangent to the central trajectory is $(1,v_s,0,0)$. Its contraction with \eqref{eq:centre} gives $G_{tt}+2v_sG_{tx}=0$. A vanishing central density therefore leaves room for nonzero momentum if the profile has nonzero curvature at the origin.
+
+\parthead{Two observers at one event}
+A local example with a nonzero transverse gradient isolates the dependence of the density on the observer. Measuring lengths and times in units of a fixed length $\ell$ and curvature in units of $\ell^{-2}$, we take
+\be\label{eq:testfield}
+ \beta=\tfrac12+2y-2y^2+2xy+3ty .
+\ee
+At the origin the shift is one half. Differentiating \eqref{eq:testfield} before evaluating at the origin gives
+\be\label{eq:testvalues}
+ \begin{aligned}(\beta_y,\beta_{yy},\beta_{xy},\beta_{ty})&=(2,-4,2,3),\\(q,\delta,L,Q,U_y,U_z)&=(4,4,-4,0,2,0).\end{aligned}
+\ee
+Substituting \eqref{eq:testvalues} into \eqref{eq:fullcoord} and \eqref{eq:einstein-frame} yields
+\begingroup\matrixspace
+\be\label{eq:example}
+ [G_{\mu\nu}]=
+ \begin{pmatrix}
+ 1/4&1/2&1/2&0\\1/2&-3&-1&0\\1/2&-1&1&0\\0&0&0&-1
+ \end{pmatrix},\qquad
+ [G_{\hat a\hat b}]=
+ \begin{pmatrix}
+ -1&2&1&0\\2&-3&-1&0\\1&-1&1&0\\0&0&0&-1
+ \end{pmatrix}.
+\ee
+\endgroup
+The transverse entry in the first row doubles when we project the time direction onto the normal. To interpret the time entry, we must also normalize each observer's tangent. At this event the coordinate time vector has squared norm $-3/4$. The observer at fixed coordinates and the Eulerian observer therefore have the respective four-velocities
+\be\label{eq:velocities}
+ u=\frac{2}{\sqrt3}\partial_t,\qquad n=\partial_t-\tfrac12\partial_x.
+\ee
+Evaluating both contractions with the first matrix in \eqref{eq:example} gives
+\begin{align}
+ 8\pi T(u,u)&=\tfrac43G_{tt}=\tfrac13,\label{eq:fixed}\\
+ 8\pi T(n,n)&=G_{tt}-G_{tx}+\tfrac14G_{xx}
+   =\tfrac14-\tfrac12-\tfrac34=-1 .\label{eq:normaltest}
+\end{align}
+The signs in \eqref{eq:fixed} and \eqref{eq:normaltest} differ because the observers follow distinct worldlines. For either observer the measured density is invariant under the change of basis. At $|\beta|\ge1$ the fixed-coordinate tangent cannot be normalized to a timelike four-velocity. The normal remains well defined.
 
 \verification
-Take $\beta=ay$ with constant $a$. Then $L=Q=0$ and $q=a^2$. Equation \eqref{eq:tt} gives $G_{tt}=-(1+3\beta^2)a^2/4$, while $G(n,n)=-a^2/4$. The two agree at $y=0$. The signed trace of \eqref{eq:einstein-frame} gives $2Q-q/2=-R$ for any smooth shift.
+A linear shift provides a check that requires only one nonzero first derivative. For $\beta=ay$, the Laplacian and longitudinal derivative vanish. Equation \eqref{eq:tt} then gives
+\be\label{eq:testlinear}
+ G_{tt}=-\tfrac14(1+3\beta^2)a^2,\qquad G(n,n)=-\tfrac14a^2.
+\ee
+The values agree on the plane where the shift vanishes. For a general smooth shift the signed trace of \eqref{eq:einstein-frame} equals the negative of the scalar curvature, as required by \eqref{eq:field}.
 \end{document}

@@ -25,7 +25,7 @@ $$
 
 *Cross section at $z=0$ for $v_s=1$ and $\sigma R=8$.* At P the longitudinal gradient produces contraction while the energy density vanishes. At Q the expansion vanishes and the energy density is most negative on the same sphere.
 
-The [study guide](guide/) pairs [reading questions](guide/tex/README.md) with calculations for each section of the letter. The [Python scripts](src/run.py) independently produce [LaTeX sources](assets/tex/), [calculation reports](assets/pdf/) and [component data](assets/data/). The [verification results](assets/data/verification.csv) give residuals and tolerances for the tensor identities and numerical experiments. The [regression tests](src/test_calculations.py) include [exact comparisons](assets/data/probes.csv) at three points for a polynomial shift.
+The [study guide](guide/README.md) contains 34 independent lessons. Each pairs a [reading question](guide/tex/README.md) with a derivation and a physical interpretation. From the repository root, run `python guide/build_lessons.py 05` to compile the Einstein tensor lesson or `python guide/build_lessons.py` to rebuild all 34 individual PDFs. The [Python scripts](src/run.py) independently produce [LaTeX sources](assets/tex/), [calculation reports](assets/pdf/) and [component data](assets/data/). The [verification results](assets/data/verification.csv) give residuals and tolerances for the tensor identities and numerical experiments. The [regression tests](src/test_calculations.py) include [exact comparisons](assets/data/probes.csv) at three points for a polynomial shift.
 
 ## Reference
 

@@ -3,30 +3,44 @@
 \begin{document}
 \lesson{17}{Eulerian observers}{Raychaudhuri's equation}{Which terms govern the change of expansion along a normal worldline?}
 
-\definition
-Raychaudhuri's equation describes the rate of change of the expansion $\Theta=\nabla_\mu n^\mu$ along a congruence. For freely falling, hypersurface-orthogonal observers the acceleration and vorticity terms vanish, leaving
+Raychaudhuri's equation describes how the expansion of a family of worldlines changes along the flow. For freely falling observers whose worldlines are normal to spatial slices, the acceleration and vorticity terms vanish. The remaining terms are
 \be\label{eq:ray}
  D\Theta=-\tfrac13\Theta^2-\sigma_{ij}\sigma^{ij}-R_{\mu\nu}n^\mu n^\nu .
 \ee
 The first two terms are nonpositive. The sign of the Ricci projection determines how curvature contributes to the evolution.
 
-\convention
-Take $\met$ with $c=1$, $n=\partial_t-\beta\partial_x$ and $D=n^\mu\partial_\mu$ on scalars. Use $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Denote partial derivatives by subscripts and set $q=\beta_y^2+\beta_z^2$, $Q=\partial_x(D\beta)$.
+To evaluate the two sides independently we fix the metric and curvature convention,
+\be\label{eq:metric}
+ \met,\qquad [\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b.
+\ee
+The expansion is the divergence of the normal. We write $D$ for differentiation of a scalar along that normal and use subscripts for coordinate derivatives,
+\be\label{eq:rates}
+ \Theta=\nabla_\mu n^\mu,\qquad D=\partial_t-\beta\partial_x,\qquad q=\beta_y^2+\beta_z^2,\qquad Q=\partial_x(D\beta).
+\ee
 
-\calculation
 The metric gives $\Theta=-\beta_x$. Applying the normal derivative directly gives
 \be\label{eq:direct}
  D\Theta=-\beta_{tx}+\beta\beta_{xx}=-Q-\beta_x^2 .
 \ee
-The last term appears because $\partial_x$ also differentiates the coefficient of $\partial_x$ in $D$. Separately the trace-free deformation has squared norm $2\beta_x^2/3+q/2$, and $R(n,n)=Q-q/2$.
+The last term appears because the longitudinal derivative also acts on the coefficient of the normal derivative. On the right of \eqref{eq:ray} we need the shear norm and the transverse Laplacian,
+\be\label{eq:shearnorm}
+ \sigma_{ij}\sigma^{ij}=\tfrac23\beta_x^2+\tfrac12q,\qquad L=\beta_{yy}+\beta_{zz}.
+\ee
 
-\results
+The normal has only time and longitudinal components. The Ricci contraction therefore contains one time term, two equal mixed terms and one longitudinal term,
+\begin{align}
+ R_{tt}&=(1-\beta^2)Q-(1+\beta^2)q/2-\beta L,\label{eq:tt}\\
+ -2\beta R_{tx}&=2\beta^2Q+\beta L+\beta^2 q,\label{eq:tx}\\
+ \beta^2R_{xx}&=-\beta^2Q-\beta^2q/2 .\label{eq:xx}
+\end{align}
+Adding \eqref{eq:tt}--\eqref{eq:xx} removes $L$ and every explicit power of the shift outside $Q$. The remaining $Q-q/2$ is the Ricci term in \eqref{eq:ray}.
+
 Substituting these quantities in \eqref{eq:ray} yields
 \be\label{eq:balance}
  -\frac{\beta_x^2}{3}-\left(\frac{2\beta_x^2}{3}+\frac q2\right)
  -\left(Q-\frac q2\right)=-\beta_x^2-Q .
 \ee
-This agrees with \eqref{eq:direct}. Transverse gradients contribute to both shear and Ricci focusing. Their effects on this derivative cancel.
+The agreement with \eqref{eq:direct} follows from a cancellation between two physical contributions. The transverse gradient increases the shear term by $q/2$ in magnitude while reducing the Ricci focusing term by exactly the same amount.
 
 \verification
 For $\beta=ay$ with $a$ constant the expansion is identically zero. The shear term in \eqref{eq:balance} is $-a^2/2$ and the Ricci contribution is $+a^2/2$. This example would detect the wrong sign of the curvature term.

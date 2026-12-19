@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (ADM surface integrand) /Creator (Python / reports.py)}
@@ -31,29 +42,30 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries ADM surface integrand\par}
 \parttitle{01}{Definition}
-The Arnowitt--Deser--Misner (ADM) energy is the asymptotic surface integral of $V_i=\partial_j\gamma_{ij}-\partial_i\gamma_{jj}$ with prefactor $1/(16\pi)$.
+The Arnowitt--Deser--Misner (ADM) energy is the asymptotic surface integral of the spatial metric derivatives, \rowmath{V_i=\partial_j\gamma_{ij}-\partial_i\gamma_{jj},\qquad E_{\rm ADM}=\frac{1}{16\pi}\lim_{r\to\infty}\int_{S_r} V_i s^i\,dS.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use Cartesian asymptotically flat slices, outward unit normal $s^i$ and $\gamma_{ij}$ induced at $dt=0$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We work on asymptotically flat slices in Cartesian coordinates. The vector $s^i$ is the outward unit normal.
 \parttitle{03}{Calculation}
-Differentiate the spatial metric and contract with $s^i$ before taking the large-sphere limit. Compare with $\rho=G(n,n)/(8\pi)$, $n=\partial_t-\beta\partial_x$. For the falloff test take $\beta=-v_s f$, $r_s^2=(x-x_s)^2+y^2+z^2$. With $u=r_s/R$ and $\kappa=\sigma R$, use $f(u)=[\tanh(\kappa(u+1))-\tanh(\kappa(u-1))]/(2\tanh\kappa)$.
+We contract the spatial metric derivatives with $s^i$ before taking the large-sphere limit. We compare this surface term with the local density measured by the normal observer. The falloff test uses \rowmath{\beta=-v_s f,\qquad r_s^2=(x-x_s)^2+y^2+z^2.} The normalized profile is \rowmath{u=r_s/R,\qquad\kappa=\sigma R,\qquad f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}.}
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{(\gamma_{ij})=\left(\begin{matrix}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{matrix}\right)}
 \rowmath{(V_i)=\left(\begin{matrix}0 & 0 & 0\end{matrix}\right)}
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{V_i s^i=0}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{E_{\rm ADM}=0}\end{minipage}\par
+\rowmath{V_i s^i=0,\qquad E_{\rm ADM}=0}
 \rowmath{\rho=\frac{- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}}
 \rowmath{\lim_{u\to\infty}f(u)=0}
 \rowmath{\lim_{u\to\infty}u^2 f_u=0}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 34.01 & ADM energy surface integrand & 3 & 0 & exact & \textbf{\color{teal}PASS}\\
 34.02 & Decay of the shape and its derivative & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/metric.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

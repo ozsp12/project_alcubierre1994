@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Contracted Bianchi identity) /Creator (Python / reports.py)}
@@ -31,12 +42,13 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Contracted Bianchi identity\par}
 \parttitle{01}{Definition}
-The contracted Bianchi identity states that $G^\mu{}_\nu=R^\mu{}_\nu-\delta^\mu_\nu R/2$ has zero covariant divergence.
+The contracted Bianchi identity states that the covariant divergence of the Einstein tensor vanishes.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use $R_{\mu\nu}=R^a{}_{\mu a\nu}$ from $[\nabla_a,\nabla_\nu]$ and a $C^3$ shift. Raise the first index with $g^{\mu\nu}$. 
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. For a shift with three continuous derivatives we contract the Riemann tensor and raise the first index, \rowmath{R_{\mu\nu}=R^a{}_{\mu a\nu},\qquad G^\mu{}_\nu=R^\mu{}_\nu-\tfrac12\delta^\mu_\nu R.}
 \parttitle{03}{Calculation}
-Compute $\partial_\mu G^\mu{}_\nu+\Gamma^\mu_{\mu\lambda}G^\lambda{}_\nu-\Gamma^\lambda_{\mu\nu}G^\mu{}_\lambda$ for each $\nu$. Independently compare $2\nabla^\mu R_{\mu\nu}$ with $\partial_\nu R$.
+The connection acts with opposite signs on the two indices. We check both equivalent forms, \rowmath{\partial_\mu G^\mu{}_\nu+\Gamma^\mu_{\mu\lambda}G^\lambda{}_\nu-\Gamma^\lambda_{\mu\nu}G^\mu{}_\lambda=0,\qquad 2\nabla^\mu R_{\mu\nu}=\partial_\nu R.}
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{(\nabla_\mu G^\mu{}_\nu)_\nu=\left(\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right)}
@@ -47,13 +59,13 @@ Compute $\partial_\mu G^\mu{}_\nu+\Gamma^\mu_{\mu\lambda}G^\lambda{}_\nu-\Gamma^
 \rowmath{(2\nabla^\mu R_{\mu\nu}-\partial_\nu R)_\nu=\left(\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right)}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 10.01 & Divergence of the mixed Einstein tensor & 4 & 0 & exact & \textbf{\color{teal}PASS}\\
 10.02 & Contracted Ricci identity & 4 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/einstein.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

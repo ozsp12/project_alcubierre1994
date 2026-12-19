@@ -3,14 +3,19 @@
 \begin{document}
 \lesson{27}{Light propagation}{Axial null geodesics}{Can two opposite light rays both move toward increasing coordinate position?}
 
-\definition
-An axial null direction has tangent $k=(1,u,0,0)$ with $u=\dd x/\dd t$. It describes a geodesic up to reparameterization if $\nabla_k k$ is proportional to $k$. The null condition by itself only fixes the instantaneous direction.
+An axial null direction has tangent $k=(1,u,0,0)$ with $u=\dd x/\dd t$. It describes a geodesic up to reparameterization if $\nabla_k k$ is proportional to $k$. The null condition fixes the instantaneous direction, while the transverse components of the geodesic equation determine whether the ray remains on the axis.
 
-\convention
-Use $\met$ and $c=1$. The direction of increasing $x$ in the Eulerian frame is $\partial_x$. The normal is $n=\partial_t-\beta\partial_x$. Assume a smooth axially symmetric profile on its axis, where $\beta_y=\beta_z=0$.
+In units $c=1$ the line element and the normal observer's velocity are
+\be\label{eq:metric}
+ \met,\qquad n=\partial_t-\beta\partial_x.
+\ee
+For a smooth axially symmetric profile, both transverse slopes vanish on the axis.
 
-\calculation
-Substitute the tangent into the interval. The transverse terms vanish and $g(k,k)=-1+(u+\beta)^2$. Taking both square roots gives
+Inserting the axial tangent into \eqref{eq:metric} gives
+\be\label{eq:nullcondition}
+ g(k,k)=-1+(u+\beta)^2=0.
+\ee
+The two roots measure opposite directions relative to the normal observer,
 \be\label{eq:speeds}
  u_\pm=-\beta\pm1,\qquad k_\pm=n\pm\partial_x .
 \ee
@@ -23,10 +28,13 @@ Before imposing axial symmetry the tangent and its covariant derivative in order
  -\beta_x\\(\beta\mp1)\beta_x\\\mp\beta_y\\\mp\beta_z
  \end{pmatrix}.
 \ee
-On the axis the last two entries vanish, so \eqref{eq:direction} gives $\nabla_{k_\pm}k_\pm=-\beta_x k_\pm$. The curves are geodesics although $t$ need not be affine.
+On the axis the last two entries of \eqref{eq:direction} vanish. The remaining acceleration is parallel to the tangent,
+\be\label{eq:nonaffine}
+ \nabla_{k_\pm}k_\pm=-\beta_x k_\pm.
+\ee
+A rescaling of the tangent removes this parallel term, so the curves are geodesics even though coordinate time need not be an affine parameter.
 
-\results
-The midpoint of the two speeds in \eqref{eq:speeds} is the coordinate velocity $-\beta$ of the normal. Subtracting that midpoint gives the two opposite local velocities.
+The midpoint of the two speeds in \eqref{eq:speeds} is the coordinate velocity $-\beta$ of the normal. Relative to that midpoint the two rays propagate with velocities $+1$ and $-1$, even in a region where the coordinate velocities have the same sign.
 \diagram{.73}{local_cones}{The dashed line follows the normal. The two edges give the coordinate light speeds at one event.}
 
 \verification

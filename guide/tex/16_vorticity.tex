@@ -3,24 +3,29 @@
 \begin{document}
 \lesson{16}{Eulerian observers}{Vorticity and the shift}{Does a nonzero curl of the shift imply rotating observers?}
 
-\definition
-Vorticity is the antisymmetric part of the velocity gradient measured in the observers' rest spaces. For a unit timelike field $n$ the spatial projector and vorticity are
+The curl of the shift describes a spatial vector field on each slice. To determine whether a congruence of observers rotates, one must instead take the antisymmetric part of its velocity gradient projected onto the local rest space. For a unit timelike field $n$ the spatial projector and vorticity are
 \be\label{eq:rotation}
  h_\mu{}^\nu=\delta_\mu{}^\nu+n_\mu n^\nu,\qquad
  \omega_{\mu\nu}=h_\mu{}^\alpha h_\nu{}^\lambda\nabla_{[\alpha}n_{\lambda]} .
 \ee
-An infinitesimal ring of neighboring observers uses this tensor to measure its local rotation relative to a freely carried frame.
+For an infinitesimal ring of neighboring observers, $\omega_{\mu\nu}$ measures the rotation of the ring relative to a freely carried frame.
 
-\convention
-Use $\met$ with $c=1$. The normal vector is $n=\partial_t-\beta\partial_x$ and the spatial shift is $\bx=(\beta,0,0)$. Brackets include a factor of one half. Use right-handed Cartesian coordinates for the spatial curl.
+The metric fixes the normal and the spatial shift through
+\be\label{eq:metric}
+ \met,\qquad n=\partial_t-\beta\partial_x,\qquad\bx=(\beta,0,0).
+\ee
+Antisymmetrization includes a factor of one half. We use right-handed Cartesian coordinates for the spatial curl.
 
-\calculation
-Lowering the index gives $n_t=(\beta^2-1)-\beta^2=-1$ and $n_x=\beta-\beta=0$. Thus $n^\flat=-\dd t$. The partial derivatives vanish, while the covariant derivative retains a connection term,
+Lowering the time and longitudinal indices brings in the same mixed metric entry twice,
+\be\label{eq:dual}
+ n_t=(\beta^2-1)-\beta^2=-1,\qquad n_x=\beta-\beta=0,\qquad n^\flat=-\dd t.
+\ee
+The resulting covector is exact. Its components have zero ordinary derivative, while the covariant derivative retains a connection term,
 \be\label{eq:grad}
  \nabla_\mu n_\nu=-\Gamma^\lambda{}_{\mu\nu}n_\lambda
                  =\Gamma^t{}_{\mu\nu}.
 \ee
-With $\beta_i=\partial_i\beta$, the complete array from \eqref{eq:grad} in order $t,x,y,z$ is
+With subscripts denoting partial derivatives of the shift, the complete array from \eqref{eq:grad} in coordinate order is
 \be\label{eq:nabla}
  [\nabla_\mu n_\nu]=\frac12\begin{pmatrix}
  -2\beta^2\beta_x&-2\beta\beta_x&-\beta\beta_y&-\beta\beta_z\\
@@ -29,15 +34,17 @@ With $\beta_i=\partial_i\beta$, the complete array from \eqref{eq:grad} in order
  -\beta\beta_z&-\beta_z&0&0
  \end{pmatrix}.
 \ee
-
-\results
 Equation \eqref{eq:nabla} is symmetric. Its antisymmetric part is zero even before the projection in \eqref{eq:rotation}. In spatial order $x,y,z$ this gives
 \be\label{eq:curl}
  [\omega_{ij}]=\begin{pmatrix}0&0&0\\0&0&0\\0&0&0\end{pmatrix},
  \qquad \boldsymbol\nabla\times\bx=\begin{pmatrix}0\\\beta_z\\-\beta_y\end{pmatrix}.
 \ee
-The first array uses the spacetime normal covector. The second differentiates the spatial shift. The two operations in \eqref{eq:curl} answer different questions.
+The two expressions in \eqref{eq:curl} differ because lowering the normal with the spacetime metric cancels the shift in its spatial components. The resulting one-form is exact even when the shift has a nonzero spatial curl.
 
 \verification
-For $\beta=ay$ the shift has curl $(0,0,-a)$. The spatial entries in \eqref{eq:nabla} satisfy $\nabla_x n_y=\nabla_y n_x=-a/2$. Their difference vanishes and their average survives. The observers experience shear with zero vorticity.
+For a linear transverse shift the spatial curl points along the negative $z$ direction when the slope is positive. The mixed derivatives of the normal, however, are equal,
+\be\label{eq:example}
+ \beta=ay,\qquad \nabla\times\bx=(0,0,-a),\qquad \nabla_x n_y=\nabla_y n_x=-a/2.
+\ee
+Their difference vanishes and their average survives. The observers experience shear with zero vorticity.
 \end{document}

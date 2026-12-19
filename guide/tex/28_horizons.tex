@@ -1,27 +1,37 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage{alcubierre}
+\usepackage[compact]{alcubierre}
 \begin{document}
 \lesson{28}{Light propagation}{Stationary axial rays}{Can a forward signal from the center overtake a uniformly moving wall?}
 
-\definition
-A stationary axial ray keeps a fixed distance from the center in comoving coordinates. Its existence constrains communication along the axis during a constant-speed phase. A global event horizon would require the full spacetime history.
+During an interval of uniform motion, an axial light ray can remain at a fixed distance from the center of the bubble. Such a ray limits the advance of signals emitted from the center during that interval. Identifying a global event horizon would require the full spacetime history.
 
-\convention
-Use $\met$, $c=1$, $\beta=-v_s f$ and constant $v_s>0$. On the forward axis put $u=(x-v_s t)/R\ge0$, $\tau=t/R$, $\kappa=\sigma R$ and $C=\cosh(2\kappa)$. The profile is $f(u)=(1+C)/(C+\cosh(2\kappa u))$.
+Let the center move at a constant positive speed along the longitudinal axis. The line element and shift are
+\be\label{eq:metric}
+ \met,\qquad\beta=-v_s f.
+\ee
+On the forward axis we measure position relative to the center and express both time and distance in units of the bubble radius,
+\be\label{eq:scales}
+ u=\frac{x-v_s t}{R}\ge0,\qquad \tau=\frac{t}{R},\qquad \kappa=\sigma R.
+\ee
+The normalized profile of Note 11 then reads
+\be\label{eq:shape}
+ f(u)=\frac{1+C}{C+\cosh(2\kappa u)},\qquad C=\cosh(2\kappa).
+\ee
 
-\calculation
-The forward speed is $1-\beta$. Subtract the speed of the center,
+The forward null direction has coordinate speed $1-\beta$. Subtracting the velocity of the center gives the comoving equation of motion
 \be\label{eq:ray}
  \frac{\dd u}{\dd\tau}=1-v_s+v_s f(u).
 \ee
-A stationary point must have $f=1-1/v_s$. Since $f$ decreases from one to zero, a finite positive root exists only for $v_s>1$. Solving for the hyperbolic cosine gives
+At a stationary point of \eqref{eq:ray} the profile must satisfy $f=1-1/v_s$. Since $f$ decreases from one to zero, a finite positive root exists only for $v_s>1$. Solving for the hyperbolic cosine gives
 \be\label{eq:root}
  u_{\rm H}=\frac{1}{2\kappa}\operatorname{arcosh}
         \left(\frac{C+v_s}{v_s-1}\right).
 \ee
-
-\results
-Linearizing \eqref{eq:ray} yields $\dd(\delta u)/\dd\tau=v_s f_u(u_{\rm H})\delta u$. The negative slope makes the forward root attractive. A ray starting inside approaches this limit asymptotically.
+To determine what happens to a nearby ray, we linearize \eqref{eq:ray} around the stationary point,
+\be\label{eq:stability}
+ \frac{\dd(\delta u)}{\dd\tau}=v_s f_u(u_{\rm H})\,\delta u.
+\ee
+Since the radial slope is negative, a small displacement decays. A ray starting inside approaches the stationary radius asymptotically.
 \diagram{.76}{outgoing_rays}{Forward rays at $\kappa=4$ starting from $u=0$, $0.4$ and $1.45$. Time increases upward.}
 
 \verification

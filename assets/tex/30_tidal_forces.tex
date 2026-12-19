@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Tidal spectrum) /Creator (Python / reports.py)}
@@ -31,12 +42,13 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Tidal spectrum\par}
 \parttitle{01}{Definition}
-The tidal matrix $\mathcal R_{ij}=R_{\hat i\hat0\hat j\hat0}$ maps a separation vector to minus its relative acceleration.
+The tidal matrix maps a separation vector to minus its relative acceleration.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use the Eulerian orthonormal frame $e_{\hat0}=n=\partial_t-\beta\partial_x$, $e_{\hat i}=\partial_i$, $i=x,y,z$. Hats $0,1,2,3$ label $n,x,y,z$. Use $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. For the sample take $v_s=R=1$, $\sigma R=8$ and $x=x_s$, $z=0$. With $u=r_s/R$ and $\kappa=\sigma R$, use $f(u)=[\tanh(\kappa(u+1))-\tanh(\kappa(u-1))]/(2\tanh\kappa)$. Here $\beta=-v_s f$ and $r_s^2=(x-v_s t)^2+y^2+z^2$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We use the Eulerian frame, \rowmath{e_{\hat0}=n=\partial_t-\beta\partial_x,\qquad e_{\hat i}=\partial_i,\quad i=1,2,3.}On the equator we set $R=v_s=1$ and $\sigma R=8$. The normalized profile is \rowmath{u=r_s/R,\qquad\kappa=\sigma R,\qquad f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}.} For uniform motion we use \rowmath{\beta=-v_s f,\qquad r_s^2=(x-v_s t)^2+y^2+z^2.}
 \parttitle{03}{Calculation}
-Set $K_{ij}=(\partial_i\beta^j+\partial_j\beta^i)/2$ with $\beta^i=(\beta,0,0)$. Diagonalize the symmetric curvature block along the equator. Check that the sum of its eigenvalues is $R_{\hat0\hat0}$ and compare the matrix with $(\partial_t-\mathcal L_{\boldsymbol\beta})K_{ij}+K_{ik}K^k{}_j$.
+We test the tidal trace against the Ricci projection. We also check \rowmath{\mathcal R_{ij}=R_{\hat i\hat0\hat j\hat0}=(\partial_t-\mathcal L_{\boldsymbol\beta})K_{ij}+K_{ik}K^k{}_j.}
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{(\mathcal R_{ij})=\left(\begin{matrix}- \beta \beta_{xx} + \beta_{tx} - \beta_{x}^{2} + \frac{\beta_{y}^{2}}{4} + \frac{\beta_{z}^{2}}{4} & - \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \beta_{x} \beta_{y} & - \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \beta_{x} \beta_{z}\\- \frac{\beta \beta_{xy}}{2} + \frac{\beta_{ty}}{2} - \beta_{x} \beta_{y} & - \frac{3 \beta_{y}^{2}}{4} & - \frac{3 \beta_{y} \beta_{z}}{4}\\- \frac{\beta \beta_{xz}}{2} + \frac{\beta_{tz}}{2} - \beta_{x} \beta_{z} & - \frac{3 \beta_{y} \beta_{z}}{4} & - \frac{3 \beta_{z}^{2}}{4}\end{matrix}\right)}
@@ -50,15 +62,15 @@ $y/R$ & $\lambda_1$ & $\lambda_2$ & $\lambda_3$ & Trace & $R_{\hat0\hat0}$\\\mid
 1.25 & -0.202 & -0.0599 & 0 & -0.262 & -0.262\\
 1.75 & -5.62e-05 & -7.25e-09 & 0 & -5.62e-05 & -5.62e-05\\
 \bottomrule\end{tabular*}\par}
-\par\vspace{4pt}\centerline{\includegraphics[width=.72\linewidth]{../figures/tides.png}}
-\vfil\parttitle{05}{Verification}
+\par\vspace{4pt}\centerline{\includegraphics[width=.59\linewidth]{../figures/tides.png}}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 30.01 & Tidal symmetry and trace & 10 & 0 & exact & \textbf{\color{teal}PASS}\\
 30.02 & Tides from the normal evolution & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
 30.03 & Tidal trace on the equator & 151 & 1.776e-15 & 1.0e-11 & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/tides.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

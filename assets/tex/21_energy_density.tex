@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Eulerian energy density) /Creator (Python / reports.py)}
@@ -31,26 +42,25 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Eulerian energy density\par}
 \parttitle{01}{Definition}
-The energy measured per unit proper volume by the Eulerian observer is $\rho=G_{\mu\nu}n^\mu n^\nu/(8\pi)$.
+The energy measured per unit proper volume by the Eulerian observer is \rowmath{\rho=G_{\mu\nu}n^\mu n^\nu/(8\pi),\qquad n=\partial_t-\beta\partial_x.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Set $\xi=x-x_s(t)$, $r_s^2=\xi^2+y^2+z^2$, $v_s=\dot x_s$ and $\beta=-v_s f(r_s)$. Use $n=\partial_t-\beta\partial_x$ and $f'=df/dr_s$. With $u=r_s/R$ and $\kappa=\sigma R$, use $f(u)=[\tanh(\kappa(u+1))-\tanh(\kappa(u-1))]/(2\tanh\kappa)$. Plots use $v_s=1$, $\kappa=8$, $z=0$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We measure distance from the moving center and prescribe \rowmath{\xi=x-x_s(t),\qquad r_s^2=\xi^2+y^2+z^2,\qquad v_s=\dot x_s,\qquad\beta=-v_s f(r_s).} A prime denotes a radial derivative. The normalized profile is \rowmath{u=r_s/R,\qquad\kappa=\sigma R,\qquad f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}.} Plots use $v_s=1$, $\kappa=8$, $z=0$.
 \parttitle{03}{Calculation}
-Contract both indices before substituting the radial profile. Evaluate $q=\beta_y^2+\beta_z^2$ by the chain rule for $r_s>0$. Use continuity at the center.
+After contracting both indices we insert the radial profile and evaluate $q=\beta_y^2+\beta_z^2$ by the chain rule for $r_s>0$. Continuity fixes the value at the center.
 \parttitle{04}{Results}
 \begingroup\small
-\rowmath{G(n,n)=- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}
-\rowmath{\rho=\frac{- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}}
-\rowmath{q_{\rm spherical}=\frac{{f}'^{2} v_{s}^{2} \left(y^{2} + z^{2}\right)}{r_{s}^{2}}}
-\rowmath{\rho_{\rm spherical}=- \frac{{f}'^{2} v_{s}^{2} \left(y^{2} + z^{2}\right)}{32 \pi r_{s}^{2}}}
+\rowmath{G(n,n)=- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4},\qquad \rho=\frac{- \frac{\beta_{y}^{2}}{4} - \frac{\beta_{z}^{2}}{4}}{8 \pi}}
+\rowmath{q_{\rm spherical}=\frac{{f}'^{2} v_{s}^{2} \left(y^{2} + z^{2}\right)}{r_{s}^{2}},\qquad \rho_{\rm spherical}=- \frac{{f}'^{2} v_{s}^{2} \left(y^{2} + z^{2}\right)}{32 \pi r_{s}^{2}}}
 \endgroup
 
 \par\vspace{4pt}\centerline{\includegraphics[width=.74\linewidth]{../figures/wall_maps.png}}
-\centerline{\footnotesize\sffamily At P the density vanishes. At Q the expansion vanishes. The plot uses $\mathcal E=\rho$.}
-\vfil\parttitle{05}{Verification}
+\centerline{\footnotesize\sffamily The density $\mathcal E=\rho$ vanishes at P, while the expansion vanishes at Q.}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 21.01 & Eulerian density & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 21.02 & Projection in the coordinate basis & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
@@ -60,4 +70,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 21.06 & Profile substitution in the energy projection & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/einstein.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

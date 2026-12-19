@@ -3,26 +3,26 @@
 \begin{document}
 \lesson{01}{Geometry}{Metric and inverse}{What happens to the geometry when the time coefficient vanishes?}
 
-\definition
-A metric assigns an interval to a displacement. In coordinates the same interval is written as a quadratic form $g_{\mu\nu}\,\dd x^\mu\dd x^\nu$. Since $g_{\mu\nu}=g_{\nu\mu}$, the coefficient of $\dd t\,\dd x$ in its expansion is twice $g_{tx}$.
+When the coefficient of the time differential vanishes, a clock held at fixed spatial coordinates would have to follow a null trajectory. To decide whether the metric itself becomes singular, we must also examine the term that couples time to the direction of motion.
 
-\convention
-Set $G_{\rm N}=c=1$, use signature $(-,+,+,+)$ and order the coordinates as $(t,x,y,z)$. The original shift has a single nonzero component $\beta^x=\beta$,
+With $G_{\rm N}=c=1$, signature $(-,+,+,+)$ and coordinates $(t,x,y,z)$, the shift has just one nonzero component, $\beta^x=\beta$. The line element then reads
 \be\label{eq:metric}
  \met,\qquad \beta=-v_s(t)f(r_s).
 \ee
-Here $v_s=\dot x_s$ and $r_s^2=(x-x_s)^2+y^2+z^2$. Keep $\beta$ arbitrary during the calculation.
-
-\calculation
-The square in \eqref{eq:metric} contributes $\beta^2\dd t^2+2\beta\,\dd t\,\dd x+\dd x^2$. Read off the time and longitudinal block $M$. The remaining block is the two-dimensional identity,
+Here $v_s$ is the coordinate velocity of the center and $r_s$ is the distance from it on a spatial slice. For a trajectory along the longitudinal axis these quantities are
+\be\label{eq:motion}
+ v_s=\dot x_s,\qquad r_s^2=(x-x_s(t))^2+y^2+z^2.
+\ee
+The inverse metric can be found before specifying the trajectory. Expanding the square in \eqref{eq:metric} gives
+\be\label{eq:square}
+ (\dd x+\beta\,\dd t)^2=\dd x^2+2\beta\,\dd t\,\dd x+\beta^2\dd t^2.
+\ee
+The two mixed entries of a symmetric metric contribute equally to the middle term. Each therefore carries a single factor of $\beta$. The transverse block is the identity, while the time and longitudinal coordinates form the block
 \be\label{eq:block}
  M=\begin{pmatrix}\beta^2-1&\beta\\ \beta&1\end{pmatrix},\qquad
  \det M=(\beta^2-1)-\beta^2=-1 .
 \ee
-Exchange the diagonal entries, reverse the off-diagonal signs and divide by the determinant. This last division restores the sign of the mixed entries.
-
-\results
-Restore the two transverse directions in \eqref{eq:block}. Reading rows and columns in the order $t,x,y,z$ gives the covariant metric on the left and its inverse on the right,
+The determinant in \eqref{eq:block} is independent of the shift. Dividing the adjugate of $M$ by $-1$ restores the positive sign of the two mixed entries. The transverse block is its own inverse, so the complete matrices are
 \be\label{eq:inverse}
  [g_{\mu\nu}]=
  \begin{pmatrix}\beta^2-1&\beta&0&0\\ \beta&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},
@@ -41,5 +41,9 @@ The shift is spatial. Raising $n_\mu=-\partial_\mu t$ with \eqref{eq:inverse} gi
 Thus the longitudinal coordinate velocity of the normal observer in \eqref{eq:shift} is $-\beta$.
 
 \verification
-Multiply the first row of the inverse by the first two columns of the metric in \eqref{eq:inverse}. The products are $-(\beta^2-1)+\beta^2=1$ and $-\beta+\beta=0$. Contracting the normal with its dual in \eqref{eq:shift} gives $n_\mu n^\mu=-1$.
+Multiplying the two matrices in \eqref{eq:inverse} provides a check on the sign of the shift. Their first row and first two columns give
+\be\label{eq:identity}
+ -(\beta^2-1)+\beta^2=1,\qquad -\beta+\beta=0.
+\ee
+The first product stays equal to unity even when the time coefficient vanishes. The normal in \eqref{eq:shift} also retains unit timelike norm.
 \end{document}

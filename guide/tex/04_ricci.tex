@@ -1,26 +1,37 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage{alcubierre}
+\usepackage[compact]{alcubierre}
 \begin{document}
 \lesson{04}{Curvature}{The Ricci tensor}{Which part of the tidal field survives a contraction?}
 
-\definition
-The Ricci tensor $R_{bd}=R^a{}_{bad}$ traces the curvature over its first and third slots. In the rest frame of a freely falling observer the component along the time direction adds the three principal tidal curvatures. This sum controls the curvature term in volume focusing.
+The Ricci tensor $R_{bd}=R^a{}_{bad}$ traces the curvature over its first and third slots. In the rest frame of a freely falling observer the component along the time direction adds the three principal tidal curvatures. This sum is the curvature term in the Raychaudhuri equation for the observer congruence. The same contraction also determines the components needed for the field equations in a coordinate chart.
 
-\convention
-Take $\met$ with $c=1$ and $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Use the orthonormal frame $\eh0=n=\partial_t-\beta\partial_x$, $\eh i=\partial_i$ in spatial order $x,y,z$. Let $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$, with subscripts denoting partial derivatives.
+We use units $c=1$. The line element fixes the orthonormal frame and the commutator fixes our curvature sign,
+\be\label{eq:geometry}
+ \met,\qquad [\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b.
+\ee
+The Eulerian time direction is the unit normal. The spatial directions coincide with the Cartesian coordinate vectors,
+\be\label{eq:basis}
+ n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
+Two derivatives of the shift recur throughout the contraction. We distinguish the squared transverse gradient from the longitudinal derivative of the rate of change along the normal,
+\be\label{eq:rates}
+ q=\beta_y^2+\beta_z^2,\qquad Q=\partial_x(\beta_t-\beta\beta_x).
+\ee
+Subscripts on the shift denote partial derivatives.
 
-\calculation
 Tracing a covariant curvature tensor requires the inverse metric. In this frame the inverse is $\diag(-1,1,1,1)$, so
 \be\label{eq:trace}
  R_{\hat a\hat b}=-R_{\hat0\hat a\hat0\hat b}
                   +\sum_{i=1}^3 R_{\hat i\hat a\hat i\hat b}.
 \ee
-For $a=b=0$ the first term vanishes by antisymmetry. The three remaining terms are $Q+q/4$, $-3\beta_y^2/4$ and $-3\beta_z^2/4$. For $a=b=1$ the temporal contribution has a minus sign and the spatial terms sum to $-q/4$.
+For the time component, antisymmetry removes the term with two identical time indices. For the longitudinal component, raising the contracted time index introduces a minus sign. The two sums are
+\be\label{eq:diags}
+ \begin{aligned}R_{\hat0\hat0}&=Q+\tfrac14 q-\tfrac34\beta_y^2-\tfrac34\beta_z^2=Q-\tfrac12 q,\\R_{\hat1\hat1}&=-\left(Q+\tfrac14q\right)-\tfrac14 q=-Q-\tfrac12q.\end{aligned}
+\ee
 
-\matrixhead{Two different kinds of off-diagonal entry}
-To see what the trace keeps, write $L=\beta_{yy}+\beta_{zz}$ and
+The off-diagonal components distinguish longitudinal and transverse variations. We denote the transverse Laplacian by $L$ and the combinations involving the time derivative of a transverse slope by $U_A$. Their definitions are
 \be\label{eq:ua}
- U_A=(\partial_t-\beta\partial_x)\beta_A-2\beta_x\beta_A,\qquad A=y,z .
+L=\beta_{yy}+\beta_{zz},\qquad U_A=(\partial_t-\beta\partial_x)\beta_A-2\beta_x\beta_A,\qquad A=y,z .
 \ee
 For the $01$ entry only the two transverse indices survive in \eqref{eq:trace}. For $12$ the temporal term carries a minus sign. Antisymmetry removes the repeated indices,
 \begin{align}
@@ -33,14 +44,114 @@ For the $01$ entry only the two transverse indices survive in \eqref{eq:trace}. 
 \end{align}
 The Laplacian in \eqref{eq:01} samples changes across the direction of motion. The derivative in \eqref{eq:ua} also measures how a transverse slope changes along a normal worldline. This is why \eqref{eq:12} can contain a mixed time derivative.
 
-\matrixhead{An example with zero transverse slope at one point}
-At $y=z=0$ the field $\beta=b(y^2+z^2)$ has $q=0$ and $L=4b$. Consequently $R_{\hat0\hat0}=0$ there but $R_{\hat0\hat1}=-2b$. Setting the whole shift to zero before differentiating would erase this information.
+A shift can vanish on the axis while its transverse Laplacian remains finite. For example, evaluating the derivatives before restricting to the axis gives
+\be\label{eq:axis}
+ \beta=b(y^2+z^2)\quad\Longrightarrow\quad q=0,\quad L=4b,\quad R_{\hat0\hat0}=0,\quad R_{\hat0\hat1}=-2b\quad (y=z=0).
+\ee
+Setting the shift to zero before differentiation would erase the mixed component.
 
-\nexttopic{Ricci in two bases}{One spatial block suffices because the three spatial basis vectors coincide.}
-\results
-Use $q=\beta_y^2+\beta_z^2$, $Q=\partial_x(\beta_t-\beta\beta_x)$, $L=\beta_{yy}+\beta_{zz}$ and $U_A$ from \eqref{eq:ua}. Each subscript on $\beta$ denotes a partial derivative.
+\parthead{Ricci components from the coordinate connection}
+The metric determinant is constant. The contracted connection therefore vanishes,
+\be\label{eq:contracted}
+ \Gamma^\lambda{}_{\lambda\nu}=\partial_\nu\log\sqrt{-\det g}=0.
+\ee
+This removes both the derivative of the trace and the term proportional to the trace. For each derivative direction we organize the connection coefficients as a matrix,
+\be\label{eq:matrixconn}
+ (C_\mu)^\lambda{}_\rho=\Gamma^\lambda{}_{\mu\rho}.
+\ee
+The surviving terms are
+\be\label{eq:conn}
+ R_{\mu\nu}=A_{\mu\nu}-B_{\mu\nu},\qquad
+ A_{\mu\nu}=\partial_\lambda\Gamma^\lambda{}_{\mu\nu},\qquad
+ B_{\mu\nu}=\tr(C_\mu C_\nu).
+\ee
+In particular $B_{\mu\nu}$ in \eqref{eq:conn} contracts the two internal indices in opposite order. Let $a=\beta_x$, $b=\beta_t$ and $s=1-\beta^2$. Then
+\be\label{eq:cx}
+ C_x=\begin{pmatrix}
+ -\beta a&-a&-\beta_y/2&-\beta_z/2\\
+ \beta^2a&\beta a&\beta\beta_y/2&\beta\beta_z/2\\
+ -\beta_y/2&0&0&0\\
+ -\beta_z/2&0&0&0
+ \end{pmatrix}.
+\ee
+In \eqref{eq:cx} the longitudinal terms in the trace cancel. Each transverse product occurs twice. Hence
+\be\label{eq:xxdirect}
+ R_{xx}=\partial_t(-a)+\partial_x(\beta a)-q/2=-Q-q/2 .
+\ee
+To obtain the mixed component we take the divergence of the connection vector
+\be\label{eq:txvec}
+ (\Gamma^\lambda{}_{tx})_\lambda=(-\beta a,\beta^2 a,-\beta_y/2,-\beta_z/2).
+\ee
+Computing the derivative and product contributions separately gives
+\begin{align}
+ A_{tx}&=-ab+\beta a^2-\beta Q-L/2,
+ &B_{tx}&=-ab+\beta a^2+\beta q/2,\label{eq:txparts}\\
+ R_{tx}&=-\beta Q-(L+\beta q)/2 .&&\label{eq:txdirect}
+\end{align}
+The products $ab$ cancel in \eqref{eq:txparts}. For the time component the vector to differentiate is
+\be\label{eq:ttvec}
+ (\Gamma^\lambda{}_{tt})_\lambda=(-\beta^2a,b-\beta s a,-\beta\beta_y,-\beta\beta_z).
+\ee
+Taking its divergence and subtracting the trace of the squared connection matrix gives
+\begin{align}
+ A_{tt}&=sQ+2\beta^2a^2-2\beta ab-q-\beta L,\label{eq:att}\\
+ B_{tt}&=2\beta^2a^2-2\beta ab-sq/2,\label{eq:btt}\\
+ R_{tt}&=sQ-(1+\beta^2)q/2-\beta L .\label{eq:ttdirect}
+\end{align}
+Subtracting \eqref{eq:btt} from \eqref{eq:att} leaves the Laplacian in \eqref{eq:ttdirect}. The same derivative appears in \eqref{eq:txdirect} with a different coefficient. Neither expression requires a division by $s$.
 
-\matrixhead{Eulerian orthonormal frame}
+\parthead{The transverse components}
+Let $A,B$ now label transverse directions $y,z$. We use $a=\beta_x$ and $b=\beta_t$ as above. The only nonzero rows of $C_A$ are in the longitudinal block, where
+\be\label{eq:CA}
+ C_A\big|_{t,x}=\frac{\beta_A}{2}
+ \begin{pmatrix}-\beta&-1\\ 1+\beta^2&\beta\end{pmatrix}.
+\ee
+The columns of \eqref{eq:CA} supply the coefficients to be differentiated. Multiplying the block by the corresponding blocks of $C_t$ and $C_x$ gives the traces in \eqref{eq:conn},
+\begin{align}
+ 2A_{tA}&=-\partial_t(\beta\beta_A)+\partial_x[(1+\beta^2)\beta_A],
+ &2B_{tA}&=-b\beta_A,\label{eq:ta1}\\
+ 2A_{xA}&=-\partial_t\beta_A+\partial_x(\beta\beta_A),
+ &2B_{xA}&=-a\beta_A .\label{eq:xa1}
+\end{align}
+In \eqref{eq:ta1} the $b\beta_A$ term cancels. In \eqref{eq:xa1} the two contributions proportional to $a\beta_A$ add. Consequently
+\be\label{eq:ax}
+ 2R_{tA}=\beta_{xA}-\beta U_A,\qquad 2R_{xA}=-U_A .
+\ee
+For two transverse indices the connection vector is zero. The entire Ricci component comes from the product term because the numerical block in \eqref{eq:CA} squares to minus the identity. Consequently
+\be\label{eq:transverseblock}
+ A_{AB}=0,\qquad B_{AB}=-\tfrac12\beta_A\beta_B,\qquad R_{AB}=\tfrac12\beta_A\beta_B.
+\ee
+
+To assemble the matrix, we give short names to the numerators in its first row,
+\be\label{eq:coeffs}
+ \begin{aligned}\alpha&=2(1-\beta^2)Q-(1+\beta^2)q-2\beta L,\\ h&=-L-\beta(2Q+q),\qquad v_A=\beta_{xA}-\beta U_A.\end{aligned}
+\ee
+Combining \eqref{eq:xxdirect}, \eqref{eq:txdirect}, \eqref{eq:ttdirect} and \eqref{eq:ax} in coordinate order gives
+\begingroup\matrixspace
+\be\label{eq:riccifull}
+ 2[R_{\mu\nu}]=
+ \begin{pmatrix}
+ \alpha&h&v_y&v_z\\
+ h&-2Q-q&-U_y&-U_z\\
+ v_y&-U_y&\beta_y^2&\beta_y\beta_z\\
+ v_z&-U_z&\beta_y\beta_z&\beta_z^2
+ \end{pmatrix}.
+\ee
+\endgroup
+We can check \eqref{eq:riccifull} directly against the Riemann tensor. The two mixed entries of the inverse metric both contribute to the transverse contraction,
+\be\label{eq:yytrace}
+ R_{yy}=-R_{tyty}+2\beta R_{tyxy}+sR_{xyxy}+R_{zyzy}.
+\ee
+The last term vanishes, leaving
+\be\label{eq:ryy}
+ R_{yy}=\tfrac{3+\beta^2}{4}\beta_y^2+\beta\beta_{yy}
+ -\beta\beta_{yy}-\tfrac{\beta^2}{2}\beta_y^2-\tfrac{s}{4}\beta_y^2=\tfrac12\beta_y^2 .
+\ee
+Dropping the cross term in \eqref{eq:ryy} would retain a second derivative in a component that depends only on first derivatives.
+
+\parthead{Ricci in two bases}
+We can now compare the direct calculation with the frame contraction. The coordinate matrix \eqref{eq:riccifull} fixes all ten independent components, so the comparison also tests every term proportional to the shift.
+
 With rows and columns ordered as $n,\partial_x,\partial_y,\partial_z$, all sixteen contractions of \eqref{eq:trace} give
 \begingroup\matrixspace
 \be\label{eq:ricci-frame}
@@ -55,8 +166,7 @@ With rows and columns ordered as $n,\partial_x,\partial_y,\partial_z$, all sixte
 \endgroup
 Denote the lower right $3\times3$ block of \eqref{eq:ricci-frame}, including the factor $1/2$, by $\mathsf S$. Its transverse $2\times2$ block is half the outer product of the transverse gradient with itself.
 
-\matrixhead{Coordinate basis}
-Replace $n$ by $\partial_t=n+\beta\partial_x$ in each temporal slot. In order $t,x,y,z$ this yields the complete matrix
+Conversely, inserting $\partial_t=n+\beta\partial_x$ into each temporal slot restores the first row and column. In order $t,x,y,z$ this yields the complete matrix
 \be\label{eq:ricci-coord}
  [R_{\mu\nu}]=
  \begin{pmatrix}a&\mathbf r^{\mathsf T}\\ \mathbf r&\mathsf S\end{pmatrix},
@@ -74,5 +184,9 @@ The scalar $a=R_{tt}$ uses the replacement twice, once for each slot,
 For instance, $R_{ty}$ is the second entry of $\mathbf r$ in \eqref{eq:ricci-coord}. Its correction $-\beta U_y/2$ is exactly $\beta R_{xy}$. Spatial entries require no correction.
 
 \verification
-For $\beta=ky$ with constant $k$, the three tidal entries are $k^2/4,-3k^2/4,0$. Their sum gives $R(n,n)=-k^2/2$. Substituting \eqref{eq:ricci-tt} in $R_{tt}-2\beta R_{tx}+\beta^2R_{xx}$ returns this same value.
+For a linear shift $\beta=ky$, the three tidal entries sum to the normal projection. The coordinate contraction gives the same value,
+\be\label{eq:riccicheck}
+ R(n,n)=\tfrac14 k^2-\tfrac34 k^2+0=R_{tt}-2\beta R_{tx}+\beta^2 R_{xx}=-\tfrac12 k^2.
+\ee
+This checks the sign of the mixed term in \eqref{eq:ricci-tt}.
 \end{document}

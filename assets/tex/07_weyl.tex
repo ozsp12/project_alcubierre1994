@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Weyl tensor) /Creator (Python / reports.py)}
@@ -31,21 +42,22 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Weyl tensor\par}
 \parttitle{01}{Definition}
-The Weyl tensor is the trace-free part of the four-dimensional curvature. Define the Schouten tensor $S_{ab}=(R_{ab}-Rg_{ab}/6)/2$.
+The Weyl tensor retains the part of the curvature with vanishing traces. The Schouten tensor collects the Ricci terms to be removed.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use the Eulerian orthonormal frame $e_{\hat0}=n=\partial_t-\beta\partial_x$, $e_{\hat i}=\partial_i$, $i=x,y,z$. Hats $0,1,2,3$ label $n,x,y,z$. Use $R^a{}_{bcd}V^b=[\nabla_c,\nabla_d]V^a$ in coordinates.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We use the Eulerian frame, \rowmath{e_{\hat0}=n=\partial_t-\beta\partial_x,\qquad e_{\hat i}=\partial_i,\quad i=1,2,3.}We use the sign convention \rowmath{R^a{}_{bcd}V^b=[\nabla_c,\nabla_d]V^a.}
 \parttitle{03}{Calculation}
-Evaluate $C_{abcd}=R_{abcd}-g_{ac}S_{bd}+g_{ad}S_{bc}+g_{bc}S_{ad}-g_{bd}S_{ac}$. Project all indices and group equivalent nonzero components. Trace relations still apply.
+After subtracting the traces we group equivalent components in the frame. In four dimensions \rowmath{S_{ab}=\tfrac12(R_{ab}-Rg_{ab}/6),\qquad C_{abcd}=R_{abcd}-g_{ac}S_{bd}+g_{ad}S_{bc}+g_{bc}S_{ad}-g_{bd}S_{ac}.}
 \parttitle{04}{Results}
 \begingroup\small
 \basis{Eulerian orthonormal frame}
 \rowmath{C_{\hat0\hat1\hat0\hat1}=- \frac{\beta \beta_{xx}}{3} + \frac{\beta_{tx}}{3} - \frac{\beta_{x}^{2}}{3} + \frac{\beta_{y}^{2}}{6} + \frac{\beta_{z}^{2}}{6}}
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{C_{\hat0\hat1\hat0\hat2}=C_{\hat1\hat3\hat2\hat3}=- \frac{\beta \beta_{xy}}{4} + \frac{\beta_{ty}}{4} - \frac{\beta_{x} \beta_{y}}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{C_{\hat0\hat1\hat0\hat3}=- \frac{\beta \beta_{xz}}{4} + \frac{\beta_{tz}}{4} - \frac{\beta_{x} \beta_{z}}{2}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{C_{\hat0\hat1\hat1\hat2}=C_{\hat0\hat3\hat2\hat3}=- \frac{\beta_{xy}}{4}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{C_{\hat0\hat1\hat1\hat3}=- \frac{\beta_{xz}}{4}}\end{minipage}\par
+\rowmath{C_{\hat0\hat1\hat0\hat2}=C_{\hat1\hat3\hat2\hat3}=- \frac{\beta \beta_{xy}}{4} + \frac{\beta_{ty}}{4} - \frac{\beta_{x} \beta_{y}}{2},\qquad C_{\hat0\hat1\hat0\hat3}=- \frac{\beta \beta_{xz}}{4} + \frac{\beta_{tz}}{4} - \frac{\beta_{x} \beta_{z}}{2}}
+\rowmath{C_{\hat0\hat1\hat1\hat2}=C_{\hat0\hat3\hat2\hat3}=- \frac{\beta_{xy}}{4},\qquad C_{\hat0\hat1\hat1\hat3}=- \frac{\beta_{xz}}{4}}
 \rowmath{C_{\hat0\hat2\hat0\hat2}=\frac{\beta \beta_{xx}}{6} - \frac{\beta_{tx}}{6} + \frac{\beta_{x}^{2}}{6} - \frac{\beta_{y}^{2}}{3} + \frac{\beta_{z}^{2}}{6}}
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{C_{\hat0\hat2\hat0\hat3}=C_{\hat1\hat2\hat1\hat3}=- \frac{\beta_{y} \beta_{z}}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{C_{\hat0\hat2\hat1\hat2}=- \frac{\beta_{yy}}{4} + \frac{\beta_{zz}}{4}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{C_{\hat0\hat2\hat1\hat3}=C_{\hat0\hat3\hat1\hat2}=- \frac{\beta_{yz}}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{C_{\hat0\hat2\hat2\hat3}=\frac{\beta_{xz}}{4}}\end{minipage}\par
+\rowmath{C_{\hat0\hat2\hat0\hat3}=C_{\hat1\hat2\hat1\hat3}=- \frac{\beta_{y} \beta_{z}}{2},\qquad C_{\hat0\hat2\hat1\hat2}=- \frac{\beta_{yy}}{4} + \frac{\beta_{zz}}{4}}
+\rowmath{C_{\hat0\hat2\hat1\hat3}=C_{\hat0\hat3\hat1\hat2}=- \frac{\beta_{yz}}{2},\qquad C_{\hat0\hat2\hat2\hat3}=\frac{\beta_{xz}}{4}}
 \rowmath{C_{\hat0\hat3\hat0\hat3}=\frac{\beta \beta_{xx}}{6} - \frac{\beta_{tx}}{6} + \frac{\beta_{x}^{2}}{6} + \frac{\beta_{y}^{2}}{6} - \frac{\beta_{z}^{2}}{3}}
 \rowmath{C_{\hat0\hat3\hat1\hat3}=\frac{\beta_{yy}}{4} - \frac{\beta_{zz}}{4}}
 \rowmath{C_{\hat1\hat2\hat1\hat2}=- \frac{\beta \beta_{xx}}{6} + \frac{\beta_{tx}}{6} - \frac{\beta_{x}^{2}}{6} - \frac{\beta_{y}^{2}}{6} + \frac{\beta_{z}^{2}}{3}}
@@ -54,13 +66,13 @@ Evaluate $C_{abcd}=R_{abcd}-g_{ac}S_{bd}+g_{ad}S_{bc}+g_{bc}S_{ad}-g_{bd}S_{ac}$
 \rowmath{C_{\hat2\hat3\hat2\hat3}=\frac{\beta \beta_{xx}}{3} - \frac{\beta_{tx}}{3} + \frac{\beta_{x}^{2}}{3} - \frac{\beta_{y}^{2}}{6} - \frac{\beta_{z}^{2}}{6}}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 07.01 & Weyl traces & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
 07.02 & Independent frame decomposition & 256 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/weyl.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

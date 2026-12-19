@@ -1,28 +1,42 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage{alcubierre}
+\usepackage[compact]{alcubierre}
 \begin{document}
 \lesson{11}{Bubble profile}{The spherical profile}{Does the radius mark the exact halfway point of the wall?}
 
-\definition
-The shape function sets the strength of the shift at each radius. It equals one at the center and tends to zero far away. In the metric $\met$ the prescribed shift is $\beta=-v_s f$ with $v_s=\dot x_s$.
+The normalization of the shape function fixes the shift at the center of the bubble. At the nominal wall radius the shift still depends on the thickness of the transition to the exterior. In units $c=1$ the line element is
+\be\label{eq:metric}
+ \met.
+\ee
 
-\convention
-Use $c=1$, $r_s^2=(x-x_s)^2+y^2+z^2$, $R>0$ and $\sigma>0$. Set $u=r_s/R$ and $\kappa=\sigma R$. Alcubierre's normalized profile is
+The trajectory fixes the speed of the center. On each spatial slice a single radial coordinate measures distance from that center,
+\be\label{eq:radius}
+ \beta=-v_s f(r_s),\qquad r_s^2=(x-x_s(t))^2+y^2+z^2,\qquad v_s=\dot x_s.
+\ee
+To compare bubbles of different sizes we measure radius in units of $R$ and denote the product of radius and inverse thickness by $\kappa$. Thus
+\be\label{eq:scale}
+ u=r_s/R,\qquad\kappa=\sigma R,\qquad R>0,\quad\sigma>0.
+\ee
+In these variables Alcubierre's normalized profile is
 \be\label{eq:shape}
  f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}.
 \ee
-
-\calculation
-Put the two terms in \eqref{eq:shape} over a common denominator. The numerator becomes $\sinh(2\kappa)$ before normalization. The product identity for the two hyperbolic cosines gives
+Combining the hyperbolic tangents in \eqref{eq:shape} over a common denominator leaves $\sinh(2\kappa)$ in the numerator before normalization. Applying the product identity for the two hyperbolic cosines then gives
 \be\label{eq:cosh}
  f(u)=\frac{1+\cosh(2\kappa)}{\cosh(2\kappa)+\cosh(2\kappa u)} .
 \ee
-Only the denominator grows with $u>0$. Thus $f_u<0$ there. At the origin the derivative vanishes because the denominator is even.
+The denominator is even and increases strictly for $u>0$, so $f_u$ vanishes at the center and is negative everywhere else. In particular there is a unique radius at which the shift falls to half its central value.
 
-\results
-At $u=1$, equation \eqref{eq:cosh} gives $f(1)=[1+\operatorname{sech}(2\kappa)]/2$. The value approaches one half from above as the wall becomes thinner.
+At the nominal wall radius, \eqref{eq:cosh} gives
+\be\label{eq:nominal}
+ f(1)=\tfrac12\left[1+\operatorname{sech}(2\kappa)\right].
+\ee
+The extra term is positive. To find the actual halfway point we set the profile equal to one half and solve for the radius,
+\be\label{eq:half}
+ u_{1/2}=\frac{\operatorname{arcosh}\!\left[2+\cosh(2\kappa)\right]}{2\kappa}>1 .
+\ee
+Equation \eqref{eq:half} places the midpoint outside $R$ for every finite $\kappa>0$. As $\kappa$ grows, the added constant becomes negligible compared with $\cosh(2\kappa)$ and the midpoint approaches $R$.
 \diagram{.78}{shape}{Increasing $\kappa$ narrows the transition and increases its gradient. The dotted vertical line marks $u=1$.}
 
 \verification
-Set $u=0$ in \eqref{eq:cosh} to obtain unity. At $\kappa=2$ the value at the nominal radius is about $0.5183$. Converting a plotted slope to a physical gradient requires $\dd f/\dd r_s=f_u/R$.
+At $u=0$ the numerator and denominator in \eqref{eq:cosh} coincide. At $\kappa=2$ the value at the nominal radius is about $0.5183$. Converting a plotted slope to a physical gradient requires $\dd f/\dd r_s=f_u/R$.
 \end{document}

@@ -3,18 +3,29 @@
 \begin{document}
 \lesson{07}{Curvature}{The Weyl tensor}{How much tidal information remains after removing the Ricci traces?}
 
-\definition
-The Weyl tensor is the part of spacetime curvature whose metric traces vanish. Its electric part $C_{\hat i\hat0\hat j\hat0}$ describes the trace-free tidal contribution associated with this part of the curvature. The Ricci tensor can also contribute to anisotropic tides.
+The Weyl tensor is the part of spacetime curvature whose metric traces vanish. Its electric part $C_{\hat i\hat0\hat j\hat0}$ describes the trace-free tidal contribution associated with this part of the curvature. Anisotropy alone does not determine this contribution, since the Ricci tensor can also produce unequal tidal accelerations along different axes.
 
-\convention
-Use $\met$ with $c=1$, $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$ and $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$. In four dimensions define the Schouten tensor $S_{ab}=(R_{ab}-Rg_{ab}/6)/2$. Write $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$.
+Our sign convention follows from the commutator of covariant derivatives. With $c=1$ we use
+\be\label{eq:metric}
+ \met,\qquad [\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b.
+\ee
+The Eulerian frame and the derivatives that separate transverse from longitudinal variations are
+\be\label{eq:framegrad}
+ n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i,\qquad q=\beta_y^2+\beta_z^2,\qquad Q=\partial_x(\beta_t-\beta\beta_x).
+\ee
+In four dimensions the Schouten tensor collects precisely the traces to be removed,
+\be\label{eq:schouten}
+ S_{ab}=\tfrac12\left(R_{ab}-\tfrac16 Rg_{ab}\right).
+\ee
 
-\calculation
 The combination that removes each trace while preserving the curvature symmetries is
 \be\label{eq:weyl}
  C_{abcd}=R_{abcd}-g_{ac}S_{bd}+g_{ad}S_{bc}+g_{bc}S_{ad}-g_{bd}S_{ac}.
 \ee
-For the $0101$ component in the orthonormal frame, the mixed metric entries vanish. Since $g_{\hat0\hat0}=-1$, the correction is $S_{\hat1\hat1}-S_{\hat0\hat0}$. Insert $R_{\hat1\hat1}=-Q-q/2$, $R_{\hat0\hat0}=Q-q/2$ and $R=-2Q+q/2$.
+For the longitudinal time plane the mixed metric entries vanish. The time direction has negative norm, so the two diagonal Schouten terms enter with opposite signs. To evaluate them we use
+\be\label{eq:ricci}
+ R_{\hat1\hat1}=-Q-\tfrac12q,\qquad R_{\hat0\hat0}=Q-\tfrac12q,\qquad R=-2Q+\tfrac12q.
+\ee
 
 The component before subtraction is $Q+q/4$. Applying \eqref{eq:weyl} gives
 \be\label{eq:electric}
@@ -23,19 +34,16 @@ The component before subtraction is $Q+q/4$. Applying \eqref{eq:weyl} gives
 \ee
 Even a purely longitudinal shift can give a nonzero value through the first term in \eqref{eq:electric}.
 
-\matrixhead{A component with four different directions}
-Take slots $\hat0,\hat2,\hat1,\hat3$. All four metric coefficients multiplying $S$ in \eqref{eq:weyl} vanish by orthogonality. The original Riemann entry survives unchanged,
+For the four distinct tetrad directions $\hat0,\hat2,\hat1,\hat3$, all four metric coefficients multiplying $S$ in \eqref{eq:weyl} vanish by orthogonality. The original Riemann entry survives unchanged,
 \be\label{eq:all-different}
  C_{\hat0\hat2\hat1\hat3}=R_{\hat0\hat2\hat1\hat3}=-\tfrac12\beta_{yz}.
 \ee
 Thus \eqref{eq:all-different} measures the mixed transverse derivative, which is absent from the longitudinal entry in \eqref{eq:electric}. Both are needed for a general shift.
 
-\matrixhead{How to read the arrays}
-The two pairs of covariant indices are separately antisymmetric and their exchange leaves the component unchanged. A repeated index within a pair gives zero. Sort each pair into the order shown on the next page, multiplying by $-1$ for each reversal. The first pair selects a row and the second a column. This specifies every one of the $4^4$ components.
+The two pairs of covariant indices are separately antisymmetric and their exchange leaves the component unchanged. A repeated index within a pair gives zero. Ordering both pairs as in the following array introduces one minus sign for each reversal. The first pair selects a row and the second a column. This specifies every one of the $4^4$ components.
 
-\nexttopic{Weyl in the Eulerian frame}{The trace-free condition relates different entries of the same six-by-six array.}
-\results
-On this page $0,1,2,3$ label $n,\partial_x,\partial_y,\partial_z$ in the orthonormal frame. Let $D=\partial_t-\beta\partial_x$, $Q=\partial_x(D\beta)$ and $q=\beta_y^2+\beta_z^2$. For the electric block define
+\parthead{Weyl in the Eulerian frame}
+The orthonormal indices follow the order of the normal and the three Cartesian vectors. We denote differentiation along the normal by $D$. Using the derivatives in \eqref{eq:framegrad}, we define the electric block by
 \begin{align}
  W&=(2Q+q)/6,\qquad Z=-\beta_y\beta_z/2,\label{eq:wz}\\
  X&=-W/2-(\beta_y^2-\beta_z^2)/4,\qquad
@@ -48,7 +56,6 @@ The diagonal in \eqref{eq:wz}--\eqref{eq:xy} has $W+X+Y=0$. The remaining terms 
 \end{align}
 Here $S_A$ in \eqref{eq:ps} is a scalar abbreviation distinct from the two-index Schouten tensor. The term $H$ in \eqref{eq:fh} is the component derived in \eqref{eq:all-different}.
 
-\matrixhead{All covariant components}
 \begingroup\matrixspace
 \be\label{eq:weyl-frame}
  [C_{\hat a\hat b\hat c\hat d}]=
@@ -65,7 +72,6 @@ Here $S_A$ in \eqref{eq:ps} is a scalar abbreviation distinct from the two-index
 \endgroup
 The upper left block in \eqref{eq:weyl-frame} is the symmetric electric tensor $C_{\hat i\hat0\hat j\hat0}$. Its off-diagonal entries tilt the principal directions away from the coordinate axes. The block in the lower right has no independent diagonal entries.
 
-\matrixhead{A trace that involves two different blocks}
 With the two free slots fixed at $\hat2$, contraction gives
 \be\label{eq:trace22}
  -C_{\hat0\hat2\hat0\hat2}+C_{\hat1\hat2\hat1\hat2}
@@ -73,9 +79,47 @@ With the two free slots fixed at $\hat2$, contraction gives
 \ee
 The minus sign in \eqref{eq:trace22} comes from the inverse frame metric. An ordinary unsigned trace of this selection would give the wrong test.
 
-\nexttopic{Weyl in the coordinate basis}{A component with two temporal slots receives a correction from each slot.}
-\matrixhead{Transforming a single entry}
-In the coordinate basis $\partial_t=n+\beta\partial_x$. Inserting this vector twice and using \eqref{eq:weyl-frame} gives
+\parthead{Direct subtraction in coordinates}
+The coordinate calculation uses the same Schouten subtraction as the frame calculation. With the quantities in \eqref{eq:ps} we need
+\be\label{eq:coeff}
+ s=1-\beta^2,\qquad L=\beta_{yy}+\beta_{zz},\qquad R=-2Q+q/2.
+\ee
+Substitution of the coordinate Ricci components into \eqref{eq:schouten} gives
+\begin{align}
+ 2S_{tt}&=s(Q+R/6)-(1+\beta^2)q/2-\beta L,\label{eq:stt}\\
+ 2S_{tx}&=-\beta(Q+R/6)-(L+\beta q)/2,\qquad
+ 2S_{xx}=-Q-q/2-R/6,\label{eq:stx}\\
+ S_{tA}&=S_A-\beta P_A,\qquad S_{xA}=-P_A,\qquad
+ S_{AB}=\beta_A\beta_B/4-\delta_{AB}R/12 .\label{eq:sab}
+\end{align}
+For example, the longitudinal plane in \eqref{eq:weyl} samples all three entries of \eqref{eq:stt}--\eqref{eq:stx}. Collecting the terms gives
+\be\label{eq:ctx}
+ C_{txtx}=Q+q/4+s S_{xx}+2\beta S_{tx}-S_{tt}=Q/3+q/6 .
+\ee
+The cross term in \eqref{eq:ctx} cancels the remaining dependence on $L$.
+
+In $C_{tyty}$ the two mixed metric coefficients vanish. In $C_{tyxz}$ the factor $g_{tx}$ survives. Inserting the coordinate Riemann entries and \eqref{eq:sab} yields
+\begin{align}
+ C_{tyty}&=-\tfrac14(3+\beta^2)\beta_y^2-\beta\beta_{yy}
+                 +s S_{yy}-S_{tt}=X+2\beta F-\beta^2Y,\label{eq:directyy}\\
+ C_{tyxz}&=-\tfrac12\beta_{yz}-\tfrac14\beta\beta_y\beta_z
+                 -\beta S_{yz}=H+\beta Z .\label{eq:directyz}
+\end{align}
+In \eqref{eq:directyy} the combination $-\beta\beta_{yy}+\beta L/2$ gives $2\beta F$. The second term of \eqref{eq:directyz} is doubled by the Schouten subtraction. Compare with \eqref{eq:all-different}, where orthogonality removed this correction.
+
+For $A,B=y,z$ the following corrections to the coordinate Riemann array complete the time rows together with \eqref{eq:ctx},
+\begin{align}
+ C_{txtA}-R_{txtA}&=sS_{xA}+\beta S_{tA},&
+ C_{txxA}-R_{txxA}&=S_{tA}-\beta S_{xA},\label{eq:txta}\\
+ C_{tAtB}-R_{tAtB}&=sS_{AB}-\delta_{AB}S_{tt},&
+ C_{tAxB}-R_{tAxB}&=-\beta S_{AB}-\delta_{AB}S_{tx},\label{eq:tatb}\\
+ C_{tAyz}-R_{tAyz}&=\delta_{Ay}S_{tz}-\delta_{Az}S_{ty},&
+ C_{txyz}&=0 .\label{eq:tayz}
+\end{align}
+Equations \eqref{eq:txta}--\eqref{eq:tayz} use only the chart metric. The purely spatial block is unchanged by the choice of basis because all three spatial vectors coincide.
+
+\parthead{Weyl in the coordinate basis}
+The tetrad supplies a second derivation of \eqref{eq:directyy}. Inserting $\partial_t=n+\beta\partial_x$ twice and using \eqref{eq:weyl-frame} gives
 \begin{align}
  C_{tyty}
  &=C_{\hat0\hat2\hat0\hat2}+2\beta C_{\hat0\hat2\hat1\hat2}
@@ -90,8 +134,6 @@ The last term in \eqref{eq:replace} uses the spatial entry $-Y$. Equation \eqref
  F_y&=F-\beta Y,\qquad F_z=-F-\beta X,\label{eq:cross}\\
  \bar P_A&=P_A-\beta S_A,\qquad \bar S_A=S_A-\beta P_A .\label{eq:psbar}
 \end{align}
-
-\matrixhead{All coordinate components}
 The terms in \eqref{eq:diag} and \eqref{eq:mix} change the $ty,tz$ block. Equations \eqref{eq:cross} and \eqref{eq:psbar} supply the remaining entries in these rows and columns. The pair $tx$ is unchanged because $xx$ vanishes by antisymmetry.
 \begingroup\matrixspace
 \be\label{eq:weyl-coord}
@@ -110,5 +152,9 @@ The terms in \eqref{eq:diag} and \eqref{eq:mix} change the $ty,tz$ block. Equati
 For instance, row $ty$ and column $yz$ in \eqref{eq:weyl-coord} give $C_{tyyz}=S_z-\beta P_z$. Interchanging the last two indices reverses this sign.
 
 \verification
-Contract \eqref{eq:weyl} with $g^{ac}$. The result is $R_{bd}-2S_{bd}-g_{bd}\tr S=0$ since $\tr S=R/6$. For a planar shift the electric diagonal of \eqref{eq:weyl-frame} reduces to $(Q/3,-Q/6,-Q/6)$. At an event with $\beta=0$ the two arrays coincide, even if the derivatives are nonzero.
+Contracting \eqref{eq:weyl} with the inverse metric eliminates every trace because the Schouten trace equals one sixth of the scalar curvature,
+\be\label{eq:traceless}
+ g^{ac}C_{abcd}=R_{bd}-2S_{bd}-g_{bd}\tr S=0.
+\ee
+For a planar shift the electric diagonal is proportional to $(2,-1,-1)$ with factor $Q/6$. At a point where the shift vanishes the coordinate and frame arrays coincide, even if derivatives remain nonzero.
 \end{document}

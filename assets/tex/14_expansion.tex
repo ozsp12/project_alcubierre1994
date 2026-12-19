@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Expansion scalar) /Creator (Python / reports.py)}
@@ -33,22 +44,23 @@
 \parttitle{01}{Definition}
 The expansion $\Theta=\nabla_\mu n^\mu$ is the fractional rate of change of a comoving volume.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Set $\xi=x-x_s(t)$, $r_s^2=\xi^2+y^2+z^2$, $v_s=\dot x_s$ and $\beta=-v_s f(r_s)$. Set $n=\partial_t-\beta\partial_x$ and $f'=df/dr_s$. With $u=r_s/R$ and $\kappa=\sigma R$, use $f(u)=[\tanh(\kappa(u+1))-\tanh(\kappa(u-1))]/(2\tanh\kappa)$. Plots use $v_s=1$, $\kappa=8$, $z=0$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We measure distance from the moving center and prescribe \rowmath{\xi=x-x_s(t),\qquad r_s^2=\xi^2+y^2+z^2,\qquad v_s=\dot x_s,\qquad\beta=-v_s f(r_s).} A prime denotes a radial derivative. The normalized profile is \rowmath{u=r_s/R,\qquad\kappa=\sigma R,\qquad f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}.} Plots use $v_s=1$, $\kappa=8$, $z=0$.
 \parttitle{03}{Calculation}
-Evaluate $\partial_\mu(\sqrt{-g}\,n^\mu)/\sqrt{-g}$, differentiate the profile at fixed time and reflect $\xi$ to check the sign across the center.
+The determinant is constant, so only a spatial derivative of the profile contributes to the divergence, \rowmath{n=\partial_t-\beta\partial_x,\qquad\Theta=\frac{\partial_\mu(\sqrt{-g}\,n^\mu)}{\sqrt{-g}}.}Reflecting $\xi$ reverses the sign of this derivative.
 \parttitle{04}{Results}
 \begingroup\small
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Theta=- \beta_{x}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Theta(\xi)=\frac{{f}' v_{s} \xi}{r_{s}}}\end{minipage}\par
+\rowmath{\Theta=- \beta_{x},\qquad \Theta(\xi)=\frac{{f}' v_{s} \xi}{r_{s}}}
 \rowmath{\Theta(-\xi)=- \frac{{f}' v_{s} \xi}{r_{s}}}
 \endgroup
 
 \par\vspace{4pt}\centerline{\includegraphics[width=.68\linewidth]{../figures/expansion_surface.png}}
 \centerline{\footnotesize\sffamily Expansion (teal) lies behind the center. Contraction (red) lies ahead along $+x$.}
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 14.01 & Divergence, unit lapse and trace & 3 & 0 & exact & \textbf{\color{teal}PASS}\\
 14.02 & Chain rule at fixed center & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
@@ -57,4 +69,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 14.05 & Radial contraction & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

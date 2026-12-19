@@ -3,18 +3,26 @@
 \begin{document}
 \lesson{18}{Spatial constraints}{The Hamiltonian constraint}{Why does the longitudinal gradient drop out of the density?}
 
-\definition
 The Hamiltonian constraint is the double normal projection of spacetime curvature expressed in spatial variables. The contracted Gauss equation gives
 \be\label{eq:ham}
  {}^{(3)}R+K^2-K_{ij}K^{ij}=2G(n,n)=16\pi\rho .
 \ee
 The density $\rho$ is the value inferred from the prescribed geometry by the Eulerian observer.
 
-\convention
-Use $\met$, $G_{\rm N}=c=1$ and $\Lambda=0$. The slices are Euclidean, so the spatial scalar curvature vanishes. Write $n=\partial_t-\beta\partial_x$, $K_{ij}=-\tfrac12(\mathcal L_n\gamma)_{ij}$, $K=\gamma^{ij}K_{ij}$ and $\beta_i=\partial_i\beta$.
+We work in geometrized units with zero cosmological constant. The metric has Euclidean spatial slices, so their intrinsic scalar curvature vanishes,
+\be\label{eq:metric}
+ \met,\qquad n=\partial_t-\beta\partial_x.
+\ee
+The shift still contributes to the extrinsic curvature through the Lie derivative of the spatial metric. We adopt
+\be\label{eq:sign}
+ K_{ij}=-\tfrac12(\mathcal L_n\gamma)_{ij},\qquad K=\gamma^{ij}K_{ij}.
+\ee
 
-\calculation
-The only potentially nonzero entries are $K_{xx}=\beta_x$, $K_{xy}=K_{yx}=\beta_y/2$ and $K_{xz}=K_{zx}=\beta_z/2$. A squared trace and a contracted square use these entries differently,
+Only the longitudinal row and column can be nonzero. With subscripts denoting derivatives of the shift, their entries are
+\be\label{eq:entries}
+ K_{xx}=\beta_x,\qquad K_{xy}=K_{yx}=\tfrac12\beta_y,\qquad K_{xz}=K_{zx}=\tfrac12\beta_z.
+\ee
+Each mixed entry occurs twice in the squared norm and never in the trace. Hence
 \be\label{eq:squares}
  K^2=\beta_x^2,\qquad
  K_{ij}K^{ij}=\beta_x^2+2\left(\frac{\beta_y}{2}\right)^2
@@ -22,14 +30,29 @@ The only potentially nonzero entries are $K_{xx}=\beta_x$, $K_{xy}=K_{yx}=\beta_
 \ee
 The factors of two count both symmetric entries of each transverse pair.
 
-\results
-Subtract the second expression in \eqref{eq:squares} from the first. The common longitudinal term cancels, giving
+The longitudinal term cancels in the difference of the two expressions in \eqref{eq:squares}, so the Hamiltonian constraint reduces to
 \be\label{eq:energy}
  G(n,n)=-\tfrac14(\beta_y^2+\beta_z^2),\qquad
  \rho=-\frac{\beta_y^2+\beta_z^2}{32\pi}.
 \ee
 Equation \eqref{eq:energy} requires no time derivatives of the shift. This is the sense in which \eqref{eq:ham} constrains data on a single hypersurface.
 
+To check the cancellation directly in coordinates we introduce the squared transverse gradient and the transverse Laplacian,
+\be\label{eq:terms}
+ q=\beta_y^2+\beta_z^2,\qquad L=\beta_{yy}+\beta_{zz}.
+\ee
+Contracting the first two rows of the Einstein tensor with the normal gives
+\be\label{eq:direct}
+ \underbrace{-\tfrac14(1+3\beta^2)q-\beta L}_{G_{tt}}
+ +\underbrace{\beta L+\tfrac32\beta^2q}_{-2\beta G_{tx}}
+ \underbrace{-\tfrac34\beta^2q}_{\beta^2G_{xx}}=-q/4 .
+\ee
+The second transverse derivatives cancel in \eqref{eq:direct}. This accounts for their absence in \eqref{eq:squares}, where only first spatial derivatives enter.
+
 \verification
-With $\beta=\beta(t,x)$ the two squares coincide. This implies zero normal density but still allows $G_{yy}=G_{zz}=\partial_x(\beta_t-\beta\beta_x)$. For a general shift the independent contraction $G_{tt}-2\beta G_{tx}+\beta^2G_{xx}$ recovers \eqref{eq:energy}.
+If the shift depends only on time and the longitudinal position, both squares coincide. The normal density is zero, while the transverse stresses can survive because
+\be\label{eq:planar}
+ G_{yy}=G_{zz}=\partial_x(\beta_t-\beta\beta_x).
+\ee
+The Hamiltonian constraint alone places no restriction on this remaining derivative in the planar case.
 \end{document}

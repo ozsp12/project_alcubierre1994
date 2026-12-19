@@ -3,19 +3,23 @@
 \begin{document}
 \lesson{02}{Geometry}{Christoffel symbols}{How can a flat spatial slice have a nonzero spacetime connection?}
 
-\definition
-A connection specifies how a basis changes along a curve. In a coordinate basis $\nabla_{\partial_\nu}\partial_\lambda=\Gamma^\mu{}_{\nu\lambda}\partial_\mu$. The Levi-Civita connection preserves the metric and has zero torsion. Solving these two conditions gives
+Each spatial slice admits Cartesian coordinates in which its intrinsic connection vanishes. A derivative taken in spacetime can still point out of that slice. To see where this extra component enters, we expand the derivative of a coordinate basis vector in the full spacetime basis,
+\be\label{eq:basisdef}
+ \nabla_{\partial_\nu}\partial_\lambda=\Gamma^\mu{}_{\nu\lambda}\partial_\mu.
+\ee
+Metric compatibility and vanishing torsion determine the coefficients in \eqref{eq:basisdef} uniquely. Solving for them gives
 \be\label{eq:levi}
  \Gamma^\mu{}_{\nu\lambda}=\frac12 g^{\mu\rho}
  (\partial_\nu g_{\lambda\rho}+\partial_\lambda g_{\nu\rho}
  -\partial_\rho g_{\nu\lambda}) .
 \ee
+In units $c=1$ the Alcubierre line element is
+\be\label{eq:interval}
+ \met.
+\ee
+Only the time coefficient and the two symmetric mixed entries vary with position or time. We denote partial derivatives of the shift by subscripts, use Latin indices for spatial directions and reserve $A$ for either transverse direction.
 
-\convention
-Use $\met$ in units $c=1$. Only $g_{tt}=\beta^2-1$ and $g_{tx}=g_{xt}=\beta$ vary. Write $\beta_i=\partial_i\beta$. Lowercase Latin indices are spatial and $A$ ranges over $y,z$.
-
-\calculation
-Set both lower indices in \eqref{eq:levi} equal to $x$. Since $g_{xx}=1$ and all spatial entries are constant, the only derivative comes from $\rho=t$. For the mixed pair $x,A$ only $\partial_A g_{xt}$ survives. Thus
+The distinction is already visible when both lower indices in \eqref{eq:levi} are $x$. Since $g_{xx}=1$ and all spatial entries are constant, the only derivative comes from $\rho=t$. For the mixed pair $x,A$ only $\partial_A g_{xt}$ survives. Thus
 \be\label{eq:spatial}
  \Gamma^\mu{}_{xx}=g^{\mu t}\beta_x,\qquad
  \Gamma^\mu{}_{xA}=\tfrac12 g^{\mu t}\beta_A .
@@ -32,8 +36,7 @@ For a pair of time indices we must differentiate $g_{tt}$ as well. In the $x$ co
 \end{align}
 The two terms proportional to $\beta_t$ in \eqref{eq:tt1} add to a single time derivative in \eqref{eq:tt2}. This is the only coefficient that contains $\beta_t$.
 
-\matrixhead{What the spatial derivative measures}
-Substitute the inverse metric into \eqref{eq:spatial} and recombine the coordinate vectors,
+The geometric content of \eqref{eq:spatial} becomes apparent upon recombining the coordinate vectors,
 \be\label{eq:normal}
  \nabla_{\partial_x}\partial_x
    =-\beta_x\partial_t+\beta\beta_x\partial_x
@@ -41,12 +44,10 @@ Substitute the inverse metric into \eqref{eq:spatial} and recombine the coordina
 \ee
 The derivative in \eqref{eq:normal} points along the unit normal. Its spatial projection is zero, as expected for a Cartesian spatial basis. Its normal component measures how the slice is embedded in spacetime.
 
-\nexttopic{The four connection matrices}{Fix the upper index. The row and column give the two lower indices.}
-\results
-Write $(\Gamma^\mu)_{\nu\lambda}=\Gamma^\mu{}_{\nu\lambda}$, with rows and columns in the order $t,x,y,z$. The four arrays below specify all 64 coefficients. They are symmetric in their lower pair. The connection coefficients themselves do not transform as a tensor.
+\parthead{The four connection matrices}
+For each choice of upper index, the lower indices select a row and a column in the order $t,x,y,z$. Thus four symmetric matrices specify all 64 coefficients. The symmetry follows from vanishing torsion. Under a coordinate change the derivative in \eqref{eq:basisdef} also acts on the new basis coefficients, which accounts for the inhomogeneous term in the transformation law.
 
-\matrixhead{Time and longitudinal directions}
-For compactness, the first two matrices display twice each coefficient. The $(x,y)$ entry of \eqref{eq:time} is $-\beta_y$, so $\Gamma^t{}_{xy}=-\beta_y/2$.
+The first two arrays display twice each coefficient. For instance, the entry at row $x$ and column $y$ in \eqref{eq:time} must be divided by two.
 \begingroup\matrixspace
 \be\label{eq:time}
  2\Gamma^t=
@@ -57,7 +58,11 @@ For compactness, the first two matrices display twice each coefficient. The $(x,
  -\beta\beta_z&-\beta_z&0&0
  \end{pmatrix}.
 \ee
-Define $F=\beta_t+(\beta^3-\beta)\beta_x$ from \eqref{eq:tt2} and $s=1+\beta^2$. In \eqref{eq:longitudinal} the same pair of lower indices gives $\Gamma^x{}_{xy}=\beta\beta_y/2$.
+For the longitudinal matrix we abbreviate the result of \eqref{eq:tt2} and a factor common to both transverse columns,
+\be\label{eq:abbrev}
+ F=\beta_t+(\beta^3-\beta)\beta_x,\qquad s=1+\beta^2.
+\ee
+Reading the same row and column as before now gives the longitudinal component of the derivative,
 \be\label{eq:longitudinal}
  2\Gamma^x=
  \begin{pmatrix}
@@ -68,8 +73,6 @@ Define $F=\beta_t+(\beta^3-\beta)\beta_x$ from \eqref{eq:tt2} and $s=1+\beta^2$.
  \end{pmatrix}.
 \ee
 \endgroup
-
-\matrixhead{Transverse directions}
 The two remaining matrices differ only in the direction of differentiation. Factoring out each transverse slope gives
 \be\label{eq:transverse}
  \Gamma^y=-\frac{\beta_y}{2}
@@ -79,6 +82,26 @@ The two remaining matrices differ only in the direction of differentiation. Fact
  \begin{pmatrix}2\beta&1&0&0\\1&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
 \ee
 
+\parthead{The connection along a normal worldline}
+The matrices also determine the acceleration of the normal in \eqref{eq:normal}. In coordinates the tangent has components $(1,-\beta,0,0)$, so its ordinary derivative and the connection term are
+\begin{align}
+ n^\nu\partial_\nu n^\mu
+   &=(0,-\beta_t+\beta\beta_x,0,0),\label{eq:ordinary}\\
+ \Gamma^\mu{}_{\nu\lambda}n^\nu n^\lambda
+   &=\Gamma^\mu{}_{tt}-2\beta\Gamma^\mu{}_{tx}
+     +\beta^2\Gamma^\mu{}_{xx}
+     =(0,\beta_t-\beta\beta_x,0,0).\label{eq:connection}
+\end{align}
+In the longitudinal component, the two powers of the shift from the tangent multiply the corresponding entries of \eqref{eq:longitudinal}. In the transverse components, the time and mixed terms cancel directly. In detail,
+\be\label{eq:reduce}
+ \begin{aligned}F-2\beta^3\beta_x+\beta^3\beta_x&=\beta_t-\beta\beta_x,\\ \Gamma^A{}_{tt}-2\beta\Gamma^A{}_{tx}&=0.\end{aligned}
+\ee
+Adding \eqref{eq:ordinary} and \eqref{eq:connection} therefore gives zero four-acceleration. A freely falling observer can have a varying coordinate velocity even when an accelerometer carried along the worldline reads zero.
+
 \verification
-For $\beta=b(t)$ only $\Gamma^x{}_{tt}=\dot b$ survives in \eqref{eq:time}--\eqref{eq:transverse}. The change $X=x+\int^t b(s)\,\dd s$ makes the interval Minkowskian. For a general shift, summing $\Gamma^\mu{}_{\mu y}$ gives $-\beta\beta_y/2+\beta\beta_y/2=0$, consistent with $\det g=-1$.
+If the shift depends on time alone, only the longitudinal coefficient with two lower time indices survives. A change of position coordinate absorbs this term,
+\be\label{eq:flatshift}
+ \beta=b(t),\qquad \Gamma^x{}_{tt}=\dot b,\qquad X=x+\int^t b(s)\,\dd s.
+\ee
+Substitution in \eqref{eq:interval} gives the Minkowski interval. For a general shift the trace of the connection still vanishes because the determinant is constant. The two nonzero terms in the trace along $y$ cancel.
 \end{document}

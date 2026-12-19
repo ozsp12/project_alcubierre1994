@@ -3,29 +3,29 @@
 \begin{document}
 \lesson{10}{Curvature}{The contracted Bianchi identity}{Why does the Einstein tensor have zero covariant divergence?}
 
-\definition
-The contracted Bianchi identity is a geometric relation for the Levi-Civita connection. It holds for every sufficiently smooth metric. It therefore checks a calculation of the Einstein tensor before any physical model for the source is chosen.
-
-\convention
-Use $\met$ with $c=1$ and a $C^3$ shift. The curvature convention is $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$ and $R_{bd}=R^a{}_{bad}$. Metric compatibility permits raising and lowering indices inside a covariant derivative.
-
-\calculation
-In the differential identity, contract the derivative index with the upper curvature index. Antisymmetry in the last two slots gives
+The contracted Bianchi identity relates the divergence of the Ricci tensor to the gradient of its trace. It holds independently of the material source. We assume a shift with three continuous derivatives and adopt
+\be\label{eq:metric}
+ \met,\qquad [\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b.
+\ee
+The Ricci tensor contracts the first and third curvature indices. Contracting the derivative index with the upper curvature index in the differential identity gives
 \be\label{eq:once}
  \nabla_aR^a{}_{bcd}=\nabla_cR_{bd}-\nabla_dR_{bc}.
 \ee
-Multiply \eqref{eq:once} by $g^{bd}$. The left side becomes $\nabla_a R^a{}_c$. The right side becomes $\partial_cR-\nabla^bR_{bc}$. Symmetry of the Ricci tensor puts two identical terms on the same side.
-
-\results
-Rearranging and using the definition of the Einstein tensor gives
+A second contraction of \eqref{eq:once} gives
+\be\label{eq:intermediate}
+ \nabla_a R^a{}_c=\partial_c R-\nabla^b R_{bc}.
+\ee
+Metric compatibility and Ricci symmetry make the two divergences in \eqref{eq:intermediate} equal. Moving them to the same side yields
 \be\label{eq:twice}
  2\nabla^\mu R_{\mu\nu}=\partial_\nu R,\qquad
  \nabla_\mu G^\mu{}_\nu=\nabla_\mu
  \bigl(R^\mu{}_\nu-\tfrac12\delta^\mu{}_\nu R\bigr)=0 .
 \ee
-Equation \eqref{eq:twice} is a set of four component relations. It explains exactly why the coefficient of the trace term is one half.
-
-For $Q=\partial_x(\beta_t-\beta\beta_x)$ and $q=\beta_y^2+\beta_z^2$, the scalar curvature is $R=-2Q+q/2$. In order $t,x,y,z$, \eqref{eq:twice} gives the two complete covectors
+In this geometry the scalar curvature separates into longitudinal and transverse contributions,
+\be\label{eq:rates}
+ q=\beta_y^2+\beta_z^2,\qquad Q=\partial_x(\beta_t-\beta\beta_x),\qquad R=-2Q+\tfrac12q.
+\ee
+Thus \eqref{eq:twice} gives the following four entries in coordinate order,
 \be\label{eq:divs}
  [\nabla^\mu R_{\mu\nu}]=
  \begin{pmatrix}
@@ -34,10 +34,46 @@ For $Q=\partial_x(\beta_t-\beta\beta_x)$ and $q=\beta_y^2+\beta_z^2$, the scalar
  \qquad
  [\nabla_\mu G^\mu{}_\nu]=\begin{pmatrix}0\\0\\0\\0\end{pmatrix}.
 \ee
-Here subscripts denote differentiation. For example, the second entry of \eqref{eq:divs} expands to $\beta\beta_{xxx}-\beta_{txx}+3\beta_x\beta_{xx}+(\beta_y\beta_{xy}+\beta_z\beta_{xz})/2$.
+Subscripts denote partial differentiation. For instance, the longitudinal entry of \eqref{eq:divs} is
+\be\label{eq:xderivative}
+ \tfrac12\partial_xR=\beta\beta_{xxx}-\beta_{txx}+3\beta_x\beta_{xx}+\tfrac12(\beta_y\beta_{xy}+\beta_z\beta_{xz}).
+\ee
+The factor of three comes from differentiating both the product and the square in the longitudinal term.
 
+\parthead{The divergence in coordinates}
+By symmetry of $G^{\mu\alpha}$ the first and third metric derivatives in the lowered Christoffel formula cancel when contracted. Only $g_{tt}$ and $g_{tx}=g_{xt}$ vary. Consequently
+\begin{align}
+ \Gamma^\lambda{}_{\mu\nu}G^\mu{}_\lambda
+ &=\tfrac12G^{\mu\alpha}\partial_\nu g_{\mu\alpha}
+ =(\beta G^{tt}+G^{tx})\beta_\nu,\label{eq:metderiv}\\
+ G^{tt}&=-q/4,\qquad G^{tx}=L/2+\beta q/4,\qquad L=\beta_{yy}+\beta_{zz}.
+ \label{eq:raised}
+\end{align}
+The $q$ terms in \eqref{eq:metderiv} cancel by \eqref{eq:raised}. Thus the four ordinary divergences required by \eqref{eq:twice} are
+\be\label{eq:ordinary}
+ [\partial_\mu G^\mu{}_\nu]=\tfrac12L(\beta_t,\beta_x,\beta_y,\beta_z)^{\mathsf T}.
+\ee
+To see the cancellation in a single column, we collect the time and space derivatives of each transverse slope in
+\be\label{eq:slope}
+ U_A=\beta_{tA}-\beta\beta_{xA}-2\beta_x\beta_A,\qquad A=y,z.
+\ee
+Raising the first index of the covariant Einstein tensor gives the longitudinal column
+\be\label{eq:xcol}
+ [G^\mu{}_x]=(L/2,-3q/4-\beta L/2,-U_y/2,-U_z/2)^{\mathsf T}.
+\ee
+Differentiating the transverse entries in \eqref{eq:xcol} calls for two applications of the product rule,
+\be\label{eq:products}
+ \begin{aligned}\sum_A\beta_A\beta_{xA}&=\tfrac12q_x,\\ \sum_A\partial_A U_A&=L_t-\beta L_x-2\beta_x L-\tfrac32 q_x.\end{aligned}
+\ee
+The first identity collects the products of slopes in the second. Substitution into the ordinary divergence gives
+\begin{align}
+ 2\partial_\mu G^\mu{}_x
+ &=L_t-\tfrac32q_x-\beta_x L-\beta L_x-\sum_A\partial_A U_A
+ =\beta_x L .\label{eq:partialx}
+\end{align}
+For $\beta=ax+by^2$, the ordinary divergence in \eqref{eq:partialx} and the connection term in \eqref{eq:metderiv} both equal $ab$ after accounting for the factor of two on the left of \eqref{eq:partialx}. Their difference is zero.
 \verification
-Here $\det g=-1$, so $\Gamma^\mu{}_{\mu\lambda}=\partial_\lambda\log\sqrt{-g}=0$. The connection on the remaining lower slot still contributes,
+Because the determinant is constant, the trace of the connection vanishes. The connection acting on the remaining lower index still contributes,
 \be\label{eq:check}
  \nabla_\mu G^\mu{}_\nu=\partial_\mu G^\mu{}_\nu
                          -\Gamma^\lambda{}_{\mu\nu}G^\mu{}_\lambda .

@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Spatial evolution) /Creator (Python / reports.py)}
@@ -31,12 +42,13 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Spatial evolution\par}
 \parttitle{01}{Definition}
-The evolution operator on the extrinsic curvature is $\mathcal D K_{ij}=(\partial_t-\mathcal L_{\boldsymbol\beta})K_{ij}$.
+The normal derivative of extrinsic curvature includes the changes of both spatial arguments.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use $\beta^i=(\beta,0,0)$, $K_{ij}=(\partial_i\beta^j+\partial_j\beta^i)/2$ and $K=\delta^{ij}K_{ij}$. Use $R_{ij}=R^\mu{}_{i\mu j}$ from $[\nabla_\mu,\nabla_j]$ in four dimensions.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. The Euclidean slice metric gives \rowmath{\beta^i=(\beta,0,0),\qquad K_{ij}=\tfrac12(\partial_i\beta^j+\partial_j\beta^i),\qquad K=\delta^{ij}K_{ij}.}Here the spatial Ricci entries belong to the four-dimensional spacetime.
 \parttitle{03}{Calculation}
-Subtract $\beta\partial_xK_{ij}+K_{xj}\partial_i\beta+K_{ix}\partial_j\beta$ from $\partial_tK_{ij}$. Check the result against $K K_{ij}-2K_{ik}K^k{}_j-R_{ij}$ by trace reversal.
+Subtracting the Lie derivative from the time derivative gives the two equivalent expressions \rowmath{\begin{aligned}\mathcal D K_{ij}&=\partial_tK_{ij}-\beta\partial_xK_{ij}-K_{xj}\partial_i\beta-K_{ix}\partial_j\beta\\&=K K_{ij}-2K_{ik}K^k{}_j-R_{ij}.\end{aligned}}
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{\partial_t K_{ij}=\left(\begin{matrix}\beta_{tx} & \frac{\beta_{ty}}{2} & \frac{\beta_{tz}}{2}\\\frac{\beta_{ty}}{2} & 0 & 0\\\frac{\beta_{tz}}{2} & 0 & 0\end{matrix}\right)}
@@ -45,13 +57,13 @@ Subtract $\beta\partial_xK_{ij}+K_{xj}\partial_i\beta+K_{ix}\partial_j\beta$ fro
 \rowmath{\text{Evolution residual}=\left(\begin{matrix}0 & 0 & 0\\0 & 0 & 0\\0 & 0 & 0\end{matrix}\right)}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 20.01 & Extrinsic curvature evolution & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
 20.02 & Spatial metric evolution & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

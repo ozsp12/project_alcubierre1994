@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Axial null geodesics) /Creator (Python / reports.py)}
@@ -33,10 +44,11 @@
 \parttitle{01}{Definition}
 An axial null tangent has the form $k=(1,dx/dt,0,0)$, parameterized by coordinate time.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
 Subscripts on $\beta$ denote partial derivatives. The signs label the two local propagation directions. A spherical profile has $\beta_y=\beta_z=0$ on its axis.
 \parttitle{03}{Calculation}
-Solve $g(k,k)=0$ and evaluate $k^\nu\nabla_\nu k^\mu$ before imposing axial symmetry. A term parallel to $k$ changes its parameter, while a transverse term deflects the ray.
+We solve $g(k,k)=0$ and evaluate $k^\nu\nabla_\nu k^\mu$ before imposing axial symmetry. A term parallel to $k$ changes its parameter, while a transverse term deflects the ray.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{k_+=\left(\begin{matrix}1 & 1 - \beta & 0 & 0\end{matrix}\right)}
@@ -46,10 +58,10 @@ Solve $g(k,k)=0$ and evaluate $k^\nu\nabla_\nu k^\mu$ before imposing axial symm
 \endgroup
 
 \par\vspace{4pt}\centerline{\includegraphics[width=.78\linewidth]{../figures/local_cones.png}}
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 27.01 & Null norm, direction 1 & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 27.02 & Nonaffinity, direction 1 & 4 & 0 & exact & \textbf{\color{teal}PASS}\\
@@ -57,4 +69,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 27.04 & Nonaffinity, direction -1 & 4 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/christoffel.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

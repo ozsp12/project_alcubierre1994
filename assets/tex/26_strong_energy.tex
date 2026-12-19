@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Strong energy condition) /Creator (Python / reports.py)}
@@ -33,10 +44,11 @@
 \parttitle{01}{Definition}
 The strong energy condition requires $R(U,U)\ge0$ for every timelike vector $U$.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use the Eulerian orthonormal frame $e_{\hat0}=n=\partial_t-\beta\partial_x$, $e_{\hat i}=\partial_i$, $i=x,y,z$. Hats $0,1,2,3$ label $n,x,y,z$. Set $q=\beta_y^2+\beta_z^2$. A point with $q=0$ can still have nonzero second derivatives.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We use the Eulerian frame, \rowmath{e_{\hat0}=n=\partial_t-\beta\partial_x,\qquad e_{\hat i}=\partial_i,\quad i=1,2,3.} The squared transverse gradient $q=\beta_y^2+\beta_z^2$ may vanish even when second derivatives survive.
 \parttitle{03}{Calculation}
-Use $U_\pm=(1,\pm(1-\epsilon),0,0)$ for $0<\epsilon<1$ and take the null limit. A negative axial mean excludes $q>0$. Each condition implies $G(k,k)\ge0$ in the null limit. At $q=0$, the axial values $\pm 2G_{\hat0\hat1}$ must both vanish. Their tangential derivatives must vanish as well. Thus all off-diagonal entries vanish and the remaining matrix is $\mathrm{diag}(0,0,w,w)$. Here $U_i$ denotes component $i$ of the frame vector $U$. Trace reverse the remaining Einstein matrix and contract with $U$.
+We approach the null directions through \rowmath{U_\pm=(1,\pm(1-\epsilon),0,0),\qquad 0<\epsilon<1.} A negative axial mean excludes $q>0$. The null limit requires both axial contractions to be nonnegative. When $q=0$ their sum is zero, so both vanish. Stationarity at the two minima eliminates the mixed entries. The remaining frame matrix is diagonal, with entries $(0,0,w,w)$. We denote the frame components of the tangent by $U_i$. Trace reversal gives the Ricci tensor for the final contraction with $U$.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{g(U_\pm,U_\pm)=\epsilon \left(\epsilon - 2\right)}
@@ -48,10 +60,10 @@ Use $U_\pm=(1,\pm(1-\epsilon),0,0)$ for $0<\epsilon<1$ and take the null limit. 
 \rowmath{\text{Reduced case}\quad 0 \leq w}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 26.01 & Trace reversal & 16 & 0 & exact & \textbf{\color{teal}PASS}\\
 26.02 & Timelike limit, direction 1 & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
@@ -59,4 +71,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 26.04 & Trace reversal in exceptional case & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/ricci.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

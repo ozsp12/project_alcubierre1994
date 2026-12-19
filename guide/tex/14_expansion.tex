@@ -1,26 +1,38 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage{alcubierre}
+\usepackage[compact]{alcubierre}
 \begin{document}
 \lesson{14}{Eulerian observers}{Expansion and contraction}{Where does a small volume of freely falling observers grow?}
 
-\definition
-The expansion $\Theta=\nabla_\mu n^\mu$ measures the fractional change of a small proper volume transported by the normal observers, $\Theta=V^{-1}\dd V/\dd\tau$.
+Consider a small cloud of freely falling observers. Its expansion is the fractional rate at which its proper volume changes with the observers' proper time,
+\be\label{eq:volume}
+ \Theta=\frac{1}{V}\frac{\dd V}{\dd\tau}=\nabla_\mu n^\mu.
+\ee
 
-\convention
-Use $\met$, $c=1$, $n=\partial_t-\beta\partial_x$ and $\beta=-v_s f(r_s)$. Set $\xi=x-x_s(t)$, $v_s=\dot x_s>0$, $r_s^2=\xi^2+y^2+z^2$ and $f'=\dd f/\dd r_s$. The profile decreases with radius.
+In units $c=1$ the metric and the velocity of the normal observers are
+\be\label{eq:metric}
+ \met,\qquad n=\partial_t-\beta\partial_x.
+\ee
+We take the bubble to move toward increasing $x$ and measure the longitudinal displacement from its center. The spherical profile then depends on
+\be\label{eq:radius}
+ \xi=x-x_s(t),\qquad r_s^2=\xi^2+y^2+z^2,\qquad\beta=-v_s f(r_s),\qquad v_s=\dot x_s>0.
+\ee
+The profile decreases through the wall. Its radial derivative, denoted by a prime, has the same sign on both sides of the center. The longitudinal projection of that derivative changes sign.
 
-\calculation
 The metric determinant is $-1$, so the volume factor in the divergence is constant. At fixed time $v_s$ is constant in space and $\partial_x r_s=\xi/r_s$. Consequently
 \be\label{eq:theta}
  \Theta=\frac{\partial_\mu(\sqrt{-g}\,n^\mu)}{\sqrt{-g}}
        =-\partial_x\beta=v_s\frac{\xi}{r_s}f'(r_s).
 \ee
-At a smooth center $f'(0)=0$ and continuity gives $\Theta=0$.
-
-\results
-Equation \eqref{eq:theta} gives contraction ahead of the center and expansion behind it. Across the equator the radial slope is transverse, so the expansion vanishes there even inside the wall.
+At a smooth center $f'(0)=0$, so continuity gives $\Theta=0$. Away from the center, the factor $\xi/r_s$ in \eqref{eq:theta} changes sign across the equatorial plane. The volume of a small bundle of normal worldlines therefore decreases ahead of the center and increases behind it. Across the equator the radial slope is transverse, so the expansion vanishes there even inside the wall.
 \diagram{.60}{expansion_surface}{The height represents $R\Theta$ at $z=0$, $v_s=1$, $\sigma R=8$. Motion is to the right.}
 
+A local measurement of $\Theta$ concerns worldlines that move with the normal congruence. To follow such a bundle, label its members by their initial longitudinal position $x_0$ at fixed $y,z$. Each trajectory obeys $\dd x/\dd t=-\beta$, and $t$ measures proper time along it. Differentiation with respect to $x_0$ gives the evolution of the longitudinal separation factor $J=\partial x/\partial x_0$,
+\be\label{eq:separation}
+ \frac{\dd J}{\dd t}=-\beta_x J,\qquad
+ \frac{V(t)}{V(t_0)}=J(t)=\exp\!\left[\int_{t_0}^{t}\Theta(t',x(t'),y,z)\,\dd t'\right].
+\ee
+The transverse coordinates remain fixed, so the spatial Jacobian is triangular with diagonal $(J,1,1)$. Its determinant explains the volume ratio in \eqref{eq:separation} even when the bundle shears. Equation \eqref{eq:theta} supplies the instantaneous rate along each trajectory.
+
 \verification
-Reflect $\xi\mapsto-\xi$. The radius and slope are unchanged, while $\Theta$ changes sign. Its integral over any sphere centered on the bubble is zero. This cancellation compares opposite locations at the same time and allows local volume changes.
+Under the reflection $\xi\mapsto-\xi$, the radius and radial slope are unchanged while $\Theta$ changes sign. Its integral over any sphere centered on the bubble is zero. This cancellation compares opposite locations at the same time and allows local volume changes.
 \end{document}

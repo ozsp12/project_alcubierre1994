@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Extrinsic curvature) /Creator (Python / reports.py)}
@@ -31,30 +42,31 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Extrinsic curvature\par}
 \parttitle{01}{Definition}
-Extrinsic curvature measures the change of the spatial metric $\gamma$ along its normal, $K_{ij}=-\tfrac12\mathcal L_n\gamma_{ij}$.
+Extrinsic curvature measures the change of the spatial metric $\gamma$ along its normal, \rowmath{K_{ij}=-\tfrac12(\mathcal L_n\gamma)_{ij}.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Take $n=\partial_t-\beta\partial_x$, $\gamma_{ij}=\delta_{ij}$ and $\beta^i=(\beta,0,0)$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We use Cartesian spatial coordinates and the future normal, \rowmath{n=\partial_t-\beta\partial_x,\quad\gamma_{ij}=\delta_{ij},\quad\beta^i=(\beta,0,0).}
 \parttitle{03}{Calculation}
-Project $-\nabla_\mu n_\nu$ onto the slice. Check against the symmetric part of $\partial_i\beta_j$ and against the spatial Gauss equation $R_{ijkl}=K_{ik}K_{jl}-K_{il}K_{jk}$.
+The spatial projection of $-\nabla_\mu n_\nu$ equals the symmetric part of $\partial_i\beta_j$ and satisfies the Gauss equation \rowmath{R_{ijkl}=K_{ik}K_{jl}-K_{il}K_{jk}.}
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{(\partial_j\beta^i)=\left(\begin{matrix}\beta_{x} & \beta_{y} & \beta_{z}\\0 & 0 & 0\\0 & 0 & 0\end{matrix}\right)}
 \rowmath{(K_{ij})=\left(\begin{matrix}\beta_{x} & \frac{\beta_{y}}{2} & \frac{\beta_{z}}{2}\\\frac{\beta_{y}}{2} & 0 & 0\\\frac{\beta_{z}}{2} & 0 & 0\end{matrix}\right)}
 \rowmath{K=\beta_{x}}
 \rowmath{K_{ij}K^{ij}=\beta_{x}^{2} + \frac{\beta_{y}^{2}}{2} + \frac{\beta_{z}^{2}}{2}}
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{R_{xyxy}=- \frac{\beta_{y}^{2}}{4}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{R_{xyxz}=- \frac{\beta_{y} \beta_{z}}{4}}\end{minipage}\par
+\rowmath{R_{xyxy}=- \frac{\beta_{y}^{2}}{4},\qquad R_{xyxz}=- \frac{\beta_{y} \beta_{z}}{4}}
 \rowmath{R_{xzxz}=- \frac{\beta_{z}^{2}}{4}}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 13.01 & Shift gradient versus projected connection & 9 & 0 & exact & \textbf{\color{teal}PASS}\\
 13.02 & Spatial Gauss equation & 81 & 0 & exact & \textbf{\color{teal}PASS}\\
 13.03 & Trace and norm & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

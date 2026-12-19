@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Metric and inverse) /Creator (Python / reports.py)}
@@ -31,12 +42,13 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Metric and inverse\par}
 \parttitle{01}{Definition}
-The metric is the quadratic form on coordinate displacements. Its inverse satisfies $g^{\mu\lambda}g_{\lambda\nu}=\delta^\mu_\nu$.
+The metric is the quadratic form on coordinate displacements. Its inverse satisfies \rowmath{g^{\mu\lambda}g_{\lambda\nu}=\delta^\mu_\nu.}
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Set $\xi=x-x_s(t)$, $r_s^2=\xi^2+y^2+z^2$, $v_s=\dot x_s$ and $\beta=-v_s f(r_s)$. The lapse is unity and each spatial slice is Euclidean.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. We measure distance from the moving center and prescribe \rowmath{\xi=x-x_s(t),\qquad r_s^2=\xi^2+y^2+z^2,\qquad v_s=\dot x_s,\qquad\beta=-v_s f(r_s).} The lapse is unity and each spatial slice is Euclidean.
 \parttitle{03}{Calculation}
-Write the interval in the coframe $(dt,dx+\beta\,dt,dy,dz)$. If $C$ maps coordinate increments to this coframe, multiply $C^{\mathsf T}\eta C$ with $\eta=\mathrm{diag}(-1,1,1,1)$, invert the matrix and raise $n_\mu=(-1,0,0,0)$.
+The interval is diagonal in the coframe $(dt,dx+\beta\,dt,dy,dz)$. If $C$ maps coordinate increments to this coframe, then \rowmath{g=C^{\mathsf T}\eta C,\qquad\eta=\mathrm{diag}(-1,1,1,1).} The inverse matrix raises the index of $n_\mu=(-1,0,0,0)$.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{(g_{\mu\nu})=\left(\begin{matrix}\beta^{2} - 1 & \beta & 0 & 0\\\beta & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right)}
@@ -46,10 +58,10 @@ Write the interval in the coframe $(dt,dx+\beta\,dt,dy,dz)$. If $C$ maps coordin
 \rowmath{\beta_{\rm spherical}=- v_{s} f{\left(r_{s} \right)}}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
-{\footnotesize Exact coordinate samples at $\left( 0, \  0, \  0, \  0\right), \left( -1, \  2, \  -1, \  1\right), \left( 3, \  -2, \  1, \  2\right)$. Compare the metric and its inverse directly.\par\rowmath{32\beta_{\rm test}=2 t^{2} - 2 t x + 6 t y + 4 t z + 8 t + 4 x^{2} + 4 x y - 6 x z - 12 x - 4 y^{2} + 10 y z + 20 y + 6 z^{2} + 4 z + 12}}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
+{\footnotesize We test the polynomial shift at $\left( 0, \  0, \  0, \  0\right), \left( -1, \  2, \  -1, \  1\right), \left( 3, \  -2, \  1, \  2\right)$. We compare the metric and its inverse directly.\par\rowmath{32\beta_{\rm test}=2 t^{2} - 2 t x + 6 t y + 4 t z + 8 t + 4 x^{2} + 4 x y - 6 x z - 12 x - 4 y^{2} + 10 y z + 20 y + 6 z^{2} + 4 z + 12.}}
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 01.01 & Longitudinal shift and mixed terms & 4 & 0 & exact & \textbf{\color{teal}PASS}\\
 01.02 & Inverse on both sides & 32 & 0 & exact & \textbf{\color{teal}PASS}\\
@@ -60,4 +72,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 01.07 & Interval from coframe and metric & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/metric.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

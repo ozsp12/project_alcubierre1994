@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Stationary axial roots) /Creator (Python / reports.py)}
@@ -33,10 +44,11 @@
 \parttitle{01}{Definition}
 A stationary forward ray has fixed comoving position $u=(x-x_s)/R$ along the positive axis.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Here $v_s$ is constant, $\tau=t/R$, $u\ge0$ and the finite root requires $v_s>1$. With $u=r_s/R$ and $\kappa=\sigma R$, use $f(u)=[\tanh(\kappa(u+1))-\tanh(\kappa(u-1))]/(2\tanh\kappa)$.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. Here $v_s$ is constant, $\tau=t/R$, $u\ge0$ and the finite root requires $v_s>1$. The normalized profile is \rowmath{u=r_s/R,\qquad\kappa=\sigma R,\qquad f(u)=\frac{\tanh[\kappa(u+1)]-\tanh[\kappa(u-1)]}{2\tanh\kappa}.}
 \parttitle{03}{Calculation}
-Set $\beta=-v_s f$. Use the forward null speed to form $du/d\tau$. Solve its zero in $\cosh(2\kappa u)$, compare with a bracketed numerical root and evaluate the slope $v_s f_u$ there.
+For $\beta=-v_s f$ the forward null speed determines $du/d\tau$. We express its zero in terms of $\cosh(2\kappa u)$, compare with a bracketed numerical root and evaluate the slope $v_s f_u$ there.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{du/d\tau=\frac{v_{s} \left(\cosh{\left(2 \kappa \right)} + 1\right)}{\cosh{\left(2 \kappa \right)} + \cosh{\left(2 \kappa u \right)}} - v_{s} + 1}
@@ -50,10 +62,10 @@ $v_s$ & Numerical root & Analytic root & $v_s f_u(u_{\rm H})$\\\midrule
 5.0 & 0.8271316 & 0.8271316 & -6.4171412\\
 \bottomrule\end{tabular*}\par}
 \par\vspace{4pt}\centerline{\includegraphics[width=.64\linewidth]{../figures/outgoing_rays.png}}
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 28.01 & Root equation in cosh form & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 28.02 & Stationary root versus bisection and interpolation & 12 & 1.776e-15 & 2.0e-13 & \textbf{\color{teal}PASS}\\
@@ -65,4 +77,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 28.08 & Axial solvers v=2, initial offset 1.45 & 121 & 4.220e-11 & 1.0e-08 & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/roots.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

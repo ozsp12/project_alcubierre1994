@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Christoffel symbols) /Creator (Python / reports.py)}
@@ -33,28 +44,29 @@
 \parttitle{01}{Definition}
 The Levi-Civita connection is the unique torsion-free connection compatible with the metric.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Write $0,1,2,3$ for $t,x,y,z$. The lower pair is symmetric. Each nonzero pair appears once.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. Indices $0,1,2,3$ correspond to $t,x,y,z$. Symmetry in the lower indices allows us to list each nonzero pair once.
 \parttitle{03}{Calculation}
-Differentiate the metric before contracting with its inverse.\[\Gamma^\mu{}_{\nu\lambda}=\tfrac12 g^{\mu\rho}(\partial_\nu g_{\lambda\rho}+\partial_\lambda g_{\nu\rho}-\partial_\rho g_{\nu\lambda}).\]
+Contracting the metric derivatives with the inverse metric gives\rowmath{\Gamma^\mu{}_{\nu\lambda}=\tfrac12 g^{\mu\rho}(\partial_\nu g_{\lambda\rho}+\partial_\lambda g_{\nu\rho}-\partial_\rho g_{\nu\lambda}).}
 \parttitle{04}{Results}
 \begingroup\small
 \basis{Coordinate basis}
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{0}_{00}=- \beta^{2} \beta_{x}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{0}_{01}=- \beta \beta_{x}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{0}_{02}=- \frac{\beta \beta_{y}}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{0}_{03}=- \frac{\beta \beta_{z}}{2}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{0}_{11}=- \beta_{x}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{0}_{12}=- \frac{\beta_{y}}{2}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{0}_{13}=- \frac{\beta_{z}}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{1}_{00}=\beta^{3} \beta_{x} - \beta \beta_{x} + \beta_{t}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{1}_{01}=\beta^{2} \beta_{x}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{1}_{02}=\frac{\beta^{2} \beta_{y}}{2} + \frac{\beta_{y}}{2}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{1}_{03}=\frac{\beta^{2} \beta_{z}}{2} + \frac{\beta_{z}}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{1}_{11}=\beta \beta_{x}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{1}_{12}=\frac{\beta \beta_{y}}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{1}_{13}=\frac{\beta \beta_{z}}{2}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{2}_{00}=- \beta \beta_{y}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{2}_{01}=- \frac{\beta_{y}}{2}}\end{minipage}\par
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Gamma^{3}_{00}=- \beta \beta_{z}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Gamma^{3}_{01}=- \frac{\beta_{z}}{2}}\end{minipage}\par
+\rowmath{\Gamma^{0}_{00}=- \beta^{2} \beta_{x},\qquad \Gamma^{0}_{01}=- \beta \beta_{x}}
+\rowmath{\Gamma^{0}_{02}=- \frac{\beta \beta_{y}}{2},\qquad \Gamma^{0}_{03}=- \frac{\beta \beta_{z}}{2}}
+\rowmath{\Gamma^{0}_{11}=- \beta_{x},\qquad \Gamma^{0}_{12}=- \frac{\beta_{y}}{2}}
+\rowmath{\Gamma^{0}_{13}=- \frac{\beta_{z}}{2},\qquad \Gamma^{1}_{00}=\beta^{3} \beta_{x} - \beta \beta_{x} + \beta_{t}}
+\rowmath{\Gamma^{1}_{01}=\beta^{2} \beta_{x},\qquad \Gamma^{1}_{02}=\frac{\beta^{2} \beta_{y}}{2} + \frac{\beta_{y}}{2}}
+\rowmath{\Gamma^{1}_{03}=\frac{\beta^{2} \beta_{z}}{2} + \frac{\beta_{z}}{2},\qquad \Gamma^{1}_{11}=\beta \beta_{x}}
+\rowmath{\Gamma^{1}_{12}=\frac{\beta \beta_{y}}{2},\qquad \Gamma^{1}_{13}=\frac{\beta \beta_{z}}{2}}
+\rowmath{\Gamma^{2}_{00}=- \beta \beta_{y},\qquad \Gamma^{2}_{01}=- \frac{\beta_{y}}{2}}
+\rowmath{\Gamma^{3}_{00}=- \beta \beta_{z},\qquad \Gamma^{3}_{01}=- \frac{\beta_{z}}{2}}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
-{\footnotesize Exact coordinate samples at $\left( 0, \  0, \  0, \  0\right), \left( -1, \  2, \  -1, \  1\right), \left( 3, \  -2, \  1, \  2\right)$. Use five-point centered differences on $g$.\par\rowmath{32\beta_{\rm test}=2 t^{2} - 2 t x + 6 t y + 4 t z + 8 t + 4 x^{2} + 4 x y - 6 x z - 12 x - 4 y^{2} + 10 y z + 20 y + 6 z^{2} + 4 z + 12}}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
+{\footnotesize We test the polynomial shift at $\left( 0, \  0, \  0, \  0\right), \left( -1, \  2, \  -1, \  1\right), \left( 3, \  -2, \  1, \  2\right)$. We use five-point centered differences on $g$.\par\rowmath{32\beta_{\rm test}=2 t^{2} - 2 t x + 6 t y + 4 t z + 8 t + 4 x^{2} + 4 x y - 6 x z - 12 x - 4 y^{2} + 10 y z + 20 y + 6 z^{2} + 4 z + 12.}}
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 02.01 & Zero torsion & 64 & 0 & exact & \textbf{\color{teal}PASS}\\
 02.02 & Metric compatibility & 64 & 0 & exact & \textbf{\color{teal}PASS}\\
@@ -62,4 +74,4 @@ ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\m
 02.04 & Rational stencil / connection & 192 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/christoffel.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

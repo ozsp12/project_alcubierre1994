@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Shear tensor) /Creator (Python / reports.py)}
@@ -33,10 +44,11 @@
 \parttitle{01}{Definition}
 Shear is the symmetric trace-free part of the projected normal gradient $L_{ij}=\nabla_i n_j$.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. Use $n=\partial_t-\beta\partial_x$, $\Theta=\mathrm{tr}\,L$ and the Euclidean spatial metric.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. With Euclidean spatial slices the normal and the expansion satisfy \rowmath{n=\partial_t-\beta\partial_x,\qquad\Theta=\mathrm{tr}\,L.}
 \parttitle{03}{Calculation}
-Subtract $\Theta\delta_{ij}/3$ from $L_{(ij)}$, take the trace and contract both indices. Diagonalize the special case $(\beta_x,\beta_y,\beta_z)=(0,\ell,0)$.
+Subtracting $\Theta\delta_{ij}/3$ from $L_{(ij)}$ gives a tensor with zero trace whose self-contraction measures the shear. The example takes a single nonzero slope $\beta_y=\ell$.
 \parttitle{04}{Results}
 \begingroup\small
 \rowmath{(L_{ij})=\left(\begin{matrix}- \beta_{x} & - \frac{\beta_{y}}{2} & - \frac{\beta_{z}}{2}\\- \frac{\beta_{y}}{2} & 0 & 0\\- \frac{\beta_{z}}{2} & 0 & 0\end{matrix}\right)}
@@ -46,13 +58,13 @@ Subtract $\Theta\delta_{ij}/3$ from $L_{(ij)}$, take the trace and contract both
 \rowmath{\mathrm{spec}(\sigma)_{\rm example}=\left(\begin{matrix}- \frac{\ell}{2} & \frac{\ell}{2} & 0\end{matrix}\right)}
 \endgroup
 
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 15.01 & Trace-free symmetric part & 10 & 0 & exact & \textbf{\color{teal}PASS}\\
 15.02 & Shear norm & 1 & 0 & exact & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/kinematics.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}

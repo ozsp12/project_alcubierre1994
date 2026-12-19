@@ -3,14 +3,16 @@
 \begin{document}
 \lesson{12}{Eulerian observers}{The Eulerian normal}{How can the bubble center accelerate in coordinates while in free fall?}
 
-\definition
-Eulerian observers move orthogonally to the spacelike slices $t=\mathrm{constant}$. Their four-velocity $n$ is the future unit normal. Their accelerometer measures the magnitude of $a^\mu=n^\nu\nabla_\nu n^\mu$.
+A freely falling observer carries an accelerometer that reads zero. To determine whether the center follows such a trajectory, we must differentiate its tangent covariantly. We use the line element
+\be\label{eq:metric}
+ \met.
+\ee
+The normal covector to a constant-time slice already has unit timelike norm. Its future-directed dual is the Eulerian four-velocity. For a spherical bubble we prescribe
+\be\label{eq:profile}
+ \beta=-v_s f(r_s),\qquad r_s^2=(x-x_s(t))^2+y^2+z^2,\qquad v_s=\dot x_s,\qquad f(0)=1.
+\ee
 
-\convention
-Use $\met$ with $c=1$ and $\beta=-v_s f(r_s)$, $v_s=\dot x_s$, $r_s^2=(x-x_s)^2+y^2+z^2$. Assume $f(0)=1$. A covector orthogonal to the slices is $-\dd t$ and its norm is already $-1$ because $g^{tt}=-1$.
-
-\calculation
-The one-forms $\theta^{\hat0}=\dd t$, $\theta^{\hat1}=\dd x+\beta\dd t$, $\theta^{\hat2}=\dd y$ and $\theta^{\hat3}=\dd z$ put the metric in orthonormal form. The rows of $C$ contain their coordinate components. The columns of its inverse $P$ are the dual vectors,
+The four one-forms whose squares appear in \eqref{eq:metric} form an orthonormal coframe. Their components are the rows of $C$. The columns of its inverse $P$ give the dual vectors,
 \be\label{eq:coframe}
  C=\begin{pmatrix}
  1&0&0&0\\ \beta&1&0&0\\0&0&1&0\\0&0&0&1
@@ -19,24 +21,50 @@ The one-forms $\theta^{\hat0}=\dd t$, $\theta^{\hat1}=\dd x+\beta\dd t$, $\theta
  1&0&0&0\\ -\beta&1&0&0\\0&0&1&0\\0&0&0&1
  \end{pmatrix}.
 \ee
-Read the first column of $P$ in \eqref{eq:coframe}. Lowering it with the metric gives
+The first column of $P$ in \eqref{eq:coframe} gives the normal, whose covariant components follow by lowering its index with the metric,
 \be\label{eq:normal}
  (n^\mu)=(1,-\beta,0,0),\quad (n_\mu)=(-1,0,0,0),\quad
  n=\partial_t-\beta\partial_x .
 \ee
-Because $n_\mu$ is a gradient and the connection has zero torsion, $\nabla_\nu n_\mu=\nabla_\mu n_\nu$. Metric compatibility gives
+The normal covector is a gradient, so its covariant derivative is symmetric for a torsion-free connection. This symmetry lets us transfer differentiation from the tangent to its squared norm. Metric compatibility then gives
 \be\label{eq:free}
  a_\mu=n^\nu\nabla_\mu n_\nu=\tfrac12\nabla_\mu(n^\nu n_\nu)=0,
  \qquad(a^\mu)=(0,0,0,0).
 \ee
-
-\results
 At the center $\beta=-v_s$. The tangent $(1,v_s,0,0)$ coincides with \eqref{eq:normal}. On $x=x_s(t)$, $y=z=0$ the interval becomes
 \be\label{eq:clock}
  \dd s^2=-\dd t^2+(v_s-v_s)^2\dd t^2=-\dd t^2 .
 \ee
 By \eqref{eq:clock} the central clock records $\dd\tau=\dd t$. The coordinate acceleration $\dot v_s$ can be nonzero while the proper acceleration vanishes by \eqref{eq:free}.
 
+\parthead{Acceleration in the coordinate basis}
+To exhibit the cancellation responsible for \eqref{eq:free}, we follow an arbitrary integral curve of $n^\mu$. Along the curve $t$ is proper time, $\dot x=-\beta$ and $\dot y=\dot z=0$. Taking one more derivative gives
+\be\label{eq:vel}
+ n^\nu\partial_\nu n^\mu=(0,-\beta_t+\beta\beta_x,0,0) .
+\ee
+The ordinary acceleration in \eqref{eq:vel} must be combined with the connection acting on two copies of the tangent,
+\be\label{eq:connection}
+ a^\mu=\frac{\dd n^\mu}{\dd t}+\mathcal C^\mu,\qquad \mathcal C^\mu=\Gamma^\mu{}_{tt}-2\beta\Gamma^\mu{}_{tx}+\beta^2\Gamma^\mu{}_{xx}.
+\ee
+The three terms in the second expression come from the time, mixed and longitudinal pairs. Their contributions to each component are
+\begin{align}
+ \mathcal C^t&=-\beta^2\beta_x+2\beta^2\beta_x-\beta^2\beta_x=0,\label{eq:ct}\\
+ \mathcal C^x&=\beta_t+(\beta^3-\beta)\beta_x-2\beta^3\beta_x+\beta^3\beta_x
+   =\beta_t-\beta\beta_x,\label{eq:cx}\\
+ \mathcal C^A&=-\beta\beta_A+2\beta(\beta_A/2)=0,\qquad A=y,z .\label{eq:ca}
+\end{align}
+Equations \eqref{eq:ct}--\eqref{eq:ca} cancel \eqref{eq:vel} component by component. The result applies to every normal worldline. The radial profile enters only to identify one such curve with the bubble center.
+
+At the center of a smooth radial profile $\beta_x=0$ and $\beta_t=-\dot v_s$. The coordinate acceleration in \eqref{eq:vel} is then $\dot v_s$ and the connection in \eqref{eq:cx} supplies $-\dot v_s$. Away from the center the distinction between $\partial_t\beta$ and $\dd\beta/\dd t$ along a normal worldline is essential.
+
+The two bases share the spatial vectors. Nevertheless the frame vectors generally fail to commute,
+\be\label{eq:commute}
+ [n,\partial_i]=(\partial_i\beta)\partial_x.
+\ee
+Wherever the right side is nonzero, the tetrad cannot be a coordinate basis.
 \verification
-Multiply $CP$ to obtain the identity. In particular $\theta^{\hat1}(n)=-\beta+\beta=0$. For a uniform shift $\beta=b(t)$ the normal has $\dd n^x/\dd t=-\dot b$ and $\Gamma^x{}_{tt}=\dot b$. Their cancellation checks the acceleration directly.
+The product of the coframe and frame matrices is the identity. In particular the longitudinal one-form annihilates the normal. For a spatially uniform shift the cancellation in \eqref{eq:connection} reduces to
+\be\label{eq:uniform}
+ \beta=b(t),\qquad \frac{\dd n^x}{\dd t}+\Gamma^x{}_{tt}=-\dot b+\dot b=0.
+\ee
 \end{document}

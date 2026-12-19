@@ -3,14 +3,15 @@
 \begin{document}
 \lesson{29}{Causality}{Global hyperbolicity}{What turns a local time coordinate into a global Cauchy time?}
 
-\definition
-A temporal function has a timelike gradient. A Cauchy surface intersects every inextendible causal curve exactly once. The first property gives a local ordering. The second also requires control of curves that might escape to infinity while the time coordinate stays finite.
+A timelike gradient makes $t$ strictly monotone along every future-directed causal curve once the time orientation is fixed. To establish that each level surface of $t$ is a Cauchy surface, one must also exclude the possibility that an inextendible curve escapes to spatial infinity in a finite interval of coordinate time.
 
-\convention
-Assume a smooth metric $\met$ with $c=1$ on $\mathbb R\times\mathbb R^3$. The flat spatial slices are complete. On every compact time interval $I$ suppose that $|\beta|\le M_I$ uniformly in space. A bounded profile and continuous center speed satisfy this assumption for $\beta=-v_s f$.
+We assume a smooth spacetime with topology $\mathbb R\times\mathbb R^3$ and complete Euclidean spatial slices. In units $c=1$ the metric is
+\be\label{eq:metric}
+ \met.
+\ee
+On every compact time interval $I$ we require a bound $M_I$ on the magnitude of the shift, uniform in space. A bounded bubble profile and a continuous center speed satisfy this assumption.
 
-\calculation
-Since $g^{tt}=-1$, the gradient of $t$ is timelike. Choose the future direction so $t$ increases, and parameterize a future causal curve by $t$. With $\mathbf u=\dd\mathbf x/\dd t$ its tangent obeys
+The inverse time component equals $-1$, so the gradient of the time coordinate is timelike. We orient the future toward increasing time and use that coordinate to parametrize each future causal curve. Writing $\mathbf u$ for its coordinate velocity, the tangent obeys
 \be\label{eq:cone}
  -1+|\mathbf u+\beta\mathbf e_x|^2\le0,\qquad
  |\mathbf u|\le1+M_I ,
@@ -19,9 +20,7 @@ where $\mathbf e_x$ is the spatial unit vector. The second inequality follows by
 \be\label{eq:bound}
  |\mathbf x(t_2)-\mathbf x(t_1)|\le(1+M_I)|t_2-t_1|.
 \ee
-
-\results
-Suppose the curve had a finite upper time endpoint. By \eqref{eq:bound} its spatial points would form a Cauchy sequence as the endpoint was approached. Completeness supplies a limiting point and smoothness allows continuation along a timelike curve. This contradicts inextendibility. The same argument applies in the past. Hence every slice is met, and strict monotonicity makes the intersection unique.
+Suppose now that the curve is future inextendible and that its time coordinate has a finite upper bound. By \eqref{eq:bound} its spatial points would form a Cauchy sequence as the endpoint was approached. Completeness supplies a limiting point, from which smoothness allows continuation along a timelike curve. This contradicts future inextendibility. Applying the same argument to the past shows that the curve meets every time slice, and strict monotonicity makes each intersection unique.
 
 \verification
 Even if $|\beta|>1$ and $\partial_t$ becomes spacelike, the inverse component $g^{tt}$ remains negative. A causal curve cannot turn back in $t$. The calculation record checks the local cone in \eqref{eq:cone}. The global conclusion additionally uses the bounds and completeness assumed above.

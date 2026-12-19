@@ -3,18 +3,27 @@
 \begin{document}
 \lesson{08}{Curvature}{Quadratic curvature invariants}{Why can a sum of contracted squares have negative terms?}
 
-\definition
-A complete contraction is a scalar. The Ricci square $I_R=R_{ab}R^{ab}$, the Kretschmann scalar $I_K=R_{abcd}R^{abcd}$ and the Weyl square $I_C=C_{abcd}C^{abcd}$ distinguish different parts of the curvature. They all have dimensions of inverse length to the fourth power.
+A complete contraction yields a scalar. The Ricci square, the Kretschmann scalar and the Weyl square probe different parts of the curvature,
+\be\label{eq:invariants}
+ I_R=R_{ab}R^{ab},\qquad I_K=R_{abcd}R^{abcd},\qquad I_C=C_{abcd}C^{abcd}.
+\ee
+All three have dimensions of inverse length to the fourth power. The signs of their individual terms depend on how many time indices are raised.
 
-\convention
-Use $\met$ with $c=1$ and orthonormal frame $\eh0=\partial_t-\beta\partial_x$, $\eh i=\partial_i$. Write $\epsilon_0=-1$ and $\epsilon_i=1$. Raising a time index reverses the sign. For example,
+In units $c=1$ the metric and orthonormal frame are
+\be\label{eq:metric}
+ \met,\qquad n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
+Let $\epsilon_a$ denote the diagonal metric entry in each frame direction. The temporal entry is negative and the spatial entries are positive. For example,
 \be\label{eq:signed}
  I_R=\sum_{a,b=0}^3\epsilon_a\epsilon_b(R_{\hat a\hat b})^2 .
 \ee
 A time--space entry occurs twice and contributes $-2(R_{\hat0\hat i})^2$. This explains why a Lorentzian contraction need not define a positive norm.
 
-\calculation
-Consider an open set with $\beta=\beta(t,x)$ and put $Q=\partial_x(\beta_t-\beta\beta_x)$. Only the $01$ plane carries curvature. Its representative $R_{\hat0\hat1\hat0\hat1}=Q$ occurs four times after the two pair antisymmetries. Each term has two time indices. The Ricci diagonal is $(Q,-Q,0,0)$.
+A planar shift depends only on time and the longitudinal coordinate. The only curved plane is then the one containing those directions,
+\be\label{eq:planar}
+ R_{\hat0\hat1\hat0\hat1}=Q,\qquad Q=\partial_x(\beta_t-\beta\beta_x),\qquad [R_{\hat a\hat b}]=\diag(Q,-Q,0,0).
+\ee
+Antisymmetry within each pair produces four copies of the curvature component in the contraction. Each copy has two time indices and therefore contributes positively.
 
 Counting these terms and applying \eqref{eq:signed} gives the planar values
 \be\label{eq:plane}
@@ -26,32 +35,86 @@ The four-dimensional decomposition of the Riemann tensor then yields
 \ee
 Only the last equality of \eqref{eq:decomp} uses \eqref{eq:plane}. The decomposition holds for arbitrary smooth shifts in four dimensions.
 
-\matrixhead{Counting an off-diagonal pair}
-For the general geometry, let $I,J$ each range over $01,02,03,12,13,23$ in the orthonormal frame. Put $\epsilon_{ab}=\epsilon_a\epsilon_b$ for the sign of a pair. Each pair may be reversed independently, so each ordered matrix entry contributes four terms, giving
+Transverse derivatives couple distinct planes. To count these terms in the full geometry, let $I,J$ each range over $01,02,03,12,13,23$ in the orthonormal frame. We define $\epsilon_{ab}=\epsilon_a\epsilon_b$ for the sign of a pair. Each pair may be reversed independently, so each ordered matrix entry contributes four terms, giving
 \be\label{eq:count}
  I_K=4\sum_{I,J}\epsilon_I\epsilon_J (R_{IJ})^2 .
 \ee
 The entry $R_{02,13}=-\beta_{yz}/2$ and its transpose each enter \eqref{eq:count} with a negative sign. Together they contribute $-2\beta_{yz}^2$. The pair $03,12$ and its transpose contribute the same amount. This accounts for the complete term $-4\beta_{yz}^2$ in the Kretschmann scalar.
 
-\nexttopic{Invariants for a general shift}{The planar example is recovered by removing all transverse derivatives on an open set.}
-\results
-Let $D=\partial_t-\beta\partial_x$, $Q=\partial_x(D\beta)$ and $q=\beta_y^2+\beta_z^2$. For $A=y,z$ set $U_A=D\beta_A-2\beta_x\beta_A$. Define three combinations that group the derivatives by the directions involved,
+\parthead{Contractions in a nonorthogonal basis}
+To compute the Ricci square in coordinates, we first raise one index,
+\be\label{eq:mixed}
+ M^\mu{}_\nu=g^{\mu\alpha}R_{\alpha\nu}.
+\ee
+Contracting the two factors then amounts to taking a matrix trace,
+\be\label{eq:trace2}
+ I_R=\tr(M^2)=\sum_\mu (M^\mu{}_\mu)^2+
+ 2\sum_{\mu<\nu}M^\mu{}_\nu M^\nu{}_\mu ,
+\ee
+where each diagonal factor is an individual entry. Writing $s=1-\beta^2$, the first two rows of \eqref{eq:mixed} are
+\be\label{eq:mixrows}
+ M^t{}_\nu=-R_{t\nu}+\beta R_{x\nu},\qquad M^x{}_\nu=\beta R_{t\nu}+sR_{x\nu}.
+\ee
+The transverse rows stay fixed. Since the mixed matrix need not be symmetric, the off-diagonal products in \eqref{eq:trace2} can be negative.
+
+Let $\mathsf A$ denote the actual covariant Riemann components, with no rescaling, in pair order $tx,ty,tz,xy,xz,yz$. Combining the two possible orientations of a contracted pair gives the inverse metric on pairs,
+\be\label{eq:pairmetric}
+ B^{ab,cd}=g^{ac}g^{bd}-g^{ad}g^{bc},\qquad
+ [B^{IJ}]=\begin{pmatrix}
+ -1&0&0&0&0&0\\
+ 0&-1&0&\beta&0&0\\
+ 0&0&-1&0&\beta&0\\
+ 0&\beta&0&s&0&0\\
+ 0&0&\beta&0&s&0\\
+ 0&0&0&0&0&1
+ \end{pmatrix}.
+\ee
+For instance $B^{tx,tx}=-s-\beta^2=-1$, whereas $B^{ty,xy}=\beta$. In the ordered pair basis each orientation has been counted once in the raising operation. Restoring both orientations in the final sum gives
+\be\label{eq:tr4}
+ I_K=4\tr(B\mathsf A B\mathsf A),\qquad
+ I_C=4\tr(B\mathsf C B\mathsf C),
+\ee
+where $\mathsf C$ is the analogous coordinate Weyl matrix. The factor in \eqref{eq:tr4} counts the same four terms as in \eqref{eq:count}. At $\beta=0$, \eqref{eq:pairmetric} reduces to the six signs in that sum.
+
+To isolate a negative contribution, consider $\beta=b+c\,yz$ at the origin. The Ricci tensor vanishes there, so the Weyl and Riemann matrices agree. The block coupling the pairs $(ty,xy)$ to $(tz,xz)$ is
+\be\label{eq:crossblock}
+ \mathsf A_{(ty,xy),(tz,xz)}=-c\begin{pmatrix} b&1/2\\1/2&0\end{pmatrix}.
+\ee
+Its transpose supplies the other nonzero block. Multiplication by the corresponding block of the inverse pair metric gives
+\be\label{eq:block}
+ -c\begin{pmatrix}-b/2&-1/2\\(1+b^2)/2&b/2\end{pmatrix}.
+\ee
+The square of \eqref{eq:block} is $-c^2 I_2/4$. Both blocks together give $I_K=I_C=-4c^2$, independent of $b$.
+
+\parthead{Invariants for a general shift}
+For a general shift, we extend the definition of $Q$ in \eqref{eq:planar} to include transverse dependence. The additional derivatives are
+\be\label{eq:terms}
+ D=\partial_t-\beta\partial_x,\qquad q=\beta_y^2+\beta_z^2,\qquad U_A=D\beta_A-2\beta_x\beta_A,\quad A=y,z.
+\ee
+We group the terms according to the directions involved,
 \begin{align}
  M&=U_y^2+U_z^2-\beta_{xy}^2-\beta_{xz}^2,\label{eq:m}\\
  L&=\beta_{yy}+\beta_{zz},\qquad
  H=\beta_{yy}^2+2\beta_{yz}^2+\beta_{zz}^2 .\label{eq:lh}
 \end{align}
-In \eqref{eq:m} the negative terms come from time--space components. In \eqref{eq:lh}, $L$ is the trace of the transverse Hessian and $H$ its squared Euclidean norm. Thus $2H-L^2=(\beta_{yy}-\beta_{zz})^2+4\beta_{yz}^2$ isolates its anisotropic part.
+The negative terms in \eqref{eq:m} come from time--space components. In \eqref{eq:lh}, $L$ is the trace of the transverse Hessian and $H$ its squared Euclidean norm. The combination
+\be\label{eq:anisotropy}
+ 2H-L^2=(\beta_{yy}-\beta_{zz})^2+4\beta_{yz}^2
+\ee
+measures the anisotropy of this Hessian.
 
-\matrixhead{The three contractions}
 The signed sums in \eqref{eq:signed} and \eqref{eq:count}, together with $R=-2Q+q/2$, give the following unrestricted expressions,
 \begin{align}
  I_R&=2Q^2+\tfrac34q^2+\tfrac12(M-L^2),\label{eq:ir}\\
  I_K&=4Q^2+2Qq+\tfrac{11}{4}q^2+2M-2H,\label{eq:ik}\\
  I_C&=\tfrac43(Q^2+Qq+q^2)+M-2H+L^2 .\label{eq:ic}
 \end{align}
-The Ricci square in \eqref{eq:ir} sees only the transverse trace among the pure second transverse derivatives. The Kretschmann scalar in \eqref{eq:ik} retains the entire Hessian norm. After removing traces, \eqref{eq:ic} contains the combination $-(2H-L^2)$.
+Of the purely transverse second derivatives, only their trace enters the Ricci square in \eqref{eq:ir}. The Kretschmann scalar in \eqref{eq:ik} retains the entire Hessian norm. After removing traces, \eqref{eq:ic} contains the combination $-(2H-L^2)$.
 
 \verification
-Substitute \eqref{eq:ir} and \eqref{eq:ik} into $I_K-2I_R+R^2/3$. The coefficients of $Q^2$, $Qq$ and $q^2$ all reduce to $4/3$, recovering \eqref{eq:ic}. For $\beta=ay$ with constant $a$, one has $Q=L=M=H=0$, $q=a^2$. The three scalars become $3a^4/4$, $11a^4/4$ and $4a^4/3$, respectively.
+Substituting \eqref{eq:ir} and \eqref{eq:ik} into the curvature decomposition reproduces \eqref{eq:ic}. For a linear shift the only surviving derivative is its transverse slope, so the three invariants reduce to
+\be\label{eq:linear}
+ \beta=ay\quad\Longrightarrow\quad (I_R,I_K,I_C)=a^4\left(\tfrac34,\tfrac{11}4,\tfrac43\right).
+\ee
+These values also satisfy the identity $I_C=I_K-2I_R+R^2/3$.
 \end{document}

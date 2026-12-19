@@ -3,20 +3,25 @@
 \begin{document}
 \lesson{15}{Eulerian observers}{The shear tensor}{Can a small sphere change shape while preserving its volume?}
 
-\definition
-Shear measures the anisotropic part of the local deformation of a congruence. If $L_{ij}=g(\nabla_{\partial_i}n,\partial_j)$ and $\Theta=\tr L$, then $\sigma_{ij}=L_{(ij)}-\Theta\gamma_{ij}/3$. The factor three counts the spatial directions.
-
-\convention
-Take $\met$ with $c=1$, $\gamma_{ij}=\delta_{ij}$, $n=\partial_t-\beta\partial_x$ and $\bx=\beta\partial_x$. Write $a=\partial_x\beta$, $b=\partial_y\beta$ and $d=\partial_z\beta$. Shear squared here means the full contraction $\sigma_{ij}\sigma^{ij}$.
-
-\calculation
-The projected gradient $L_{ij}=-(\partial_i\beta_j+\partial_j\beta_i)/2$ has trace $\Theta=-a$. In spatial order $x,y,z$ the starting matrix is
+A cloud of freely falling particles can stretch along one direction and contract along another while its volume remains constant to first order. Shear measures this change of shape. We first project the velocity gradient onto the rest space and remove the part that changes all three lengths at the same fractional rate,
+\be\label{eq:sheardef}
+ L_{ij}=g(\nabla_{\partial_i}n,\partial_j),\qquad \Theta=\tr L,\qquad \sigma_{ij}=L_{(ij)}-\tfrac13\Theta\gamma_{ij}.
+\ee
+The factor of one third ensures that the shear has zero trace. For the Alcubierre metric the normal and the spatial shift are
+\be\label{eq:metric}
+ \met,\qquad n=\partial_t-\bx,\qquad \bx=\beta\partial_x.
+\ee
+The slices are Euclidean. The projected derivative is therefore the negative symmetric gradient of the shift. We abbreviate the three derivatives as follows,
+\be\label{eq:rates}
+ L_{ij}=-\tfrac12(\partial_i\beta_j+\partial_j\beta_i),\qquad(a,b,d)=(\partial_x\beta,\partial_y\beta,\partial_z\beta).
+\ee
+Evaluating \eqref{eq:rates} in Cartesian order gives
 \be\label{eq:deformation}
  [L_{ij}]=\frac12\begin{pmatrix}
  -2a&-b&-d\\ -b&0&0\\ -d&0&0
  \end{pmatrix}.
 \ee
-Subtract the isotropic part $-a\,\delta_{ij}/3$ from \eqref{eq:deformation}. Only the diagonal changes,
+Subtracting the isotropic part $-a\,\delta_{ij}/3$ from \eqref{eq:deformation} changes only its diagonal and leaves the transverse couplings intact,
 \be\label{eq:shear}
  (\sigma_{ij})=\begin{pmatrix}
  -2a/3&-b/2&-d/2\\
@@ -24,17 +29,48 @@ Subtract the isotropic part $-a\,\delta_{ij}/3$ from \eqref{eq:deformation}. Onl
  -d/2&0&a/3
  \end{pmatrix}.
 \ee
-The diagonal terms sum to zero. Both copies of each off-diagonal component enter the contraction.
-
-\results
-Squaring and adding the entries of \eqref{eq:shear} gives
+The trace vanishes, but both copies of each off-diagonal entry in \eqref{eq:shear} contribute to the full contraction,
 \be\label{eq:norm}
  \sigma_{ij}\sigma^{ij}
  =\frac{4a^2+a^2+a^2}{9}+2\frac{b^2+d^2}{4}
  =\frac23a^2+\frac12(b^2+d^2).
 \ee
-For a purely transverse gradient the volume has zero instantaneous expansion while \eqref{eq:norm} remains positive. Nearby observers can separate along one direction and approach along another.
+For a purely transverse gradient the volume has zero instantaneous expansion while \eqref{eq:norm} is positive. Nearby observers can separate along one direction and approach along another.
+
+\parthead{Shear in spacetime coordinates}
+In order $t,x,y,z$ the normal covector is $(-1,0,0,0)$ and the projector with both indices lowered is
+\be\label{eq:h}
+ [h_{\mu\nu}]=[g_{\mu\nu}+n_\mu n_\nu]=
+ \begin{pmatrix}\beta^2&\beta&0&0\\\beta&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\ee
+The projector in \eqref{eq:h} has trace three. Since the normal is geodesic and its covector is exact, the covariant derivative is already spatial and symmetric. The only contribution comes from the time component of the connection. Subtracting the isotropic part with \eqref{eq:h} gives
+\begingroup\matrixspace
+\be\label{eq:four}
+ [\sigma_{\mu\nu}]=\frac16
+ \begin{pmatrix}
+ -4\beta^2a&-4\beta a&-3\beta b&-3\beta d\\
+ -4\beta a&-4a&-3b&-3d\\
+ -3\beta b&-3b&2a&0\\
+ -3\beta d&-3d&0&2a
+ \end{pmatrix}.
+\ee
+\endgroup
+A time component can survive even at zero expansion. The first row of \eqref{eq:four} is proportional to the longitudinal row, which ensures orthogonality to the normal. The metric trace also vanishes,
+\be\label{eq:tr}
+ g^{\mu\nu}\sigma_{\mu\nu}
+ =\tfrac16\big[4\beta^2a-8\beta^2a-4(1-\beta^2)a+2a+2a\big]=0 .
+\ee
+Raising both slots gives $\sigma^{t\mu}=0$ and $\sigma^{ij}=\sigma_{ij}$ numerically in this chart. Hence \eqref{eq:four} yields the same squared norm as \eqref{eq:norm}. Replacing $h_{\mu\nu}$ by $g_{\mu\nu}$ would change \eqref{eq:tr} to $-\Theta/3$ and destroy the spatial projection whenever $\Theta\ne0$.
 
 \verification
-Set $a=d=0$ and $b>0$. The unit directions $(1,1,0)/\sqrt2$ and $(1,-1,0)/\sqrt2$ have rates $-b/2$ and $b/2$ respectively. The $z$ direction has zero rate. Their sum vanishes and the sum of their squares is $b^2/2$, as required by \eqref{eq:norm}.
+Suppose only the derivative along $y$ is nonzero and positive. The principal axes in the longitudinal plane then lie at forty-five degrees to the coordinate axes. Their directions and rates are
+\be\label{eq:axes}
+ e_\pm=\tfrac{1}{\sqrt2}(1,\pm1,0),\qquad \lambda_\pm=\mp\tfrac b2,\qquad \lambda_z=0.
+\ee
+The sum of the three rates is zero. The sum of their squares is $b^2/2$, as required by \eqref{eq:norm}. To see the geometry of this cancellation, consider a small sphere of initial radius $r$ in the local rest frame. During a short proper time interval the three principal radii change according to
+\be\label{eq:radii}
+ r_\pm=r\left(1\mp\tfrac12 b\,\Delta\tau\right)+O(\Delta\tau^2),\qquad
+ r_z=r+O(\Delta\tau^2).
+\ee
+The product of the three radii has no term linear in proper time. The two radii in the plane nevertheless differ by an amount of first order. Thus an initially spherical cloud becomes ellipsoidal while its instantaneous volume derivative is zero.
 \end{document}

@@ -3,17 +3,21 @@
 \begin{document}
 \lesson{19}{Spatial constraints}{The momentum constraints}{How can the normal density vanish where a momentum projection survives?}
 
-\definition
 The three momentum constraints project the Einstein tensor onto one normal and one spatial direction. In Cartesian coordinates on a Euclidean slice, the Codazzi relation takes the form
 \be\label{eq:codazzi}
  8\pi j_i=-G(n,\partial_i)=\partial^j K_{ji}-\partial_i K .
 \ee
-The sign here fixes the definition of $j_i$.
+The minus sign fixes the orientation of the momentum density relative to the future normal.
 
-\convention
-Take $\met$, $G_{\rm N}=c=1$ and $\Lambda=0$. Use $n=\partial_t-\beta\partial_x$, $\beta_i=\partial_i\beta$, $K_{xx}=K=\beta_x$, $K_{xA}=K_{Ax}=\beta_A/2$ for $A=y,z$. All remaining entries of $K_{ij}$ vanish.
+In geometrized units with vanishing cosmological constant the metric and normal are
+\be\label{eq:metric}
+ \met,\qquad n=\partial_t-\beta\partial_x.
+\ee
+Subscripts denote derivatives of the shift. For either transverse direction $A$, the only potentially nonzero entries of the extrinsic curvature are
+\be\label{eq:curvature}
+ K_{xx}=K=\beta_x,\qquad K_{xA}=K_{Ax}=\tfrac12\beta_A.
+\ee
 
-\calculation
 For $i=x$ the derivative of the trace cancels the derivative of $K_{xx}$. For a transverse index only the first row of $K_{ji}$ contributes to the divergence. In detail,
 \begin{align}
  \partial^jK_{jx}-\partial_x K
@@ -21,8 +25,6 @@ For $i=x$ the derivative of the trace cancels the derivative of $K_{xx}$. For a 
  \partial^jK_{jA}-\partial_A K
     &=\tfrac12\beta_{xA}-\beta_{Ax} .\label{eq:a}
 \end{align}
-
-\results
 Using equality of mixed derivatives in \eqref{eq:a} gives the spatial components in order $x,y,z$,
 \be\label{eq:momenta}
  [j_i]=\frac1{16\pi}
@@ -35,8 +37,45 @@ Using equality of mixed derivatives in \eqref{eq:a} gives the spatial components
   -\beta_{yy}-\beta_{zz}\\\beta_{xy}\\\beta_{xz}
  \end{pmatrix}.
 \ee
-The second column in \eqref{eq:momenta} lists the three mixed projections $G(n,\partial_i)$. Multiplying the first column by $-8\pi$ reproduces them. Equations \eqref{eq:x} and \eqref{eq:a} involve second derivatives. The normal density, in comparison, depends on squares of first transverse derivatives.
+The two columns in \eqref{eq:momenta} differ by the factor $-8\pi$ fixed in \eqref{eq:codazzi}. Equations \eqref{eq:x} and \eqref{eq:a} involve second derivatives. The normal density, in comparison, depends on squares of first transverse derivatives.
+
+\parthead{The momentum covector in spacetime}
+The spatial projection in \eqref{eq:codazzi} mixes two coordinate rows. Since the normal moves longitudinally with coordinate velocity $-\beta$, the projection reads
+\be\label{eq:project}
+ 8\pi j_i=-G_{ti}+\beta G_{xi}=G^t{}_i.
+\ee
+To see which derivatives survive, we collect the transverse gradients, their Laplacian and their rates of change,
+\be\label{eq:terms}
+ q=\beta_y^2+\beta_z^2,\qquad L=\beta_{yy}+\beta_{zz},\qquad U_A=\beta_{tA}-\beta\beta_{xA}-2\beta_x\beta_A.
+\ee
+The two rows required by \eqref{eq:project} contain
+\begin{align}
+ G_{tx}&=-L/2-3\beta q/4, & G_{xx}&=-3q/4,\label{eq:tx}\\
+ G_{tA}&=(\beta_{xA}-\beta U_A)/2, & G_{xA}&=-U_A/2 .\label{eq:ta}
+\end{align}
+In \eqref{eq:tx} the products of the shift and the squared gradient cancel. In \eqref{eq:ta} the entire combination $U_A$ cancels, including the time derivatives. Both projections therefore recover the spatial result \eqref{eq:momenta}.
+
+To express the momentum as a spacetime covector, we project the energy current onto the slice,
+\be\label{eq:projector}
+ j_\mu=-h_\mu{}^\alpha T_{\alpha\nu}n^\nu,\qquad h_\mu{}^\alpha=\delta_\mu{}^\alpha+n_\mu n^\alpha.
+\ee
+Orthogonality fixes the time component in terms of the longitudinal one. Raising the index then gives
+\be\label{eq:fourj}
+ 16\pi[j_\mu]=\begin{pmatrix}\beta L\\ L\\-\beta_{xy}\\-\beta_{xz}\end{pmatrix},
+ \qquad
+ 16\pi[j^\mu]=\begin{pmatrix}0\\ L\\-\beta_{xy}\\-\beta_{xz}\end{pmatrix}.
+\ee
+The different first entries of \eqref{eq:fourj} follow from $j^t=-j_t+\beta j_x$. In particular the spatial momentum is only part of the full energy current,
+\be\label{eq:current}
+ -T^\mu{}_\nu n^\nu=\rho n^\mu+j^\mu,\qquad
+ \rho=-q/(32\pi) .
+\ee
+Equation \eqref{eq:current} adds the longitudinal transport $-\beta\rho$ to $j^x$. This term survives for a constant transverse gradient even when every component of $j^\mu$ is zero.
 
 \verification
-Choose $\beta=b(y^2+z^2)$ with $b$ constant. On the axis $y=z=0$, $\beta_y=\beta_z=0$, yet $j_x=b/(4\pi)$ by \eqref{eq:momenta}. In frame components $G_{\hat0\hat1}=-2b$, giving the same value in \eqref{eq:codazzi}. This local example distinguishes a pointwise zero from transverse independence on a neighborhood.
+A quadratic transverse profile illustrates why the density can vanish where the momentum is finite. On the axis the first derivatives vanish, but the transverse Laplacian remains nonzero,
+\be\label{eq:axis}
+ \beta=b(y^2+z^2)\quad\Longrightarrow\quad L=4b,\qquad j_x=\frac{b}{4\pi},\qquad G_{\hat0\hat1}=-2b.
+\ee
+The last two entries agree with the sign in \eqref{eq:codazzi}.
 \end{document}

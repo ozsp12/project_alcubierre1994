@@ -1,18 +1,22 @@
 # Reading Alcubierre
 
-These [34 study notes](../) accompany [Alcubierre’s 1994 letter](../../README.md#reference). Each begins with a question. **Definition** identifies the object of interest. **Convention** fixes the signs, basis and assumptions. **Calculation** develops the argument, **Results** interprets it and **Verification** provides a check that can be worked by hand.
+These [34 study notes](../) accompany [Alcubierre’s 1994 letter](../../README.md#reference). Each article opens with a question and develops the conventions, calculation and physical interpretation in a single argument. A short verification closes the discussion. Each PDF has its own page and equation numbering. The footer links to its calculation record.
 
 ## Reading tensor components
 
 The [metric](../01_metric.pdf) fixes the sign of the shift. In the [connection matrices](../02_christoffel.pdf) the upper index selects the matrix and the lower indices select its row and column. For [Riemann](../03_riemann.pdf) and [Weyl](../07_weyl.pdf), each axis instead carries an antisymmetric index pair. Reversing one pair changes the sign, reversing both preserves it, and repeating either index within a pair gives zero. The Riemann note also shows how to raise the first index.
 
-The [Ricci](../04_ricci.pdf) and [Einstein](../05_einstein.pdf) notes give both bases. In [einstein.csv](../../assets/data/einstein.csv), `G_dd` denotes coordinate components and `G_frame` the Eulerian orthonormal components. The common spatial block is written once. The [coframe](../12_eulerian.pdf) relates these descriptions. Compare the [tidal matrix](../30_tidal_forces.pdf) with the upper left block of the Eulerian Riemann array, remembering the factor of four in that array.
+The [Riemann calculation](../03_riemann.pdf) separates metric derivatives from products of Christoffel symbols. [Ricci](../04_ricci.pdf) contracts the coordinate connection directly. [Einstein](../05_einstein.pdf) derives all ten independent components from the coordinate Ricci tensor. Equations (27), (30) and (31) give the covariant, mixed and contravariant arrays, respectively. Equations (32)–(36) check the Eulerian projection and its inverse. The final sections apply the result to a moving spherical profile and compare two observers at the same event. In [einstein.csv](../../assets/data/einstein.csv), `G_dd` and `G_frame` denote the covariant coordinate and orthonormal arrays.
+
+The [coframe](../12_eulerian.pdf) explains why the two time directions differ. [Energy density](../21_energy_density.pdf) recovers Eq. (19) of the letter from the coordinate tensor. [Tidal curvature](../30_tidal_forces.pdf) contracts both observer slots of the coordinate Riemann tensor before selecting the spatial block.
 
 For the spatial tensors, follow the normal gradient through [extrinsic curvature](../13_extrinsic_curvature.pdf), [shear](../15_shear.pdf) and [vorticity](../16_vorticity.pdf). The [momentum constraint](../19_momentum.pdf) and [evolution equation](../20_evolution.pdf) give two applications. Each PDF contains the formulas used in its derivation. The linked calculation record supplies the symbolic and numerical checks.
 
-## Revising a section
+## Building individual lessons
 
-Edit the corresponding source here. The [shared style](alcubierre.sty) sets the typography and links each note to its calculation record. From `guide/tex/`, compile twice to resolve equation references. For example, the following commands compile [05_einstein.tex](05_einstein.tex) and update its PDF without leaving auxiliary files in the guide.
+From the repository root, run `python guide/build_lessons.py 05` to compile [05_einstein.tex](05_einstein.tex). To build several lessons, list their numbers in the same command. Running `python guide/build_lessons.py` without numbers rebuilds all 34 PDFs individually. Each source is compiled twice with pdfLaTeX to resolve its own equation references. Auxiliary files stay in temporary directories.
+
+For a manual build, run the following commands from `guide/tex/`. Keep the relative paths to the figures in `assets/figures/`.
 
 ```sh
 build=$(mktemp -d)
@@ -21,7 +25,11 @@ pdflatex -halt-on-error -output-directory="$build" 05_einstein.tex &&
 cp "$build/05_einstein.pdf" ../
 ```
 
+The [shared style](alcubierre.sty) loads the required packages, including `needspace`. The optional `compact` setting adjusts spacing and margins in individual articles while keeping the same 11-point type.
+
 The [Python scripts](../../src/run.py) write exclusively to [assets](../../assets/), including the [figures](../../assets/figures/) used here. From the repository root, `python src/run.py` rebuilds the reports. Use `python src/run.py --verify` to check the recorded hashes and repeat the calculations, or `python src/run.py --print-tex 5` to inspect the [computed LaTeX](../../assets/tex/05_einstein.tex). The [verification table](../../assets/data/verification.csv) lists residuals and tolerances. The [regression results](../../assets/test_results.csv) cover the calculations and their export.
+
+From the project root, run `python guide/verify_coordinates.py` to compare the hand-entered formulas with the output of the metric calculation for a general shift. These symbolic comparisons cover both curvature arrays, the three index placements of the Einstein tensor, the moving profile, contractions and observer projections. The script reads no PDFs and does not regenerate the calculation records. The optional [BibTeX entry](alcubierre.bib) supplies the reference printed in each footer.
 
 ## Questions on the original letter
 

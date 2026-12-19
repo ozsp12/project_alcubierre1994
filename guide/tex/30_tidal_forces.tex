@@ -3,14 +3,30 @@
 \begin{document}
 \lesson{30}{Geodesic deviation}{Tidal curvature}{What does a negative tidal eigenvalue mean for two nearby observers?}
 
-\definition
-The instantaneous tidal matrix in a freely falling observer's rest frame is $\mathcal R_{ij}=R_{\hat i\hat0\hat j\hat0}$. For a separation vector $s$, geodesic deviation in a parallel transported frame gives $\mathrm{d}^2s^{\hat i}/\dd\tau^2=-\mathcal R^i{}_j s^{\hat j}$. A negative eigenvalue produces stretching along its eigenvector.
+Consider two neighboring freely falling particles. In a parallel transported orthonormal frame, the curvature determines how the separation vector changes relative to the reference particle. The equation of geodesic deviation is
+\be\label{eq:deviation}
+ \mathcal R_{ij}=R_{\hat i\hat0\hat j\hat0},\qquad \frac{\dd^2s^{\hat i}}{\dd\tau^2}=-\mathcal R^i{}_j s^{\hat j}.
+\ee
+A negative eigenvalue causes particles separated along the corresponding eigenvector to accelerate away from one another.
 
-\convention
-Use $\met$ with $c=1$, $\eh0=n=\partial_t-\beta\partial_x$ and $\eh i=\partial_i$ at the event. Take $[\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b$. Write $q=\beta_y^2+\beta_z^2$ and $Q=\partial_x(\beta_t-\beta\beta_x)$.
+At the event of measurement we choose the Eulerian frame,
+\be\label{eq:metric}
+ \met,\qquad n=\eh0=\partial_t-\beta\partial_x,\qquad \eh i=\partial_i.
+\ee
+The sign of the tidal acceleration depends on our convention for the Riemann tensor. We use
+\be\label{eq:comm}
+ [\nabla_c,\nabla_d]V^a=R^a{}_{bcd}V^b.
+\ee
+For the shift derivatives we write
+\be\label{eq:rates}
+ q=\beta_y^2+\beta_z^2,\qquad Q=\partial_x(\beta_t-\beta\beta_x).
+\ee
 
-\calculation
-The pair symmetry of the Riemann tensor makes $\mathcal R$ symmetric. For $A=y,z$ define $U_A=(\partial_t-\beta\partial_x)\beta_A-2\beta_x\beta_A$. Reversing both antisymmetric pairs shows that $R_{\hat i\hat0\hat j\hat0}=R_{\hat0\hat i\hat0\hat j}$. The three spatial directions in order $x,y,z$ give
+The symmetry under exchange of index pairs makes the tidal matrix symmetric. The entries that mix longitudinal and transverse directions contain the rates of change of the transverse slopes,
+\be\label{eq:coupling}
+ U_A=(\partial_t-\beta\partial_x)\beta_A-2\beta_x\beta_A,\qquad A=y,z.
+\ee
+Reversing both antisymmetric pairs preserves the sign. In Cartesian order the spatial matrix is
 \begingroup\matrixspace
 \be\label{eq:tidal-matrix}
  \mathcal R=\frac14
@@ -21,9 +37,8 @@ The pair symmetry of the Riemann tensor makes $\mathcal R$ symmetric. For $A=y,z
  \end{pmatrix}.
 \ee
 \endgroup
-A separation initially along $y$ probes the second column of \eqref{eq:tidal-matrix}. If its length is $\ell$, the longitudinal component of its relative acceleration is $-\ell U_y/2$. This information is absent from the trace.
+A separation initially along $y$ probes the second column of \eqref{eq:tidal-matrix}. If its length is $\ell$, the longitudinal component of its relative acceleration is $-\ell U_y/2$. The trace alone cannot detect this longitudinal response to a transverse separation.
 
-\matrixhead{Principal directions}
 As $\mathcal R$ is real and symmetric, an orthogonal rotation gives three perpendicular eigenvectors. Along an eigenvector with eigenvalue $\lambda$, the instantaneous relative acceleration is $-\lambda\ell$. A positive value of $\lambda$ produces compression and a negative value produces stretching. The sum of the eigenvalues is independent of the chosen spatial axes,
 \be\label{eq:tides}
  \lambda_1+\lambda_2+\lambda_3=Q+\tfrac14q-\tfrac34 q
@@ -31,12 +46,60 @@ As $\mathcal R$ is real and symmetric, an orthogonal rotation gives three perpen
 \ee
 For a uniform shift $\beta=\beta(t)$ every derivative in \eqref{eq:tidal-matrix} vanishes. Equation \eqref{eq:tides} then vanishes term by term. In a general geometry, a zero sum alone would be insufficient to conclude that all tidal accelerations vanish.
 
-\nexttopic{Interpreting the tidal spectrum}{At the equator of a steadily moving spherical bubble the coordinate directions are principal axes.}
-\results
-Choose $\beta=-v_s f(r_s)$ with constant $v_s$ and $r_s^2=(x-v_st)^2+y^2+z^2$. On the line $x=v_st$, $z=0$, $y>0$, the radius is $r_s=y$. The radial chain rule gives $\beta_x=\beta_z=0$, $\beta_y=-v_s f'(y)$ and $\beta_{xx}=-v_s f'(y)/y$. Differentiate before restricting to this line.
+\parthead{Tidal curvature in coordinates}
+The coordinate calculation begins by inserting the observer's velocity into both time slots of the curvature tensor,
+\be\label{eq:observer}
+ \mathcal T_{\mu\nu}=R_{\mu\alpha\nu\lambda}n^\alpha n^\lambda,\qquad n^\mu=(1,-\beta,0,0).
+\ee
+Expanding this product gives the spatial block
+\be\label{eq:projection}
+ \mathcal T_{ij}=R_{itjt}-\beta(R_{ixjt}+R_{itjx})+\beta^2 R_{ixjx} .
+\ee
+In \eqref{eq:projection} antisymmetry removes all corrections for $i=j=x$. For $i=x$ and $j=A$ one term survives in addition to $R_{xtAt}$. The coordinate calculation gives
+\begin{align}
+ \mathcal T_{xx}&=R_{xtxt}=Q+q/4,\label{eq:tx}\\
+ \mathcal T_{xA}&=(U_A-\beta\beta_{xA})/2+\beta\beta_{xA}/2=U_A/2 .
+ \label{eq:ta}
+\end{align}
+For transverse indices $A,B=y,z$ the two cross terms are equal. Using the coordinate array in Note 03,
+\begin{align}
+ \mathcal T_{AB}
+ &=-\tfrac14(3+\beta^2)\beta_A\beta_B-\beta\beta_{AB}
+   -2\beta\left(-\tfrac12\beta_{AB}-\tfrac14\beta\beta_A\beta_B\right)
+   -\tfrac14\beta^2\beta_A\beta_B\notag\\
+ &=-\tfrac34\beta_A\beta_B .\label{eq:tab}
+\end{align}
+The second derivative in $R_{AtBt}$ cancels against the cross terms in \eqref{eq:tab} when both temporal arguments are evaluated on the observer’s four-velocity. Equations \eqref{eq:tx}--\eqref{eq:tab} reproduce the measured matrix \eqref{eq:tidal-matrix}.
 
-\matrixhead{Evaluation on the equator}
-Uniform translation gives $\partial_t\beta=-v_s\partial_x\beta$. Both $U_y$ and $U_z$ vanish on the chosen line, so \eqref{eq:tidal-matrix} becomes diagonal with
+Antisymmetry makes contraction with the normal vanish. Thus each component in the time column is fixed by the corresponding longitudinal entry,
+\be\label{eq:orthogonal}
+ \mathcal T_{\mu\nu}n^\nu=0,\qquad \mathcal T_{\mu t}=\beta\mathcal T_{\mu x}.
+\ee
+Writing $h=4Q+q$, we obtain the full coordinate matrix
+\begingroup\matrixspace
+\be\label{eq:four}
+ 4[\mathcal T_{\mu\nu}]=\begin{pmatrix}
+ \beta^2h&\beta h&2\beta U_y&2\beta U_z\\
+ \beta h&h&2U_y&2U_z\\
+ 2\beta U_y&2U_y&-3\beta_y^2&-3\beta_y\beta_z\\
+ 2\beta U_z&2U_z&-3\beta_y\beta_z&-3\beta_z^2
+ \end{pmatrix}.
+\ee
+\endgroup
+Contracting \eqref{eq:four} with $g^{\mu\nu}$ gives $Q-q/2$. The physical eigenvalues are those of the restriction to the observer's Euclidean rest space. Diagonalizing the four-by-four covariant matrix as if its coordinate basis were Euclidean would give a different problem.
+
+\parthead{Interpreting the tidal spectrum}
+The spectrum simplifies at the equator of a uniformly moving bubble. Before restricting to the equator we differentiate the spherical profile in all three directions,
+\be\label{eq:motion}
+ \beta=-v_s f(r_s),\qquad r_s^2=(x-v_st)^2+y^2+z^2.
+\ee
+On the positive $y$ ray through the instantaneous center the radius equals $y$. The chain rule there gives
+\be\label{eq:equatorialHessian}
+ \beta_x=\beta_z=0,\qquad \beta_y=-v_s f'(y),\qquad \beta_{xx}=-v_s\frac{f'(y)}{y}.
+\ee
+The longitudinal slope vanishes, but its derivative need not vanish.
+
+Uniform translation relates the time derivative to the longitudinal derivative. Both mixed entries in \eqref{eq:coupling} vanish on the chosen ray. The three coordinate axes therefore diagonalize \eqref{eq:tidal-matrix}, giving
 \begin{align}
  q&=v_s^2 f'(y)^2,\qquad Q=v_s^2[1-f(y)]\,f'(y)/y,\label{eq:equator}\\
  (\lambda_x,\lambda_y,\lambda_z)&=(Q+q/4,-3q/4,0).\label{eq:axes}
@@ -46,5 +109,9 @@ The gradient in \eqref{eq:equator} produces stretching along $y$. The longitudin
 \diagram{.92}{tides}{Dimensionless eigenvalues at $x=x_s$, $z=0$, $v_s=1$ and $\sigma R=8$. The dotted line marks $y=R$.}
 
 \verification
-At $y=R$ the normalized wall has $f(R)\simeq1/2$ and $Rf'(R)\simeq-4$. Thus $R^2q\simeq16$ and $R^2Q\simeq-2$. Equation \eqref{eq:axes} gives $R^2(\lambda_x,\lambda_y,\lambda_z)\simeq(2,-12,0)$. In the order plotted these are $-12,0,2$. Their sum $-10$ agrees with the independent Ricci projection in \eqref{eq:tides}.
+At the nominal wall radius the normalized profile is close to one half and its dimensionless slope is close to $-4$. Substituting these values in \eqref{eq:axes} gives
+\be\label{eq:test}
+ R^2q\simeq16,\qquad R^2Q\simeq-2,\qquad R^2(\lambda_x,\lambda_y,\lambda_z)\simeq(2,-12,0).
+\ee
+The graph orders the eigenvalues from smallest to largest. Their sum in these units is approximately $-10$, in agreement with the independent Ricci projection in \eqref{eq:tides}.
 \end{document}

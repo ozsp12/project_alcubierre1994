@@ -12,18 +12,29 @@
 \definecolor{teal}{HTML}{00655F}
 \definecolor{muted}{HTML}{455F71}
 \pagestyle{empty}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\newcommand{\parttitle}[2]{\par\addvspace{10pt plus .5fil}%
-{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{3pt}}
+\newcommand{\parttitle}[2]{\par\addvspace{7pt}%
+{\sffamily\bfseries\color{teal}\small #1\enspace #2}\par\nobreak\vspace{2pt}}
 \newcommand{\basis}[1]{\par\addvspace{5pt}{\sffamily\small\bfseries\color{muted}#1}\par\nobreak}
 \newsavebox{\formula}
-\newcommand{\rowmath}[1]{\par\noindent\sbox{\formula}{$\displaystyle #1$}%
-\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}%
-\else\usebox{\formula}\fi\par\vspace{3pt}}
+% Adjacent results share a centered line and a single equation number.
+\newcommand{\rowmath}[1]{%
+  \par\addvspace{3.5pt}\begingroup
+  \refstepcounter{equation}%
+  \sbox{\formula}{$\displaystyle #1$}%
+  \noindent\makebox[\linewidth][c]{%
+    \ifdim\wd\formula>\dimexpr\linewidth-48pt\relax
+      \resizebox{\dimexpr\linewidth-48pt\relax}{!}{\usebox{\formula}}%
+    \else\usebox{\formula}\fi}%
+  \llap{\normalfont(\theequation)}\par
+  \endgroup\addvspace{3.5pt}\ignorespaces}
 \begin{document}\color{ink}
 
 \pdfinfo{/Title (Travel times) /Creator (Python / reports.py)}
@@ -31,31 +42,32 @@
 {\color{teal}\hrule height .9pt}\vspace{8pt}
 {\fontsize{21}{24}\selectfont\bfseries Travel times\par}
 \parttitle{01}{Definition}
-Compare the coordinate duration $\Delta t$ with the proper duration $\Delta\tau$ of a one-way journey.
+We compare the coordinate duration $\Delta t$ with the proper duration $\Delta\tau$ of a one-way journey.
 \parttitle{02}{Convention}
-$G=c=1$, $\Lambda=0$, $(-,+,+,+)$, coordinates $(t,x,y,z)$. $ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2$, $g_{tx}=\beta$.
-Subscripts on $\beta$ denote partial derivatives. At the center $\beta=-v_s$ and $dx=v_s\,dt$. Use flat end legs of length $d$ at speed $0<v_0<1$. The middle leg covers $L$ with accelerations $+a,-a$ over equal times $h$. Ignore switching intervals.
+In geometrized units with zero cosmological constant, the metric has signature $(-,+,+,+)$,
+\rowmath{ds^2=-dt^2+(dx+\beta\,dt)^2+dy^2+dz^2,\qquad g_{tx}=\beta.}
+Subscripts on $\beta$ denote partial derivatives. At the center $\beta=-v_s$ and $dx=v_s\,dt$. The two flat legs each have length $d$ and speed $0<v_0<1$. The middle leg covers $L$ with accelerations $+a,-a$ over equal times $h$. The model neglects switching times.
 \parttitle{03}{Calculation}
-Solve $2\int_0^h at\,dt=L$. Integrate the central clock using $d\tau=dt$ and the coast clock using $d\tau=\sqrt{1-v_0^2}\,dt$. The example uses $(L,d,v_0,a)=(100,1,0.8,4)$ in light-years and years.
+The area under the velocity curve fixes the duration. The central and coasting clocks obey \rowmath{2\int_0^h at\,dt=L,\qquad d\tau_{\rm center}=dt,\qquad d\tau_{\rm coast}=\sqrt{1-v_0^2}\,dt.} The example uses $(L,d,v_0,a)=(100,1,0.8,4)$ in light-years and years.
 \parttitle{04}{Results}
 \begingroup\small
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{h=\frac{\sqrt{L}}{\sqrt{a}}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{v_{\rm peak}=\sqrt{L} \sqrt{a}}\end{minipage}\par
+\rowmath{h=\frac{\sqrt{L}}{\sqrt{a}},\qquad v_{\rm peak}=\sqrt{L} \sqrt{a}}
 \rowmath{\Delta t=\frac{2 \sqrt{L}}{\sqrt{a}} + \frac{2 d}{v_{0}}}
 \rowmath{\Delta\tau=\frac{2 \sqrt{L}}{\sqrt{a}} + \frac{2 d \sqrt{1 - v_{0}^{2}}}{v_{0}}}
-\noindent\begin{minipage}[c]{.495\linewidth}\rowmath{\Delta t_{\rm example}=\frac{25}{2}}\end{minipage}\begin{minipage}[c]{.505\linewidth}\rowmath{\Delta\tau_{\rm example}=\frac{23}{2}}\end{minipage}\par
+\rowmath{\Delta t_{\rm example}=\frac{25}{2},\qquad \Delta\tau_{\rm example}=\frac{23}{2}}
 \rowmath{\lim_{a\to\infty}\Delta t=\frac{2 d}{v_{0}}}
 \rowmath{\lim_{a\to\infty}\Delta\tau=\frac{2 d \sqrt{1 - v_{0}^{2}}}{v_{0}}}
 \endgroup
 
 \par\vspace{4pt}\centerline{\includegraphics[width=.78\linewidth]{../figures/travel_time.png}}
-\vfil\parttitle{05}{Verification}
+\par\addvspace{6pt}\begin{minipage}{\linewidth}\parttitle{05}{Verification}
 
 {\footnotesize\sffamily\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXrrrl@{}}\toprule
 ID & Identity or comparison & Entries & Max. $|\Delta|$ & Tolerance & Status\\\midrule
 32.01 & Distance and end-leg limits & 4 & 0 & exact & \textbf{\color{teal}PASS}\\
 32.02 & Worked one-way example & 2 & 0 & exact & \textbf{\color{teal}PASS}\\
 32.03 & Integrated travel distance & 1 & 4.263e-14 & 1.0e-11 & \textbf{\color{teal}PASS}\\
 \bottomrule\end{tabularx}\par}
 \vspace{6pt}{\footnotesize\sffamily\color{muted}\texttt{assets/data/expressions.csv}\hfill Exact residuals vanish. Numerical checks require $|\Delta|$ within tolerance.\par}
-\end{document}
+\end{minipage}\end{document}
